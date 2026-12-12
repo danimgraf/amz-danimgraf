@@ -1,213 +1,763 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazing Sky — Тренажёр для хелперов</title>
-    <!-- Подключаем Tailwind CSS для адаптивной и современной стилизации -->
-<!-- ... existing code ... -->
-    <style>
-        /* Базовые настройки и плавные переходы для полноценного сайта */
-        body {
-            background: radial-gradient(circle at top right, #172554 0%, #0f172a 45%, #070b14 100%);
-            color: #f8fafc;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-<!-- ... existing code ... -->
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.16);
-            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
-        }
-<!-- ... existing code ... -->
-    <header class="sticky top-0 z-30 border-b border-sky-500/15 bg-slate-950/85 backdrop-blur-md">
-        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            <!-- Логотип портала Amazing Sky -->
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
-                            AMAZING <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400">SKY</span>
-                        </div>
-                        <div class="text-[11px] text-sky-300/80 font-semibold mt-1">Тренажёр для хелперов</div>
-                    </div>
-                </div>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazing Sky — Тренажёр для хелперов</title>
+  <style>
+    :root {
+      --bg-top: #0b1020;
+      --bg-mid: #101830;
+      --bg-bot: #090d1a;
+      --card: rgba(17, 25, 48, 0.92);
+      --card-2: rgba(24, 35, 66, 0.9);
+      --border: rgba(125, 162, 255, 0.18);
+      --text: #eef3ff;
+      --muted: #9fb0d6;
+      --accent: #4f7cff;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+    }
 
-                <!-- Бейдж версии / статуса для мобильных -->
-                <span class="md:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Модуль №1
-                </span>
-            </div>
-<!-- ... existing code ... -->
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold mb-1.5">
-                            <span>Тренажёр №1</span>
-                            <span>•</span>
-                            <span>12 базовых терминов и регламент</span>
-                        </div>
-                        <h1 id="trainer-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                            Терминология и наказания
-                        </h1>
-                        <p id="trainer-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
-                            Отработка определений, игровых кейсов, исключений и сроков наказаний по регламенту сервера.
-                        </p>
-                    </div>
-<!-- ... existing code ... -->
-                <!-- Сетка из 4 вариантов ответа -->
-                <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <!-- Варианты рендерятся через JS -->
-                </div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-                <!-- Подсказка по горячим клавишам -->
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                    <span>Горячие клавиши: <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">1–4</kbd> или <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">A–D</kbd> — выбрать ответ</span>
-                    <span><kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">Пробел</kbd> — следующий вопрос</span>
-                </div>
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 85% 5%, rgba(79, 124, 255, 0.22), transparent 40%),
+                  radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
+                  linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      line-height: 1.5;
+    }
 
-                <!-- БЛОК РАЗБОРА ПОСЛЕ ОТВЕТА (ПОЯВЛЯЕТСЯ МГНОВЕННО) -->
-<!-- ... existing code ... -->
-            // Оценка результата
-            let emoji = '🏆';
-            let grade = 'Хелпер готов к работе!';
-            let summary = 'Вы отлично знаете термины, спорные ситуации, исключения и точные сроки наказаний.';
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
 
-            if (percent < 50) {
-                emoji = '📚';
-                grade = 'Стоит повторить шпаргалку';
-                summary = 'Рекомендуем изучить таблицу терминов и пройти тренировку ещё раз перед сдачей.';
-            } else if (percent < 85) {
-                emoji = '👍';
-                grade = 'Хороший уровень подготовки!';
-                summary = 'База усвоена, но в паре нюансов и сроков наказаний были неточности.';
-            }
-<!-- ... existing code ... -->
-    </main>
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
 
-    <!-- КОМПАКТНЫЙ ПОДВАЛ PORTAL AMAZING SKY -->
-    <footer class="border-t border-sky-500/15 bg-slate-950/60 py-4 px-4 text-center text-xs text-slate-400">
-        <span class="font-semibold text-slate-300">Amazing Sky • Тренажёр для хелперов</span>
-        <span class="mx-2 text-slate-600">|</span>
-        <span>Подготовка состава и проверка знаний регламента</span>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: rgba(125, 162, 255, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn.active,
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), #3b66f5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .q-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(79, 124, 255, 0.14);
+    }
+
+    .opt-key {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .opt.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .opt.correct .opt-key {
+      background: var(--ok);
+      color: #06210f;
+    }
+
+    .opt.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+
+    .opt.wrong .opt-key {
+      background: var(--bad);
+      color: #fff;
+    }
+
+    .feedback {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--ok-bg);
+    }
+
+    .feedback.bad {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: var(--bad-bg);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .ref-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ref-item {
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+    }
+
+    .ref-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .ref-term {
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .ref-punish {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">AS</div>
+        <div>
+          <div class="brand-title">AMAZING SKY</div>
+          <div class="brand-sub">Тренажёр для хелперов</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" id="topNav">
+        <button class="btn active" data-view="trainer1">Тренажёр №1: Терминология</button>
+        <button class="btn" data-view="trainer2" disabled>Тренажёр №2 (Скоро)</button>
+        <button class="btn" data-view="trainer3" disabled>Тренажёр №3 (Скоро)</button>
+        <button class="btn" data-view="cheat">Шпаргалка</button>
+      </nav>
+    </header>
+
+    <section id="trainerView">
+      <div class="panel">
+        <div class="hero-top">
+          <div>
+            <span class="tag">Тренажёр №1 • Терминология и наказания</span>
+            <h1>Проверка знаний терминологии</h1>
+            <p class="muted">Отработка определений, игровых ситуаций, исключений и мер наказаний по регламенту.</p>
+          </div>
+          <div class="modes" id="modeButtons">
+            <button class="btn active" data-mode="all">Все вопросы</button>
+            <button class="btn" data-mode="term">Определи термин</button>
+            <button class="btn" data-mode="punish">Мера наказания</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <span id="qCounter">Вопрос 1 из 1</span>
+          <div class="badges">
+            <span class="pill" id="streakBadge">Серия: 0</span>
+            <span class="pill" id="scoreBadge">Верно: 0</span>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="q-label" id="qTypeLabel">ТЕРМИНОЛОГИЯ</div>
+        <div class="q-text" id="qText">Загрузка вопроса...</div>
+
+        <div class="options" id="optionsBox"></div>
+
+        <div class="feedback" id="feedbackBox">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="muted" id="feedbackText"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="restartBtn">Начать заново</button>
+          <button class="btn primary" id="nextBtn" disabled>Следующий вопрос</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cheatView" style="display: none;">
+      <div class="panel">
+        <span class="tag">Справочник хелпера</span>
+        <h1 style="margin-bottom: 10px;">Шпаргалка по терминам и наказаниям</h1>
+        <input type="text" class="search-input" id="searchInput" placeholder="Поиск по термину, описанию или наказанию (например: DB, слет, варн)..." />
+        <div class="ref-list" id="refList"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Amazing Sky • Тренажёр для хелперов • Клавиши 1–4 для ответа, Enter — далее
     </footer>
+  </div>
 
-    <script>
-<!-- ... existing code ... -->
-                // Практические мини-ситуации и кейсы для хелперов
-                scenarios: [
-                    {
-                        ruleId: 'dm-accomplice',
-                        situation: 'Игрок спокойно везёт своего друга на личном автомобиле по городу, а пассажир высовывается из окна и без причины расстреливает прохожих. Какое нарушение совершает водитель?',
-                        explanation: 'Водитель не стреляет сам, но сознательно перевозит стрелка, помогая причинять ущерб игрокам без весомой причины — это классический пример соучастия в DM.'
-                    },
-                    {
-                        ruleId: 'rvk',
-                        situation: 'Игрока убили в перестрелке. Через 10 минут он вышел из больницы, взял оружие, нашёл своего обидчика и открыл по нему огонь в отместку. Что он нарушил?',
-                        explanation: 'Запрет на причинение ущерба персонажу в отместку за собственное убийство (RVK) действует ровно 20 минут. Поскольку прошло только 10 минут, это RVK.'
-                    },
-                    {
-                        ruleId: 'rpk',
-                        situation: 'После убийства игрока нападавший целенаправленно выследил этого же персонажа снова и намеренно убил его повторно. Какой термин применяется?',
-                        explanation: 'Намеренное повторное убийство одного и того же персонажа, который уже был убит ранее, квалифицируется как RPK (не путать с RVK — местью за собственную смерть).'
-                    },
-                    {
-                        ruleId: 'mass-dm',
-                        situation: 'Вооружённый игрок без весомой игровой причины открыл огонь по компании из 5 человек, нанеся урон здоровью каждого из них. Как квалифицируется нарушение?',
-                        explanation: 'Причинение ущерба здоровью от четырёх и более игроков без весомой игровой причины — это Массовый DM (от 180–300 минут ДеМоргана до 7 дней).'
-                    },
-                    {
-                        ruleId: 'gross-dm',
-                        situation: 'Водитель автобуса едет по маршруту, а мимо проезжающий игрок без всякой причины расстреливает его автобус и ранит водителя. Какое это нарушение?',
-                        explanation: 'Пострадавший находился при исполнении рабочих/фракционных обязанностей. Нанесение ущерба игроку или его транспорту во время работы без весомой причины — это Грубый DM.'
-                    },
-                    {
-                        ruleId: 'dm-slet',
-                        situation: 'До слета дома остаётся 2 минуты, у пикапа собрались игроки. Один из участников достаёт оружие и начинает бить/стрелять в конкурентов прямо возле пикапа. Какой это термин?',
-                        explanation: 'Нанесение ущерба перед или во время слета недвижимости в непосредственной близости от пикапа наказывается как DM на слете.'
-                    },
-                    {
-                        ruleId: 'tk',
-                        situation: 'На базе организации двое сотрудников одной фракции поссорились в чате, после чего один без весомой игровой причины начал стрелять в своего коллегу. Какой термин подходит?',
-                        explanation: 'Причинение ущерба здоровью члену своей же фракции без весомой на то игровой причины называется TK (Team Kill).'
-                    },
-                    {
-                        ruleId: 'sk',
-                        situation: 'Игрок поджидает участников банды прямо на точке их постоянного спавна и начинает наносить им урон сразу после появления без игровой причины. Что это?',
-                        explanation: 'Причинение ущерба здоровью персонажа без весомой игровой причины на месте его постоянного появления — это SK (Spawn Kill).'
-                    },
-                    {
-                        ruleId: 'pg',
-                        situation: 'Обычный гражданский (не из спецподразделений гос. структур и не из мафии) без бронежилета с одним пистолетом бросается в одиночку в лобовую атаку против пятерых вооружённых игроков. Какое правило нарушено?',
-                        explanation: 'Обычный персонаж явно преувеличивает свои возможности (PG). Исключение распространяется только на сотрудников спецподразделений гос. организаций и мафии при кратном численном перевесе в перестрелке.'
-                    },
-                    {
-                        ruleId: 'db',
-                        situation: 'Игрок на внедорожнике намеренно выезжает на тротуар и начинает сбивать и давить пешеходов бампером автомобиля. Какой это термин?',
-                        explanation: 'Нанесение урона или давление игроков с помощью транспортного средства обозначается термином DB (DriveBy).'
-                    },
-                    {
-                        ruleId: 'dm-zz',
-                        situation: 'Возле входа в центральную больницу (в зеленой зоне) игрок начинает бить чужой припаркованный автомобиль и наносить урон его владельцу. Как это наказывается?',
-                        explanation: 'Причинение ущерба здоровью персонажа или транспортному средству на территории зеленой зоны классифицируется как DM в ЗЗ.'
-                    },
-                    {
-                        ruleId: 'dm',
-                        situation: 'Игрок на трассе без какого-либо диалога, конфликта или игровой причины открывает огонь по проезжающему мимо личному автомобилю обычного игрока. Какой это термин?',
-                        explanation: 'Обычное причинение ущерба здоровью персонажа или транспорту без весомой игровой причины (не на работе, не в ЗЗ и не на слете) — это базовый DM.'
-                    },
-                    {
-                        ruleId: 'gross-dm',
-                        situation: 'Сотрудник полиции находится при исполнении фракционных обязанностей (патрулирует город), и по нему без весомой игровой причины открывают огонь. Какой термин применяется?',
-                        explanation: 'Причинение ущерба здоровью персонажа или его транспорту во время исполнения фракционных обязанностей без весомой игровой причины — это Грубый DM.'
-                    }
-                ]
-            },
-            {
-                id: 'trainer-2',
-<!-- ... existing code ... -->
-            document.getElementById('back-to-trainer-btn').addEventListener('click', () => {
-                switchView('trainer');
-            });
+  <script>
+    const TERMS = [
+      {
+        term: "DB",
+        desc: "Давить игроков с помощью транспортного средства",
+        punish: "Заключение в ДеМоргане на 30 – 100 минут",
+        note: "Наезд транспортом на игроков расценивается как DB."
+      },
+      {
+        term: "DM",
+        desc: "Причинение ущерба здоровью игрового персонажа или же транспортному средству без весомой на то игровой причины",
+        punish: "Заключение в ДеМоргане на 60 – 100 минут",
+        note: "Нанесение урона игроку или транспорту без веской IC-причины — это DM."
+      },
+      {
+        term: "Соучастие в DM",
+        desc: "Соучастие в причинении ущерба здоровью игрового персонажа или транспортному средству без весомой на то игровой причины (например: водитель везёт авто, а пассажир расстреливает игроков)",
+        punish: "Заключение в ДеМоргане на 60 – 100 минут",
+        note: "Водитель, который содействует стрельбе/нанесению урона без причины, несёт ответственность за соучастие в DM."
+      },
+      {
+        term: "PG",
+        desc: "Преувеличение возможностей своего персонажа (исключение: сотрудники спецподразделений гос. организаций и мафии при кратном численном перевесе в перестрелке)",
+        punish: "Заключение в ДеМоргане на 60 – 100 минут",
+        note: "Учитывайте исключение для спецподразделений и мафии при кратном численном перевесе в перестрелке."
+      },
+      {
+        term: "DM на слете",
+        desc: "Причинение ущерба здоровью игрового персонажа перед или во время слета недвижимости в непосредственной близости от пикапа",
+        punish: "ДеМорган на 30 – 300 минут или до 7 дней",
+        note: "Урон до или во время слёта недвижимости у пикапа квалифицируется как DM на слёте."
+      },
+      {
+        term: "TK",
+        desc: "Причинение ущерба здоровью члену своей фракции без весомой на то игровой причины",
+        punish: "Заключение в ДеМоргане на 60 минут",
+        note: "Нанесение урона союзнику по своей фракции без веской причины — TK."
+      },
+      {
+        term: "DM в ЗЗ",
+        desc: "Причинение ущерба здоровью игровому персонажу или транспортному средству в зеленой зоне",
+        punish: "Заключение в ДеМоргане на 60 – 100 минут",
+        note: "Урон персонажу или авто в зелёной зоне — DM в ЗЗ."
+      },
+      {
+        term: "SK",
+        desc: "Причинение ущерба здоровью персонажа без весовой игровой причины на месте постоянного появления",
+        punish: "Заключение в ДеМоргане на 60 – 180 минут или предупреждение (варн)",
+        note: "Урон на месте спавна / постоянного появления без веской причины — SK."
+      },
+      {
+        term: "RVK",
+        desc: "Причинение ущерба здоровью персонажа в отместку, который ранее его убил (запрет действует 20 минут)",
+        punish: "Заключение в ДеМоргане на 60 – 180 минут или предупреждение (варн)",
+        note: "Месть тому, кто убил персонажа ранее, в течение 20 минут — RVK."
+      },
+      {
+        term: "RPK",
+        desc: "Намеренное повторное убийство одного и того же персонажа, который уже был убит ранее",
+        punish: "Заключение в ДеМоргане на 60 – 180 минут или предупреждение (варн)",
+        note: "Намеренное повторное убийство уже убитого ранее персонажа — RPK."
+      },
+      {
+        term: "Массовый DM",
+        desc: "Причинение ущерба здоровью игровых персонажей в количестве от четырех игроков без весомой на то игровой причины",
+        punish: "ДеМорган на 180 – 300 минут или до 7 дней",
+        note: "От 4 игроков, которым нанесён урон без веской причины, — Массовый DM."
+      },
+      {
+        term: "Грубый DM",
+        desc: "Причинение ущерба здоровью игрового персонажа или же транспортному средству во время исполнения им фракционных обязанностей или во время работы без весомой на то игровой причины",
+        punish: "Два предупреждения (варна) или блокировка аккаунта на 7 дней",
+        note: "Урон игроку или транспорту при исполнении фракционных обязанностей или на работе без веской причины — Грубый DM."
+      }
+    ];
 
-            // Горячие клавиши: 1-4 / A-D для выбора ответа, Enter / Пробел для следующего вопроса
-            document.addEventListener('keydown', (e) => {
-                if (state.activeView !== 'trainer') return;
-                if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
-                const quizVisible = !document.getElementById('quiz-card').classList.contains('hidden');
-                if (!quizVisible) return;
+    function buildQuestions(mode) {
+      const list = [];
+      TERMS.forEach((item) => {
+        if (mode === "all" || mode === "term") {
+          const wrongs = shuffle(TERMS.filter((x) => x.term !== item.term))
+            .slice(0, 3)
+            .map((x) => x.term);
+          const opts = shuffle([item.term, ...wrongs]);
+          list.push({
+            kind: "term",
+            label: "ОПРЕДЕЛИ ТЕРМИН",
+            question: `Какой термин соответствует описанию: «${item.desc}»?`,
+            options: opts,
+            answer: item.term,
+            explain: `${item.term} — ${item.note} Наказание: ${item.punish}.`
+          });
+        }
+        if (mode === "all" || mode === "punish") {
+          const uniquePunishes = [...new Set(TERMS.filter((x) => x.punish !== item.punish).map((x) => x.punish))];
+          const wrongs = shuffle(uniquePunishes).slice(0, 3);
+          const opts = shuffle([item.punish, ...wrongs]);
+          list.push({
+            kind: "punish",
+            label: "МЕРА НАКАЗАНИЯ",
+            question: `Какая мера наказания предусмотрена за термин «${item.term}» (${item.desc})?`,
+            options: opts,
+            answer: item.punish,
+            explain: `${item.note} По регламенту для «${item.term}» применяется: ${item.punish}.`
+          });
+        }
+      });
+      return shuffle(list);
+    }
 
-                if (!state.answered) {
-                    const keyMap = {
-                        '1': 0, 'a': 0, 'A': 0, 'ф': 0, 'Ф': 0,
-                        '2': 1, 'b': 1, 'B': 1, 'и': 1, 'И': 1,
-                        '3': 2, 'c': 2, 'C': 2, 'с': 2, 'С': 2,
-                        '4': 3, 'd': 3, 'D': 3, 'в': 3, 'В': 3
-                    };
-                    if (e.key in keyMap) {
-                        const buttons = document.querySelectorAll('.option-btn');
-                        const targetBtn = buttons[keyMap[e.key]];
-                        if (targetBtn) {
-                            e.preventDefault();
-                            targetBtn.click();
-                        }
-                    }
-                } else if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    document.getElementById('next-btn').click();
-                }
-            });
+    let state = {
+      mode: "all",
+      questions: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      answered: false
+    };
 
-            // Запуск первой сессии по умолчанию
-            startSession();
-        });
-    </script>
+    const qCounter = document.getElementById("qCounter");
+    const streakBadge = document.getElementById("streakBadge");
+    const scoreBadge = document.getElementById("scoreBadge");
+    const progressBar = document.getElementById("progressBar");
+    const qTypeLabel = document.getElementById("qTypeLabel");
+    const qText = document.getElementById("qText");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const feedbackTitle = document.getElementById("feedbackTitle");
+    const feedbackText = document.getElementById("feedbackText");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function startQuiz(mode = state.mode) {
+      state.mode = mode;
+      state.questions = buildQuestions(mode);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.answered = false;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const total = state.questions.length;
+      if (state.index >= total) {
+        qCounter.textContent = `Завершено: ${total} из ${total}`;
+        progressBar.style.width = "100%";
+        qTypeLabel.textContent = "ИТОГ ТРЕНИРОВКИ";
+        qText.textContent = `Вы набрали ${state.score} из ${total} (${Math.round((state.score / total) * 100)}%).`;
+        optionsBox.innerHTML = "";
+        feedbackBox.className = "feedback show ok";
+        feedbackTitle.textContent = "Тренировка завершена!";
+        feedbackText.textContent = "Нажмите «Начать заново» или выберите другой режим, чтобы закрепить материал.";
+        nextBtn.disabled = true;
+        return;
+      }
+
+      const q = state.questions[state.index];
+      state.answered = false;
+      nextBtn.disabled = true;
+      feedbackBox.className = "feedback";
+      feedbackBox.style.display = "none";
+
+      qCounter.textContent = `Вопрос ${state.index + 1} из ${total}`;
+      streakBadge.textContent = `Серия: ${state.streak}`;
+      scoreBadge.textContent = `Верно: ${state.score}`;
+      progressBar.style.width = `${(state.index / total) * 100}%`;
+
+      qTypeLabel.textContent = q.label;
+      qText.textContent = q.question;
+
+      const keys = ["1", "2", "3", "4"];
+      optionsBox.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.dataset.value = opt;
+        btn.innerHTML = `<span class="opt-key">${keys[idx] || idx + 1}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => handleAnswer(opt, btn));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selected, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = state.questions[state.index];
+      const isCorrect = selected === q.answer;
+      const allBtns = optionsBox.querySelectorAll(".opt");
+
+      allBtns.forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.value === q.answer) {
+          b.classList.add("correct");
+        }
+      });
+
+      feedbackBox.style.display = "block";
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        clickedBtn.classList.add("correct");
+        feedbackBox.className = "feedback show ok";
+        feedbackTitle.textContent = "Верно!";
+      } else {
+        state.streak = 0;
+        clickedBtn.classList.add("wrong");
+        feedbackBox.className = "feedback show bad";
+        feedbackTitle.textContent = `Ошибка — правильный ответ: ${q.answer}`;
+      }
+
+      feedbackText.textContent = q.explain;
+      streakBadge.textContent = `Серия: ${state.streak}`;
+      scoreBadge.textContent = `Верно: ${state.score}`;
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (!state.answered) return;
+      state.index += 1;
+      renderQuestion();
+    });
+
+    restartBtn.addEventListener("click", () => startQuiz(state.mode));
+
+    document.querySelectorAll("#modeButtons .btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modeButtons .btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        startQuiz(btn.dataset.mode);
+      });
+    });
+
+    document.querySelectorAll("#topNav .btn[data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        document.querySelectorAll("#topNav .btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.dataset.view;
+        document.getElementById("trainerView").style.display = view === "trainer1" ? "block" : "none";
+        document.getElementById("cheatView").style.display = view === "cheat" ? "block" : "none";
+      });
+    });
+
+    const refList = document.getElementById("refList");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderCheat(filter = "") {
+      const query = filter.trim().toLowerCase();
+      const filtered = TERMS.filter(
+        (t) =>
+          t.term.toLowerCase().includes(query) ||
+          t.desc.toLowerCase().includes(query) ||
+          t.punish.toLowerCase().includes(query)
+      );
+
+      refList.innerHTML = filtered
+        .map(
+          (t) => `
+          <div class="ref-item">
+            <div class="ref-head">
+              <span class="ref-term">${t.term}</span>
+              <span class="ref-punish">${t.punish}</span>
+            </div>
+            <div class="muted">${t.desc}</div>
+          </div>
+        `
+        )
+        .join("") || `<div class="muted">Ничего не найдено по запросу «${filter}».</div>`;
+    }
+
+    searchInput.addEventListener("input", (e) => renderCheat(e.target.value));
+
+    document.addEventListener("keydown", (e) => {
+      const trainerVisible = document.getElementById("trainerView").style.display !== "none";
+      if (!trainerVisible) return;
+
+      const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (keyMap[e.key] !== undefined && !state.answered) {
+        const btns = optionsBox.querySelectorAll(".opt");
+        if (btns[keyMap[e.key]]) btns[keyMap[e.key]].click();
+      } else if ((e.key === "Enter" || e.key === " ") && state.answered) {
+        e.preventDefault();
+        nextBtn.click();
+      }
+    });
+
+    renderCheat();
+    startQuiz("all");
+  </script>
 </body>
 </html>
