@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Amazing Sky — Тренажёр для хелперов</title>
+  <title>Amazing Online SKY — Тренажёр для хелперов by Danim_Graf</title>
   <style>
     :root {
-      --bg-top: #0b1020;
-      --bg-mid: #101830;
-      --bg-bot: #090d1a;
-      --card: rgba(17, 25, 48, 0.92);
-      --card-2: rgba(24, 35, 66, 0.9);
-      --border: rgba(125, 162, 255, 0.18);
+      --bg-top: #090e1c;
+      --bg-mid: #0f172e;
+      --bg-bot: #070b16;
+      --card: rgba(16, 24, 46, 0.94);
+      --card-2: rgba(24, 35, 66, 0.92);
+      --border: rgba(125, 162, 255, 0.2);
       --text: #eef3ff;
       --muted: #9fb0d6;
       --accent: #4f7cff;
@@ -21,26 +21,25 @@
       --bad: #ef4444;
       --bad-bg: rgba(239, 68, 68, 0.14);
       --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --gold: #fbbf24;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--text);
-      background: radial-gradient(circle at 85% 5%, rgba(79, 124, 255, 0.22), transparent 40%),
-                  radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
-                  linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(79, 124, 255, 0.22), transparent 40%),
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 38%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       line-height: 1.5;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 20px 18px 48px;
     }
@@ -58,15 +57,11 @@
       margin-bottom: 20px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -76,22 +71,10 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
     }
 
-    .brand-title {
-      font-weight: 800;
-      font-size: 17px;
-      letter-spacing: 0.3px;
-    }
+    .brand-title { font-weight: 800; font-size: 17px; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .nav-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .nav-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     .btn {
       appearance: none;
@@ -106,38 +89,37 @@
       transition: 0.15s ease;
     }
 
-    .btn:hover {
-      border-color: rgba(125, 162, 255, 0.45);
+    .btn:hover:not(:disabled) {
+      border-color: rgba(125, 162, 255, 0.5);
       transform: translateY(-1px);
     }
 
-    .btn.active,
-    .btn.primary {
+    .btn.active, .btn.primary {
       background: linear-gradient(135deg, var(--accent), #3b66f5);
       border-color: transparent;
       color: #fff;
     }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none;
+    .btn.ok {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
     }
+
+    .btn.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 18px;
-    }
-
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
+      padding: 24px;
       margin-bottom: 18px;
     }
 
@@ -148,26 +130,108 @@
       color: var(--accent-2);
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .role-chief { color: #fde047; border-color: rgba(250, 204, 21, 0.4); background: rgba(250, 204, 21, 0.12); }
+    .role-curator { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); }
+    .role-admin { color: #c084fc; border-color: rgba(192, 132, 252, 0.4); background: rgba(192, 132, 252, 0.12); }
+    .role-helper { color: #86efac; border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); }
+
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    h2 { font-size: 19px; margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    /* Экран приветствия / авторизации */
+    .auth-wrap {
+      max-width: 640px;
+      margin: 24px auto;
+    }
+
+    .welcome-banner {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .welcome-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
       margin-bottom: 8px;
     }
 
-    h1 {
-      font-size: 24px;
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: rgba(9, 14, 28, 0.6);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
       margin-bottom: 6px;
     }
 
-    .muted {
-      color: var(--muted);
+    .input, .select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
       font-size: 14px;
+      outline: none;
     }
 
-    .modes {
+    .input:focus, .select:focus { border-color: var(--accent); }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .alert.show { display: block; }
+    .alert.ok { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .alert.bad { background: var(--bad-bg); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .alert.warn { background: var(--warn-bg); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+
+    /* Тренажёр */
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
     }
+
+    .modes { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .stats-row {
       display: flex;
@@ -180,11 +244,7 @@
       color: var(--muted);
     }
 
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pill {
       padding: 4px 10px;
@@ -221,11 +281,7 @@
       margin-bottom: 8px;
     }
 
-    .q-text {
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
+    .q-text { font-size: 19px; font-weight: 700; margin-bottom: 18px; }
 
     .options {
       display: grid;
@@ -268,25 +324,10 @@
       color: var(--muted);
     }
 
-    .opt.correct {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-    }
-
-    .opt.correct .opt-key {
-      background: var(--ok);
-      color: #06210f;
-    }
-
-    .opt.wrong {
-      border-color: var(--bad);
-      background: var(--bad-bg);
-    }
-
-    .opt.wrong .opt-key {
-      background: var(--bad);
-      color: #fff;
-    }
+    .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+    .opt.correct .opt-key { background: var(--ok); color: #06210f; }
+    .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+    .opt.wrong .opt-key { background: var(--bad); color: #fff; }
 
     .feedback {
       display: none;
@@ -297,24 +338,10 @@
       margin-bottom: 16px;
     }
 
-    .feedback.show {
-      display: block;
-    }
-
-    .feedback.ok {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: var(--ok-bg);
-    }
-
-    .feedback.bad {
-      border-color: rgba(239, 68, 68, 0.45);
-      background: var(--bad-bg);
-    }
-
-    .feedback-title {
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+    .feedback.show { display: block; }
+    .feedback.ok { border-color: rgba(34, 197, 94, 0.45); background: var(--ok-bg); }
+    .feedback.bad { border-color: rgba(239, 68, 68, 0.45); background: var(--bad-bg); }
+    .feedback-title { font-weight: 800; margin-bottom: 4px; }
 
     .actions {
       display: flex;
@@ -323,32 +350,22 @@
       gap: 10px;
     }
 
-    .search-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 14px;
-      outline: none;
-    }
+    /* Справочник и админка */
+    .ref-list, .admin-list { display: grid; gap: 10px; }
 
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .ref-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .ref-item {
+    .ref-item, .user-card {
       padding: 14px 16px;
       border-radius: 13px;
       border: 1px solid var(--border);
       background: var(--card-2);
+    }
+
+    .user-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .ref-head {
@@ -359,10 +376,7 @@
       margin-bottom: 6px;
     }
 
-    .ref-term {
-      font-weight: 800;
-      color: var(--accent-2);
-    }
+    .ref-term { font-weight: 800; color: var(--accent-2); }
 
     .ref-punish {
       font-size: 12px;
@@ -374,92 +388,585 @@
       border-radius: 999px;
     }
 
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--accent-2); }
+
     .footer {
       text-align: center;
       color: var(--muted);
       font-size: 12px;
       padding-top: 8px;
     }
+
+    .db-status {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">AS</div>
-        <div>
-          <div class="brand-title">AMAZING SKY</div>
-          <div class="brand-sub">Тренажёр для хелперов</div>
+    <!-- ЭКРАН ПРИВЕТСТВИЯ И АВТОРИЗАЦИИ -->
+    <div id="authScreen" class="auth-wrap">
+      <div class="panel">
+        <div class="welcome-banner">
+          <span class="tag">AMAZING ONLINE • SERVER SKY</span>
+          <div class="welcome-title">
+            Приветствуем вас на сайте тренажёров хелперов Amazing Online для сервера SKY by Danim_Graf
+          </div>
+          <p class="muted">
+            Для входа в систему вам необходимо подать заявку — после рассмотрения и одобрения в личном кабинете администратора или куратора вам откроется доступ к тренажёрам.
+          </p>
+        </div>
+
+        <div class="auth-tabs">
+          <button class="btn active" id="tabLoginBtn" type="button">Вход в аккаунт</button>
+          <button class="btn" id="tabApplyBtn" type="button">Подать заявку на вход</button>
+        </div>
+
+        <!-- ФОРМА ВХОДА -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Игровой никнейм (Name_Surname)</label>
+            <input type="text" class="input" id="loginNick" placeholder="Например: Danim_Graf" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Пароль / Код доступа</label>
+            <input type="password" class="input" id="loginPass" placeholder="Введите ваш пароль" required />
+          </div>
+          <button type="submit" class="btn primary" style="width: 100%;">Войти в систему</button>
+          <div class="alert" id="loginAlert"></div>
+        </form>
+
+        <!-- ФОРМА ПОДАЧИ ЗАЯВКИ -->
+        <form id="applyForm" style="display: none;">
+          <div class="form-group">
+            <label class="form-label">Ваш игровой никнейм (формат Name_Surname)</label>
+            <input type="text" class="input" id="applyNick" placeholder="Например: Ivan_Ivanov" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ваша должность на сервере SKY</label>
+            <select class="select" id="applyRole" required>
+              <option value="Хеллпер">Хеллпер</option>
+              <option value="Администратор">Администратор</option>
+              <option value="Куратор">Куратор</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Придумайте пароль для входа после одобрения</label>
+            <input type="password" class="input" id="applyPass" placeholder="Минимум 4 символа" minlength="4" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Комментарий / ссылка на ВК или форум (необязательно)</label>
+            <input type="text" class="input" id="applyNote" placeholder="Например: vk.com/id..." />
+          </div>
+          <button type="submit" class="btn primary" style="width: 100%;">Отправить заявку на рассмотрение</button>
+          <div class="alert" id="applyAlert"></div>
+        </form>
+
+        <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <span class="db-status" id="dbModeBadge">Подключение к базе...</span>
+          <button type="button" class="btn sm" id="checkStatusBtn">Проверить статус заявки</button>
         </div>
       </div>
+    </div>
 
-      <nav class="nav-pills" id="topNav">
-        <button class="btn active" data-view="trainer1">Тренажёр №1: Терминология</button>
-        <button class="btn" data-view="trainer2" disabled>Тренажёр №2 (Скоро)</button>
-        <button class="btn" data-view="trainer3" disabled>Тренажёр №3 (Скоро)</button>
-        <button class="btn" data-view="cheat">Шпаргалка</button>
-      </nav>
-    </header>
-
-    <section id="trainerView">
-      <div class="panel">
-        <div class="hero-top">
+    <!-- ОСНОВНОЙ ПОРТАЛ ПОСЛЕ ВХОДА -->
+    <div id="appScreen" style="display: none;">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">SKY</div>
           <div>
-            <span class="tag">Тренажёр №1 • Терминология и наказания</span>
-            <h1>Проверка знаний терминологии</h1>
-            <p class="muted">Отработка определений, игровых ситуаций, исключений и мер наказаний по регламенту.</p>
-          </div>
-          <div class="modes" id="modeButtons">
-            <button class="btn active" data-mode="all">Все вопросы</button>
-            <button class="btn" data-mode="term">Определи термин</button>
-            <button class="btn" data-mode="punish">Мера наказания</button>
+            <div class="brand-title">AMAZING SKY • by Danim_Graf</div>
+            <div class="brand-sub" id="userInfoLine">Загрузка профиля...</div>
           </div>
         </div>
 
-        <div class="stats-row">
-          <span id="qCounter">Вопрос 1 из 1</span>
-          <div class="badges">
-            <span class="pill" id="streakBadge">Серия: 0</span>
-            <span class="pill" id="scoreBadge">Верно: 0</span>
+        <nav class="nav-pills" id="topNav">
+          <button class="btn active" data-view="trainer1">Тренажёр №1: Терминология</button>
+          <button class="btn" data-view="trainer2" disabled>Тренажёр №2 (Скоро)</button>
+          <button class="btn" data-view="cheat">Шпаргалка</button>
+          <button class="btn" data-view="admin" id="adminTabBtn" style="display: none;">Кабинет администратора</button>
+          <button class="btn danger sm" id="logoutBtn">Выйти</button>
+        </nav>
+      </header>
+
+      <!-- ТРЕНАЖЁР №1 -->
+      <section id="trainerView">
+        <div class="panel">
+          <div class="hero-top">
+            <div>
+              <span class="tag">Тренажёр №1 • Терминология и наказания</span>
+              <h1>Проверка знаний терминологии</h1>
+              <p class="muted">Отработка определений, исключений и мер наказаний по регламенту Amazing Online SKY.</p>
+            </div>
+            <div class="modes" id="modeButtons">
+              <button class="btn active" data-mode="all">Все вопросы</button>
+              <button class="btn" data-mode="term">Определи термин</button>
+              <button class="btn" data-mode="punish">Мера наказания</button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <span id="qCounter">Вопрос 1 из 1</span>
+            <div class="badges">
+              <span class="pill" id="streakBadge">Серия: 0</span>
+              <span class="pill" id="scoreBadge">Верно: 0</span>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+
+          <div class="q-label" id="qTypeLabel">ТЕРМИНОЛОГИЯ</div>
+          <div class="q-text" id="qText">Загрузка вопроса...</div>
+
+          <div class="options" id="optionsBox"></div>
+
+          <div class="feedback" id="feedbackBox">
+            <div class="feedback-title" id="feedbackTitle"></div>
+            <div class="muted" id="feedbackText"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="restartBtn">Начать заново</button>
+            <button class="btn primary" id="nextBtn" disabled>Следующий вопрос</button>
           </div>
         </div>
+      </section>
 
-        <div class="progress-wrap">
-          <div class="progress-bar" id="progressBar"></div>
+      <!-- ШПАРГАЛКА -->
+      <section id="cheatView" style="display: none;">
+        <div class="panel">
+          <span class="tag">Справочник хелпера</span>
+          <h1 style="margin-bottom: 10px;">Шпаргалка по терминам и наказаниям</h1>
+          <input type="text" class="input" style="margin-bottom: 14px;" id="searchInput" placeholder="Поиск по термину, описанию или наказанию (например: DB, слет, варн)..." />
+          <div class="ref-list" id="refList"></div>
         </div>
+      </section>
 
-        <div class="q-label" id="qTypeLabel">ТЕРМИНОЛОГИЯ</div>
-        <div class="q-text" id="qText">Загрузка вопроса...</div>
+      <!-- ЛИЧНЫЙ КАБИНЕТ АДМИНИСТРАТОРА / КУРАТОРА -->
+      <section id="adminView" style="display: none;">
+        <div class="panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+            <div>
+              <span class="tag">Панель управления составом</span>
+              <h1>Личный кабинет администратора</h1>
+            </div>
+            <button class="btn sm" id="refreshAdminBtn">Обновить списки</button>
+          </div>
 
-        <div class="options" id="optionsBox"></div>
+          <div class="admin-grid">
+            <div class="stat-card">
+              <div class="muted">Ожидают одобрения</div>
+              <div class="stat-num" id="statPending">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="muted">Активных аккаунтов</div>
+              <div class="stat-num" id="statApproved">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="muted">Пройдено тестов</div>
+              <div class="stat-num" id="statTests">0</div>
+            </div>
+          </div>
 
-        <div class="feedback" id="feedbackBox">
-          <div class="feedback-title" id="feedbackTitle"></div>
-          <div class="muted" id="feedbackText"></div>
+          <h2 style="margin-bottom: 10px;">Новые заявки на доступ</h2>
+          <div class="admin-list" id="pendingList" style="margin-bottom: 22px;"></div>
+
+          <h2 style="margin-bottom: 10px;">Одобренные пользователи и результаты</h2>
+          <div class="admin-list" id="approvedList"></div>
         </div>
+      </section>
 
-        <div class="actions">
-          <button class="btn" id="restartBtn">Начать заново</button>
-          <button class="btn primary" id="nextBtn" disabled>Следующий вопрос</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="cheatView" style="display: none;">
-      <div class="panel">
-        <span class="tag">Справочник хелпера</span>
-        <h1 style="margin-bottom: 10px;">Шпаргалка по терминам и наказаниям</h1>
-        <input type="text" class="search-input" id="searchInput" placeholder="Поиск по термину, описанию или наказанию (например: DB, слет, варн)..." />
-        <div class="ref-list" id="refList"></div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      Amazing Sky • Тренажёр для хелперов • Клавиши 1–4 для ответа, Enter — далее
-    </footer>
+      <footer class="footer">
+        Amazing Online SKY • Тренажёр для хелперов by Danim_Graf • Клавиши 1–4 для ответа, Enter — далее
+      </footer>
+    </div>
   </div>
 
   <script>
+    // ВСТАВЬ СЮДА СВОЮ ССЫЛКУ ИЗ FIREBASE REALTIME DATABASE (без слэша в конце)
+    // Пример: "https://amazing-sky-trainer-default-rtdb.europe-west1.firebasedatabase.app"
+    const FIREBASE_DB_URL = "";
+
+    const CHIEF_CURATOR_NICK = "Danim_Graf";
+    const useFirebase = FIREBASE_DB_URL.trim().startsWith("https://");
+
+    const dbModeBadge = document.getElementById("dbModeBadge");
+    dbModeBadge.textContent = useFirebase
+      ? "База: Firebase Cloud (онлайн)"
+      : "База: Локальный режим (вставьте URL Firebase в код)";
+
+    // Слой работы с данными (Firebase REST API или резервный localStorage)
+    const Store = {
+      async getAllUsers() {
+        if (useFirebase) {
+          const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+          const data = await res.json();
+          return data || {};
+        }
+        return JSON.parse(localStorage.getItem("sky_users") || "{}");
+      },
+      async getUser(nick) {
+        const key = nick.trim();
+        if (useFirebase) {
+          const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`);
+          return await res.json();
+        }
+        const all = await this.getAllUsers();
+        return all[key] || null;
+      },
+      async saveUser(nick, userObj) {
+        const key = nick.trim();
+        if (useFirebase) {
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(userObj)
+          });
+          return;
+        }
+        const all = await this.getAllUsers();
+        all[key] = userObj;
+        localStorage.setItem("sky_users", JSON.stringify(all));
+      },
+      async deleteUser(nick) {
+        const key = nick.trim();
+        if (useFirebase) {
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+            method: "DELETE"
+          });
+          return;
+        }
+        const all = await this.getAllUsers();
+        delete all[key];
+        localStorage.setItem("sky_users", JSON.stringify(all));
+      }
+    };
+
+    function hasAdminAccess(user) {
+      if (!user) return false;
+      return (
+        user.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase() ||
+        user.role === "Главный куратор" ||
+        user.role === "Куратор" ||
+        user.role === "Администратор"
+      );
+    }
+
+    function isChiefCurator(user) {
+      return user && user.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase();
+    }
+
+    let currentUser = null;
+
+    // Переключение вкладок Вход / Заявка
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabApplyBtn = document.getElementById("tabApplyBtn");
+    const loginForm = document.getElementById("loginForm");
+    const applyForm = document.getElementById("applyForm");
+    const loginAlert = document.getElementById("loginAlert");
+    const applyAlert = document.getElementById("applyAlert");
+
+    function showAlert(el, type, text) {
+      el.className = `alert show ${type}`;
+      el.textContent = text;
+    }
+
+    tabLoginBtn.addEventListener("click", () => {
+      tabLoginBtn.classList.add("active");
+      tabApplyBtn.classList.remove("active");
+      loginForm.style.display = "block";
+      applyForm.style.display = "none";
+      loginAlert.className = "alert";
+    });
+
+    tabApplyBtn.addEventListener("click", () => {
+      tabApplyBtn.classList.add("active");
+      tabLoginBtn.classList.remove("active");
+      applyForm.style.display = "block";
+      loginForm.style.display = "none";
+      applyAlert.className = "alert";
+    });
+
+    // Подача заявки
+    applyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nick = document.getElementById("applyNick").value.trim();
+      const role = document.getElementById("applyRole").value;
+      const password = document.getElementById("applyPass").value;
+      const note = document.getElementById("applyNote").value.trim();
+
+      if (!nick) return;
+
+      if (nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
+        showAlert(applyAlert, "warn", "Никнейм Danim_Graf закреплён за Главным куратором. Используйте вкладку «Вход в аккаунт» для активации.");
+        return;
+      }
+
+      try {
+        const existing = await Store.getUser(nick);
+        if (existing) {
+          if (existing.status === "approved") {
+            showAlert(applyAlert, "warn", `Аккаунт ${nick} уже одобрен! Перейдите во вкладку «Вход в аккаунт».`);
+          } else {
+            showAlert(applyAlert, "warn", `Заявка для ${nick} уже отправлена и ожидает одобрения куратора/администратора.`);
+          }
+          return;
+        }
+
+        const newUser = {
+          nick,
+          role,
+          password,
+          note,
+          status: "pending",
+          createdAt: new Date().toLocaleString("ru-RU"),
+          testsCompleted: 0,
+          bestScore: null
+        };
+
+        await Store.saveUser(nick, newUser);
+        showAlert(applyAlert, "ok", `Заявка от ${nick} (${role}) успешно отправлена! Ожидайте одобрения в кабинете администратора/куратора.`);
+        applyForm.reset();
+      } catch (err) {
+        showAlert(applyAlert, "bad", "Ошибка соединения с базой данных. Проверьте настройки Firebase.");
+      }
+    });
+
+    // Проверка статуса заявки
+    document.getElementById("checkStatusBtn").addEventListener("click", async () => {
+      const nick = (document.getElementById("loginNick").value || document.getElementById("applyNick").value).trim();
+      if (!nick) {
+        showAlert(loginAlert, "warn", "Введите свой игровой никнейм в поле выше, чтобы проверить статус заявки.");
+        return;
+      }
+      const user = await Store.getUser(nick);
+      if (!user) {
+        showAlert(loginAlert, "bad", `Заявка с никнеймом «${nick}» не найдена.`);
+      } else if (user.status === "pending") {
+        showAlert(loginAlert, "warn", `Заявка «${nick}» (${user.role}) находится на рассмотрении.`);
+      } else if (user.status === "rejected") {
+        showAlert(loginAlert, "bad", `Заявка «${nick}» была отклонена администрацией.`);
+      } else {
+        showAlert(loginAlert, "ok", `Доступ для «${nick}» (${user.role}) одобрен! Введите пароль и нажмите «Войти в систему».`);
+      }
+    });
+
+    // Вход в аккаунт
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nick = document.getElementById("loginNick").value.trim();
+      const password = document.getElementById("loginPass").value;
+
+      try {
+        let user = await Store.getUser(nick);
+
+        // Первичная автоматическая активация Главного куратора Danim_Graf
+        if (!user && nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
+          user = {
+            nick: CHIEF_CURATOR_NICK,
+            role: "Главный куратор",
+            password,
+            note: "Создатель и Главный куратор системы",
+            status: "approved",
+            createdAt: new Date().toLocaleString("ru-RU"),
+            testsCompleted: 0,
+            bestScore: null
+          };
+          await Store.saveUser(CHIEF_CURATOR_NICK, user);
+        }
+
+        if (!user) {
+          showAlert(loginAlert, "bad", "Пользователь не найден. Сначала подайте заявку на вход во второй вкладке.");
+          return;
+        }
+
+        if (user.password !== password) {
+          showAlert(loginAlert, "bad", "Неверный пароль.");
+          return;
+        }
+
+        if (user.status === "pending") {
+          showAlert(loginAlert, "warn", "Ваша заявка ещё не одобрена. Дождитесь подтверждения от администратора или куратора.");
+          return;
+        }
+
+        if (user.status === "rejected") {
+          showAlert(loginAlert, "bad", "Ваша заявка отклонена или доступ закрыт.");
+          return;
+        }
+
+        currentUser = user;
+        localStorage.setItem("sky_session_nick", user.nick);
+        enterPortal();
+      } catch (err) {
+        showAlert(loginAlert, "bad", "Не удалось подключиться к базе данных. Проверьте URL Firebase и правила доступа.");
+      }
+    });
+
+    function enterPortal() {
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+
+      const roleClass = isChiefCurator(currentUser)
+        ? "role-chief"
+        : currentUser.role === "Куратор"
+        ? "role-curator"
+        : currentUser.role === "Администратор"
+        ? "role-admin"
+        : "role-helper";
+
+      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
+
+      document.getElementById("userInfoLine").innerHTML =
+        `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>`;
+
+      const adminTabBtn = document.getElementById("adminTabBtn");
+      if (hasAdminAccess(currentUser)) {
+        adminTabBtn.style.display = "inline-block";
+        loadAdminPanel();
+      } else {
+        adminTabBtn.style.display = "none";
+      }
+
+      renderCheat();
+      startQuiz("all");
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentUser = null;
+      localStorage.removeItem("sky_session_nick");
+      document.getElementById("appScreen").style.display = "none";
+      document.getElementById("authScreen").style.display = "block";
+      loginAlert.className = "alert";
+    });
+
+    // АДМИН-ПАНЕЛЬ
+    async function loadAdminPanel() {
+      if (!hasAdminAccess(currentUser)) return;
+      const all = await Store.getAllUsers();
+      const users = Object.values(all);
+
+      const pending = users.filter((u) => u.status === "pending");
+      const approved = users.filter((u) => u.status === "approved");
+      const totalTests = approved.reduce((sum, u) => sum + (u.testsCompleted || 0), 0);
+
+      document.getElementById("statPending").textContent = pending.length;
+      document.getElementById("statApproved").textContent = approved.length;
+      document.getElementById("statTests").textContent = totalTests;
+
+      const pendingList = document.getElementById("pendingList");
+      if (pending.length === 0) {
+        pendingList.innerHTML = `<div class="muted">Новых заявок на рассмотрение сейчас нет.</div>`;
+      } else {
+        pendingList.innerHTML = pending
+          .map(
+            (u) => `
+            <div class="user-card">
+              <div>
+                <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge">${u.role}</span></div>
+                <div class="muted" style="font-size: 12px;">Подана: ${u.createdAt || "—"} ${u.note ? "• Комментарий: " + u.note : ""}</div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn ok sm" onclick="approveUser('${u.nick}')">Одобрить вход</button>
+                <button class="btn danger sm" onclick="rejectUser('${u.nick}')">Отклонить</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const approvedList = document.getElementById("approvedList");
+      approvedList.innerHTML = approved
+        .map((u) => {
+          const isChief = u.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase();
+          const roleText = isChief ? "Главный куратор" : u.role;
+          const scoreText = u.bestScore ? `Лучший результат: ${u.bestScore}` : "Тесты ещё не проходил";
+          const canManage = !isChief && (isChiefCurator(currentUser) || u.role === "Хеллпер");
+
+          return `
+            <div class="user-card">
+              <div>
+                <div style="font-weight: 800; font-size: 15px;">
+                  ${u.nick} <span class="role-badge ${isChief ? "role-chief" : ""}">${roleText}</span>
+                </div>
+                <div class="muted" style="font-size: 12px;">
+                  Пройдено тестов: ${u.testsCompleted || 0} • ${scoreText}
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                ${
+                  canManage
+                    ? `
+                    <select class="select" style="padding: 6px 10px; font-size: 12px; width: auto;" onchange="changeUserRole('${u.nick}', this.value)">
+                      <option value="Хеллпер" ${u.role === "Хеллпер" ? "selected" : ""}>Хеллпер</option>
+                      <option value="Администратор" ${u.role === "Администратор" ? "selected" : ""}>Администратор</option>
+                      <option value="Куратор" ${u.role === "Куратор" ? "selected" : ""}>Куратор</option>
+                    </select>
+                    <button class="btn danger sm" onclick="removeUser('${u.nick}')">Удалить</button>
+                  `
+                    : `<span class="muted" style="font-size: 12px;">Системный аккаунт</span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.approveUser = async function (nick) {
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.status = "approved";
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.rejectUser = async function (nick) {
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.status = "rejected";
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.changeUserRole = async function (nick, newRole) {
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.role = newRole;
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.removeUser = async function (nick) {
+      if (!confirm(`Удалить аккаунт ${nick} из системы?`)) return;
+      await Store.deleteUser(nick);
+      loadAdminPanel();
+    };
+
+    document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminPanel);
+
+    // БАЗА ТЕРМИНОВ ТРЕНАЖЁРА №1
     const TERMS = [
       {
         term: "DB",
@@ -477,7 +984,7 @@
         term: "Соучастие в DM",
         desc: "Соучастие в причинении ущерба здоровью игрового персонажа или транспортному средству без весомой на то игровой причины (например: водитель везёт авто, а пассажир расстреливает игроков)",
         punish: "Заключение в ДеМоргане на 60 – 100 минут",
-        note: "Водитель, который содействует стрельбе/нанесению урона без причины, несёт ответственность за соучастие в DM."
+        note: "Водитель, который содействует стрельбе без причины, несёт ответственность за соучастие в DM."
       },
       {
         term: "PG",
@@ -548,15 +1055,11 @@
       const list = [];
       TERMS.forEach((item) => {
         if (mode === "all" || mode === "term") {
-          const wrongs = shuffle(TERMS.filter((x) => x.term !== item.term))
-            .slice(0, 3)
-            .map((x) => x.term);
-          const opts = shuffle([item.term, ...wrongs]);
+          const wrongs = shuffle(TERMS.filter((x) => x.term !== item.term)).slice(0, 3).map((x) => x.term);
           list.push({
-            kind: "term",
             label: "ОПРЕДЕЛИ ТЕРМИН",
             question: `Какой термин соответствует описанию: «${item.desc}»?`,
-            options: opts,
+            options: shuffle([item.term, ...wrongs]),
             answer: item.term,
             explain: `${item.term} — ${item.note} Наказание: ${item.punish}.`
           });
@@ -564,12 +1067,10 @@
         if (mode === "all" || mode === "punish") {
           const uniquePunishes = [...new Set(TERMS.filter((x) => x.punish !== item.punish).map((x) => x.punish))];
           const wrongs = shuffle(uniquePunishes).slice(0, 3);
-          const opts = shuffle([item.punish, ...wrongs]);
           list.push({
-            kind: "punish",
             label: "МЕРА НАКАЗАНИЯ",
             question: `Какая мера наказания предусмотрена за термин «${item.term}» (${item.desc})?`,
-            options: opts,
+            options: shuffle([item.punish, ...wrongs]),
             answer: item.punish,
             explain: `${item.note} По регламенту для «${item.term}» применяется: ${item.punish}.`
           });
@@ -578,14 +1079,7 @@
       return shuffle(list);
     }
 
-    let state = {
-      mode: "all",
-      questions: [],
-      index: 0,
-      score: 0,
-      streak: 0,
-      answered: false
-    };
+    let state = { mode: "all", questions: [], index: 0, score: 0, streak: 0, answered: false };
 
     const qCounter = document.getElementById("qCounter");
     const streakBadge = document.getElementById("streakBadge");
@@ -598,16 +1092,18 @@
     const feedbackTitle = document.getElementById("feedbackTitle");
     const feedbackText = document.getElementById("feedbackText");
     const nextBtn = document.getElementById("nextBtn");
-    const restartBtn = document.getElementById("restartBtn");
 
     function startQuiz(mode = state.mode) {
-      state.mode = mode;
-      state.questions = buildQuestions(mode);
-      state.index = 0;
-      state.score = 0;
-      state.streak = 0;
-      state.answered = false;
+      state = { mode, questions: buildQuestions(mode), index: 0, score: 0, streak: 0, answered: false };
       renderQuestion();
+    }
+
+    async function saveTestResult(score, total) {
+      if (!currentUser) return;
+      const pct = Math.round((score / total) * 100);
+      currentUser.testsCompleted = (currentUser.testsCompleted || 0) + 1;
+      currentUser.bestScore = `${score}/${total} (${pct}%)`;
+      await Store.saveUser(currentUser.nick, currentUser);
     }
 
     function renderQuestion() {
@@ -618,10 +1114,12 @@
         qTypeLabel.textContent = "ИТОГ ТРЕНИРОВКИ";
         qText.textContent = `Вы набрали ${state.score} из ${total} (${Math.round((state.score / total) * 100)}%).`;
         optionsBox.innerHTML = "";
+        feedbackBox.style.display = "block";
         feedbackBox.className = "feedback show ok";
-        feedbackTitle.textContent = "Тренировка завершена!";
-        feedbackText.textContent = "Нажмите «Начать заново» или выберите другой режим, чтобы закрепить материал.";
+        feedbackTitle.textContent = "Результат сохранён в системе!";
+        feedbackText.textContent = "Нажмите «Начать заново» или выберите другой режим для повторной тренировки.";
         nextBtn.disabled = true;
+        saveTestResult(state.score, total);
         return;
       }
 
@@ -639,13 +1137,12 @@
       qTypeLabel.textContent = q.label;
       qText.textContent = q.question;
 
-      const keys = ["1", "2", "3", "4"];
       optionsBox.innerHTML = "";
       q.options.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "opt";
         btn.dataset.value = opt;
-        btn.innerHTML = `<span class="opt-key">${keys[idx] || idx + 1}</span><span>${opt}</span>`;
+        btn.innerHTML = `<span class="opt-key">${idx + 1}</span><span>${opt}</span>`;
         btn.addEventListener("click", () => handleAnswer(opt, btn));
         optionsBox.appendChild(btn);
       });
@@ -657,13 +1154,9 @@
 
       const q = state.questions[state.index];
       const isCorrect = selected === q.answer;
-      const allBtns = optionsBox.querySelectorAll(".opt");
-
-      allBtns.forEach((b) => {
+      optionsBox.querySelectorAll(".opt").forEach((b) => {
         b.disabled = true;
-        if (b.dataset.value === q.answer) {
-          b.classList.add("correct");
-        }
+        if (b.dataset.value === q.answer) b.classList.add("correct");
       });
 
       feedbackBox.style.display = "block";
@@ -692,7 +1185,7 @@
       renderQuestion();
     });
 
-    restartBtn.addEventListener("click", () => startQuiz(state.mode));
+    document.getElementById("restartBtn").addEventListener("click", () => startQuiz(state.mode));
 
     document.querySelectorAll("#modeButtons .btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -710,11 +1203,10 @@
         const view = btn.dataset.view;
         document.getElementById("trainerView").style.display = view === "trainer1" ? "block" : "none";
         document.getElementById("cheatView").style.display = view === "cheat" ? "block" : "none";
+        document.getElementById("adminView").style.display = view === "admin" ? "block" : "none";
+        if (view === "admin") loadAdminPanel();
       });
     });
-
-    const refList = document.getElementById("refList");
-    const searchInput = document.getElementById("searchInput");
 
     function renderCheat(filter = "") {
       const query = filter.trim().toLowerCase();
@@ -724,10 +1216,10 @@
           t.desc.toLowerCase().includes(query) ||
           t.punish.toLowerCase().includes(query)
       );
-
-      refList.innerHTML = filtered
-        .map(
-          (t) => `
+      document.getElementById("refList").innerHTML =
+        filtered
+          .map(
+            (t) => `
           <div class="ref-item">
             <div class="ref-head">
               <span class="ref-term">${t.term}</span>
@@ -736,16 +1228,14 @@
             <div class="muted">${t.desc}</div>
           </div>
         `
-        )
-        .join("") || `<div class="muted">Ничего не найдено по запросу «${filter}».</div>`;
+          )
+          .join("") || `<div class="muted">Ничего не найдено по запросу «${filter}».</div>`;
     }
 
-    searchInput.addEventListener("input", (e) => renderCheat(e.target.value));
+    document.getElementById("searchInput").addEventListener("input", (e) => renderCheat(e.target.value));
 
     document.addEventListener("keydown", (e) => {
-      const trainerVisible = document.getElementById("trainerView").style.display !== "none";
-      if (!trainerVisible) return;
-
+      if (!currentUser || document.getElementById("trainerView").style.display === "none") return;
       const keyMap = { "1": 0, "2": 1, "3": 2, "4": 3 };
       if (keyMap[e.key] !== undefined && !state.answered) {
         const btns = optionsBox.querySelectorAll(".opt");
@@ -756,8 +1246,17 @@
       }
     });
 
-    renderCheat();
-    startQuiz("all");
+    // Автовход при обновлении страницы, если сессия активна
+    (async function initSession() {
+      const savedNick = localStorage.getItem("sky_session_nick");
+      if (savedNick) {
+        const user = await Store.getUser(savedNick);
+        if (user && user.status === "approved") {
+          currentUser = user;
+          enterPortal();
+        }
+      }
+    })();
   </script>
 </body>
 </html>
