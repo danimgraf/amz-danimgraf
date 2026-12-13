@@ -177,12 +177,28 @@
     .role-curator { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); }
     .role-admin { color: #c084fc; border-color: rgba(192, 132, 252, 0.4); background: rgba(192, 132, 252, 0.12); }
     .role-helper { color: #86efac; border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); }
+    .role-senior-helper { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.15); }
     .role-ext { color: #67e8f9; border-color: rgba(103, 232, 249, 0.45); background: rgba(103, 232, 249, 0.12); }
     .role-frozen { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.18); }
 
     h1 { font-size: 24px; margin-bottom: 8px; }
     h2 { font-size: 19px; margin-bottom: 10px; }
     .muted { color: var(--muted); font-size: 14px; }
+
+    .grad-banner {
+      display: none;
+      padding: 16px 18px;
+      border-radius: 15px;
+      margin: 14px 0 18px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #d1fae5;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.15);
+    }
+
+    .grad-banner.show { display: block; }
 
     /* АВАТАРКИ */
     .avatar-row {
@@ -216,7 +232,7 @@
 
     .avatar-picker-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 12px;
       margin-top: 10px;
     }
@@ -267,6 +283,7 @@
     .avatar-label {
       font-size: 12px;
       font-weight: 700;
+      text-align: center;
     }
 
     .mini-avatar {
@@ -334,17 +351,6 @@
 
     .auth-box { max-width: 540px; margin: 0 auto; }
 
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-      background: rgba(7, 11, 23, 0.7);
-      padding: 6px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-    }
-
     .form-group { margin-bottom: 14px; }
     .form-label {
       display: block;
@@ -356,13 +362,14 @@
 
     .pass-warn {
       margin-top: 7px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 10px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.42);
+      line-height: 1.45;
     }
 
     .input, .select, .textarea {
@@ -650,7 +657,7 @@
       </div>
     </div>
 
-    <!-- НАЧАЛЬНАЯ СТРАНИЦА -->
+    <!-- НАЧАЛЬНАЯ СТРАНИЦА: ТОЛЬКО ВХОД В АККАУНТ -->
     <div id="authScreen" class="auth-wrap">
       <div class="panel">
         <div class="welcome-banner">
@@ -659,7 +666,7 @@
             Приветствуем вас на сайте тренажёров хелперов Amazing Online для сервера SKY by Danim_Graf
           </div>
           <p class="welcome-sub">
-            Для входа в систему необходимо подать заявку — после одобрения в личном кабинете откроется доступ к тренажёрам.
+            Вход выполняется по аккаунту, созданному куратором.
           </p>
 
           <div class="features-strip">
@@ -668,8 +675,8 @@
               <div class="feature-desc">Проверка определений, исключений и наказаний</div>
             </div>
             <div class="feature-box">
-              <div class="feature-title">Доступ по заявкам</div>
-              <div class="feature-desc">Подтверждение для хелперов, администраторов и кураторов</div>
+              <div class="feature-title">Аккаунты от кураторов</div>
+              <div class="feature-desc">Выдача доступа для хелперов, повышенных хелперов, администраторов и кураторов</div>
             </div>
             <div class="feature-box">
               <div class="feature-title">Сводка прохождений</div>
@@ -679,53 +686,22 @@
         </div>
 
         <div class="auth-box">
-          <div class="auth-tabs">
-            <button class="btn active" id="tabLoginBtn" type="button">Вход в аккаунт</button>
-            <button class="btn" id="tabApplyBtn" type="button">Подать заявку</button>
-          </div>
-
+          <h2>Вход в аккаунт</h2>
           <form id="loginForm">
             <div class="form-group">
               <label class="form-label">Игровой никнейм (Name_Surname)</label>
               <input type="text" class="input" id="loginNick" placeholder="Например: Danim_Graf" required />
             </div>
             <div class="form-group">
-              <label class="form-label">Пароль</label>
-              <input type="password" class="input" id="loginPass" placeholder="Введите пароль" required />
+              <label class="form-label">Код доступа</label>
+              <input type="password" class="input" id="loginPass" placeholder="Введите код доступа" required />
+              <div class="pass-warn">
+                Администрация не отвечает за данные, оставленные на сайте. Не указывайте свои настоящие пароли (от Амазинга, ВК и других сервисов).
+              </div>
             </div>
             <button type="submit" class="btn primary" style="width: 100%;">Войти в систему</button>
             <div class="alert" id="loginAlert"></div>
           </form>
-
-          <form id="applyForm" style="display: none;">
-            <div class="form-group">
-              <label class="form-label">Игровой никнейм (формат Name_Surname)</label>
-              <input type="text" class="input" id="applyNick" placeholder="Например: Ivan_Ivanov" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Должность на сервере SKY</label>
-              <select class="select" id="applyRole" required>
-                <option value="Хеллпер">Хелпер</option>
-                <option value="Администратор">Администратор</option>
-                <option value="Куратор">Куратор</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Пароль для входа после одобрения</label>
-              <input type="password" class="input" id="applyPass" placeholder="Минимум 4 символа" minlength="4" required />
-              <div class="pass-warn">НЕ В КОЕМ СЛУЧАЕ НЕ УКАЗЫВАЙТЕ ПАРОЛИ ОТ АМАЗИНГА, ВК И ДРУГИХ СЕТЕЙ</div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Комментарий / ссылка на ВК или форум (необязательно)</label>
-              <input type="text" class="input" id="applyNote" placeholder="Например: vk.com/id..." />
-            </div>
-            <button type="submit" class="btn primary" style="width: 100%;">Отправить заявку</button>
-            <div class="alert" id="applyAlert"></div>
-          </form>
-
-          <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
-            <button type="button" class="btn sm" id="checkStatusBtn">Проверить статус заявки</button>
-          </div>
         </div>
       </div>
     </div>
@@ -748,18 +724,22 @@
         <nav class="nav-pills" id="topNav"></nav>
       </header>
 
-      <!-- ЛИЧНЫЙ КАБИНЕТ ХЕЛПЕРА -->
+      <!-- ЛИЧНЫЙ КАБИНЕТ ХЕЛПЕРА / ПОВЫШЕННОГО ХЕЛПЕРА -->
       <section id="profileView" style="display: none;">
         <div class="panel">
           <span class="tag">Личный кабинет</span>
           <h1>Профиль и результаты</h1>
+
+          <div class="grad-banner" id="seniorHelperBanner">
+            Ты успешно прошел путь обучения, теперь этот сайт тебе почти не нужен
+          </div>
 
           <div class="item-card" style="margin: 14px 0 18px;">
             <div class="avatar-row" style="margin-bottom: 10px;">
               <div class="avatar-preview" id="profileAvatarPreview"></div>
               <div>
                 <h2 style="margin-bottom: 4px;">Аватарка профиля</h2>
-                <div class="muted">Выберите один из доступных вариантов — аватарка сохранится в вашем аккаунте.</div>
+                <div class="muted">Выберите скин — аватарка сохранится в вашем аккаунте.</div>
               </div>
             </div>
             <div class="avatar-picker-grid" id="profileAvatarGrid"></div>
@@ -851,33 +831,6 @@
         </div>
       </section>
 
-      <!-- СМЕНА ПАРОЛЯ -->
-      <section id="passwordView" style="display: none;">
-        <div class="panel" style="max-width: 540px; margin: 0 auto;">
-          <span class="tag">Безопасность аккаунта</span>
-          <h1>Смена пароля</h1>
-          <p class="muted" style="margin-bottom: 16px;">Обновление пароля для аккаунта <strong id="passNickLabel"></strong>.</p>
-
-          <form id="changePassForm">
-            <div class="form-group">
-              <label class="form-label">Текущий пароль</label>
-              <input type="password" class="input" id="currentPassInput" placeholder="Введите текущий пароль" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Новый пароль</label>
-              <input type="password" class="input" id="newPassInput" placeholder="Минимум 4 символа" minlength="4" required />
-              <div class="pass-warn">НЕ В КОЕМ СЛУЧАЕ НЕ УКАЗЫВАЙТЕ ПАРОЛИ ОТ АМАЗИНГА, ВК И ДРУГИХ СЕТЕЙ</div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Повторите новый пароль</label>
-              <input type="password" class="input" id="confirmPassInput" placeholder="Введите новый пароль ещё раз" minlength="4" required />
-            </div>
-            <button type="submit" class="btn primary" style="width: 100%;">Сохранить новый пароль</button>
-            <div class="alert" id="changePassAlert"></div>
-          </form>
-        </div>
-      </section>
-
       <!-- КОНСТРУКТОР И РЕДАКТОР ТРЕНАЖЁРОВ -->
       <section id="builderView" style="display: none;">
         <div class="panel">
@@ -959,7 +912,7 @@
               <div class="avatar-preview" id="adminAvatarPreview"></div>
               <div>
                 <h2 style="margin-bottom: 4px;">Ваша аватарка</h2>
-                <div class="muted">Выберите аватарку для вашего аккаунта в системе.</div>
+                <div class="muted">Выберите скин для вашего аккаунта в системе.</div>
               </div>
             </div>
             <div class="avatar-picker-grid" id="adminAvatarGrid"></div>
@@ -968,7 +921,7 @@
 
           <div class="admin-grid">
             <div class="stat-card">
-              <div class="muted">Ожидают одобрения</div>
+              <div class="muted">Ожидают активации</div>
               <div class="stat-num" id="statPending">0</div>
             </div>
             <div class="stat-card">
@@ -997,7 +950,8 @@
                 <div class="form-group">
                   <label class="form-label">Должность</label>
                   <select class="select" id="newAccRole" required>
-                    <option value="Хеллпер">Хеллпер</option>
+                    <option value="Хелпер">Хелпер</option>
+                    <option value="Повышенный хелпер">Повышенный хелпер</option>
                     <option value="Администратор">Администратор</option>
                     <option value="Куратор">Куратор</option>
                   </select>
@@ -1005,22 +959,24 @@
                 <div class="form-group">
                   <label class="form-label">Статус аккаунта</label>
                   <select class="select" id="newAccStatus">
-                    <option value="approved">Одобрен (сразу активен)</option>
+                    <option value="approved">Активен (сразу доступен)</option>
                     <option value="pending">На проверке</option>
                   </select>
                 </div>
               </div>
               <div class="form-group">
-                <label class="form-label">Пароль аккаунта</label>
+                <label class="form-label">Код доступа аккаунта</label>
                 <input type="password" class="input" id="newAccPass" placeholder="Минимум 4 символа" minlength="4" required />
-                <div class="pass-warn">НЕ В КОЕМ СЛУЧАЕ НЕ УКАЗЫВАЙТЕ ПАРОЛИ ОТ АМАЗИНГА, ВК И ДРУГИХ СЕТЕЙ</div>
+                <div class="pass-warn">
+                  Администрация не отвечает за данные, оставленные на сайте. Не указывайте свои настоящие пароли (от Амазинга, ВК и других сервисов).
+                </div>
               </div>
               <button type="submit" class="btn ok">Создать аккаунт</button>
               <div class="alert" id="createAccountAlert"></div>
             </form>
           </div>
 
-          <h2>Новые заявки на доступ</h2>
+          <h2>Аккаунты на проверке</h2>
           <div class="admin-list" id="pendingList" style="margin-bottom: 22px;"></div>
 
           <h2>Пользователи и сводка по тренажёрам</h2>
@@ -1029,7 +985,7 @@
       </section>
 
       <footer class="footer">
-        Amazing Online SKY • Тренажёр для хелперов by Danim_Graf • Клавиши 1–4 для ответа, Enter — далее
+        Amazing Online SKY • Тренажёр для хелперов by Danim_Graf • Администрация не отвечает за данные на сайте — не вводите настоящие пароли
       </footer>
     </div>
   </div>
@@ -1055,9 +1011,9 @@
     const useFirebase = FIREBASE_DB_URL.trim().startsWith("https://");
 
     const AVATAR_OPTIONS = [
-      { id: "Рыжик", name: "Вариант 1 (Рыжик)", src: "14.png" },
-      { id: "Мейби Бейби", name: "Вариант 2 (Мейби Бейби)", src: "835.png" },
-      { id: "Магическая девочка", name: "Вариант 3 (Магическая девочка)", src: "895.png" }
+      { id: "14.png", name: "Рыжик", src: "14.png" },
+      { id: "835.png", name: "Мейби Бейби", src: "835.png" },
+      { id: "895.png", name: "Магическая школьница", src: "895.png" }
     ];
 
     function getAvatarOption(avatarId) {
@@ -1067,6 +1023,19 @@
     function renderAvatarImgHTML(avatarId, fallbackText = "SKY") {
       const av = getAvatarOption(avatarId);
       return `<img src="${av.src}" alt="${av.name}" onerror="this.remove(); this.parentElement.textContent='${fallbackText}';" />`;
+    }
+
+    function normalizeRoleName(role) {
+      if (role === "Хеллпер") return "Хелпер";
+      return role || "Хелпер";
+    }
+
+    function getRoleBadgeClass(role, isChief) {
+      if (isChief || role === "Главный куратор") return "role-chief";
+      if (role === "Куратор") return "role-curator";
+      if (role === "Администратор") return "role-admin";
+      if (role === "Повышенный хелпер") return "role-senior-helper";
+      return "role-helper";
     }
 
     const TRAINER_1_ITEMS = [
@@ -1377,7 +1346,7 @@
         term: "Bass Boosted",
         desc: "Проигрывание музыки с некомфортными низкими частотами через музыкальный центр или аудиосистему",
         punish: "Замечание; при игнорировании — выгрузка муз. центра/аудиосистемы и ДеМорган на 30 – 60 минут",
-        note: "При систематических нарушениях аудиосистема может быть изъята без предупреждения."
+        note: "При систематических нарушениях аудиосистема может быть изъята администрацией без предупреждения."
       },
       {
         term: "Реклама (музыкальный центр / аудиосистема)",
@@ -1408,7 +1377,7 @@
           const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
           return (await res.json()) || {};
         }
-        return JSON.parse(localStorage.getItem("sky_users_v5") || "{}");
+        return JSON.parse(localStorage.getItem("sky_users_v6") || "{}");
       },
       async getUser(nick) {
         const key = nick.trim();
@@ -1431,7 +1400,7 @@
         }
         const all = await this.getAllUsers();
         all[key] = userObj;
-        localStorage.setItem("sky_users_v5", JSON.stringify(all));
+        localStorage.setItem("sky_users_v6", JSON.stringify(all));
       },
       async deleteUser(nick) {
         const key = nick.trim();
@@ -1443,7 +1412,7 @@
         }
         const all = await this.getAllUsers();
         delete all[key];
-        localStorage.setItem("sky_users_v5", JSON.stringify(all));
+        localStorage.setItem("sky_users_v6", JSON.stringify(all));
       },
       async getTrainers() {
         if (useFirebase) {
@@ -1459,14 +1428,14 @@
           }
           return data;
         }
-        const saved = JSON.parse(localStorage.getItem("sky_trainers_v5") || "null");
+        const saved = JSON.parse(localStorage.getItem("sky_trainers_v6") || "null");
         if (!saved || Object.keys(saved).length === 0) {
-          localStorage.setItem("sky_trainers_v5", JSON.stringify(DEFAULT_TRAINERS));
+          localStorage.setItem("sky_trainers_v6", JSON.stringify(DEFAULT_TRAINERS));
           return structuredClone(DEFAULT_TRAINERS);
         }
         if (!saved.trainer_2) {
           saved.trainer_2 = structuredClone(DEFAULT_TRAINERS.trainer_2);
-          localStorage.setItem("sky_trainers_v5", JSON.stringify(saved));
+          localStorage.setItem("sky_trainers_v6", JSON.stringify(saved));
         }
         return saved;
       },
@@ -1479,14 +1448,14 @@
           });
           return;
         }
-        localStorage.setItem("sky_trainers_v5", JSON.stringify(trainersObj));
+        localStorage.setItem("sky_trainers_v6", JSON.stringify(trainersObj));
       },
       async getSiteLock() {
         if (useFirebase) {
           const res = await fetch(`${FIREBASE_DB_URL}/siteLock.json`);
           return (await res.json()) || { closed: false, reason: "" };
         }
-        return JSON.parse(localStorage.getItem("sky_site_lock_v5") || '{"closed":false,"reason":""}');
+        return JSON.parse(localStorage.getItem("sky_site_lock_v6") || '{"closed":false,"reason":""}');
       },
       async saveSiteLock(lockObj) {
         if (useFirebase) {
@@ -1497,7 +1466,7 @@
           });
           return;
         }
-        localStorage.setItem("sky_site_lock_v5", JSON.stringify(lockObj));
+        localStorage.setItem("sky_site_lock_v6", JSON.stringify(lockObj));
       }
     };
 
@@ -1507,7 +1476,8 @@
 
     function isCuratorOrAbove(user) {
       if (!user || user.status !== "approved") return false;
-      return isChiefCurator(user) || user.role === "Главный куратор" || user.role === "Куратор";
+      const r = normalizeRoleName(user.role);
+      return isChiefCurator(user) || r === "Главный куратор" || r === "Куратор";
     }
 
     function hasExtendedAccess(user) {
@@ -1517,7 +1487,8 @@
 
     function hasAdminAccess(user) {
       if (!user || user.status !== "approved") return false;
-      return hasExtendedAccess(user) || user.role === "Администратор";
+      const r = normalizeRoleName(user.role);
+      return hasExtendedAccess(user) || r === "Администратор";
     }
 
     let currentUser = null;
@@ -1536,14 +1507,8 @@
       const avatarId = currentUser.avatar || AVATAR_OPTIONS[0].id;
       document.getElementById("topBrandAvatar").innerHTML = renderAvatarImgHTML(avatarId, "SKY");
 
-      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
-      const roleClass = isChiefCurator(currentUser)
-        ? "role-chief"
-        : displayRole === "Куратор"
-        ? "role-curator"
-        : displayRole === "Администратор"
-        ? "role-admin"
-        : "role-helper";
+      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : normalizeRoleName(currentUser.role);
+      const roleClass = getRoleBadgeClass(displayRole, isChiefCurator(currentUser));
 
       const extTag =
         !isChiefCurator(currentUser) && currentUser.extendedAccess
@@ -1571,9 +1536,9 @@
           return `
             <button type="button" class="avatar-option ${isSel ? "selected" : ""}" data-avatar-id="${av.id}">
               <div class="avatar-thumb">
-                <img src="${av.src}" alt="${av.name}" onerror="this.remove(); this.parentElement.textContent='${av.id}';" />
+                <img src="${av.src}" alt="${av.name}" onerror="this.remove(); this.parentElement.textContent='${av.name}';" />
               </div>
-              <span class="avatar-label">${isSel ? "Выбрано • " : ""}${av.id}</span>
+              <span class="avatar-label">${isSel ? "✓ " : ""}${av.name}</span>
             </button>
           `;
         }).join("");
@@ -1581,13 +1546,14 @@
         gridEl.querySelectorAll(".avatar-option").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const chosenId = btn.dataset.avatarId;
+            const chosenObj = getAvatarOption(chosenId);
             currentUser.avatar = chosenId;
             await Store.saveUser(currentUser.nick, currentUser);
             updateHeaderUserDisplay();
             renderAvatarPicker("profileAvatarPreview", "profileAvatarGrid", "profileAvatarAlert");
             renderAvatarPicker("adminAvatarPreview", "adminAvatarGrid", "adminAvatarAlert");
             if (alertEl) {
-              showAlert(alertEl, "ok", `Аватарка (${chosenId}) сохранена.`);
+              showAlert(alertEl, "ok", `Аватарка «${chosenObj.name}» сохранена.`);
             }
             if (hasAdminAccess(currentUser) && document.getElementById("adminView").style.display !== "none") {
               loadAdminPanel();
@@ -1630,95 +1596,8 @@
       document.getElementById("loginNick").value = CHIEF_CURATOR_NICK;
     });
 
-    const tabLoginBtn = document.getElementById("tabLoginBtn");
-    const tabApplyBtn = document.getElementById("tabApplyBtn");
     const loginForm = document.getElementById("loginForm");
-    const applyForm = document.getElementById("applyForm");
     const loginAlert = document.getElementById("loginAlert");
-    const applyAlert = document.getElementById("applyAlert");
-
-    tabLoginBtn.addEventListener("click", () => {
-      tabLoginBtn.classList.add("active");
-      tabApplyBtn.classList.remove("active");
-      loginForm.style.display = "block";
-      applyForm.style.display = "none";
-      loginAlert.className = "alert";
-    });
-
-    tabApplyBtn.addEventListener("click", () => {
-      tabApplyBtn.classList.add("active");
-      tabLoginBtn.classList.remove("active");
-      applyForm.style.display = "block";
-      loginForm.style.display = "none";
-      applyAlert.className = "alert";
-    });
-
-    applyForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (await refreshSiteLockUI()) return;
-
-      const nick = document.getElementById("applyNick").value.trim();
-      const role = document.getElementById("applyRole").value;
-      const password = document.getElementById("applyPass").value;
-      const note = document.getElementById("applyNote").value.trim();
-
-      if (!nick) return;
-      if (nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
-        showAlert(applyAlert, "warn", "Никнейм Danim_Graf закреплён за главным куратором.");
-        return;
-      }
-
-      try {
-        const existing = await Store.getUser(nick);
-        if (existing) {
-          if (existing.status === "approved") {
-            showAlert(applyAlert, "warn", `Аккаунт ${nick} уже одобрен.`);
-          } else {
-            showAlert(applyAlert, "warn", `Заявка для ${nick} уже подана и ожидает одобрения.`);
-          }
-          return;
-        }
-
-        await Store.saveUser(nick, {
-          nick,
-          role,
-          password,
-          note,
-          avatar: AVATAR_OPTIONS[0].id,
-          status: "pending",
-          extendedAccess: false,
-          createdAt: new Date().toLocaleString("ru-RU"),
-          testsCompleted: 0,
-          bestScore: null,
-          history: []
-        });
-
-        showAlert(applyAlert, "ok", `Заявка от ${nick} (${role}) отправлена.`);
-        applyForm.reset();
-      } catch (err) {
-        showAlert(applyAlert, "bad", "Ошибка отправки заявки.");
-      }
-    });
-
-    document.getElementById("checkStatusBtn").addEventListener("click", async () => {
-      const nick = (document.getElementById("loginNick").value || document.getElementById("applyNick").value).trim();
-      if (!nick) {
-        showAlert(loginAlert, "warn", "Введите игровой никнейм для проверки статуса.");
-        return;
-      }
-      const user = await Store.getUser(nick);
-      if (!user) {
-        showAlert(loginAlert, "bad", `Заявка с никнеймом «${nick}» не найдена.`);
-      } else if (user.status === "frozen") {
-        showAlert(loginAlert, "bad", "Доступ временно ограничен администратором, если это ошибка - обратитесь к следящему.");
-      } else if (user.status === "pending") {
-        showAlert(loginAlert, "warn", `Заявка «${nick}» (${user.role}) на рассмотрении.`);
-      } else if (user.status === "rejected") {
-        showAlert(loginAlert, "bad", `Заявка «${nick}» отклонена.`);
-      } else {
-        showAlert(loginAlert, "ok", `Доступ для «${nick}» (${user.role}) одобрен.`);
-      }
-    });
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1752,12 +1631,12 @@
         }
 
         if (!user) {
-          showAlert(loginAlert, "bad", "Аккаунт не найден. Сначала подайте заявку.");
+          showAlert(loginAlert, "bad", "Аккаунт не найден. Обратитесь к куратору для создания аккаунта.");
           return;
         }
 
         if (user.password !== password) {
-          showAlert(loginAlert, "bad", "Неверный пароль.");
+          showAlert(loginAlert, "bad", "Неверный код доступа.");
           return;
         }
 
@@ -1767,7 +1646,7 @@
         }
 
         if (user.status === "pending") {
-          showAlert(loginAlert, "warn", "Заявка ещё не одобрена.");
+          showAlert(loginAlert, "warn", "Аккаунт ещё не активирован куратором.");
           return;
         }
 
@@ -1776,13 +1655,14 @@
           return;
         }
 
+        user.role = normalizeRoleName(user.role);
         if (!user.avatar) {
           user.avatar = AVATAR_OPTIONS[0].id;
-          await Store.saveUser(user.nick, user);
         }
+        await Store.saveUser(user.nick, user);
 
         currentUser = user;
-        localStorage.setItem("sky_session_nick_v5", user.nick);
+        localStorage.setItem("sky_session_nick_v6", user.nick);
         await enterPortal();
       } catch (err) {
         showAlert(loginAlert, "bad", "Ошибка входа.");
@@ -1807,7 +1687,6 @@
         ${cabinetBtn}
         ${trainerButtons}
         <button class="btn" data-view="cheat">Шпаргалка</button>
-        <button class="btn" data-view="password">Сменить пароль</button>
         ${builderBtn}
         <button class="btn danger sm" id="logoutBtn">Выйти</button>
       `;
@@ -1824,7 +1703,7 @@
 
       document.getElementById("logoutBtn").addEventListener("click", async () => {
         currentUser = null;
-        localStorage.removeItem("sky_session_nick_v5");
+        localStorage.removeItem("sky_session_nick_v6");
         document.getElementById("appScreen").style.display = "none";
         document.getElementById("authScreen").style.display = "block";
         loginAlert.className = "alert";
@@ -1849,17 +1728,12 @@
       document.getElementById("profileView").style.display = viewName === "profile" ? "block" : "none";
       document.getElementById("trainerView").style.display = viewName === "trainer" ? "block" : "none";
       document.getElementById("cheatView").style.display = viewName === "cheat" ? "block" : "none";
-      document.getElementById("passwordView").style.display = viewName === "password" ? "block" : "none";
       document.getElementById("builderView").style.display = viewName === "builder" ? "block" : "none";
       document.getElementById("adminView").style.display = viewName === "admin" ? "block" : "none";
 
       if (viewName === "profile") renderOwnProfile();
       if (viewName === "trainer") loadActiveTrainer();
       if (viewName === "cheat") renderCheat();
-      if (viewName === "password") {
-        document.getElementById("passNickLabel").textContent = currentUser.nick;
-        document.getElementById("changePassAlert").className = "alert";
-      }
       if (viewName === "builder") renderBuilder();
       if (viewName === "admin") loadAdminPanel();
     }
@@ -1884,9 +1758,13 @@
     }
 
     function renderOwnProfile() {
+      const roleName = isChiefCurator(currentUser) ? "Главный куратор" : normalizeRoleName(currentUser.role);
+      const seniorBanner = document.getElementById("seniorHelperBanner");
+      seniorBanner.classList.toggle("show", roleName === "Повышенный хелпер");
+
       renderAvatarPicker("profileAvatarPreview", "profileAvatarGrid", "profileAvatarAlert");
       document.getElementById("profNick").textContent = currentUser.nick;
-      document.getElementById("profRole").textContent = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
+      document.getElementById("profRole").textContent = roleName;
       document.getElementById("profTests").textContent = currentUser.testsCompleted || 0;
       document.getElementById("profBest").textContent = currentUser.bestScore || "—";
 
@@ -1910,28 +1788,6 @@
           .join("");
       }
     }
-
-    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const alertBox = document.getElementById("changePassAlert");
-      const curPass = document.getElementById("currentPassInput").value;
-      const newPass = document.getElementById("newPassInput").value;
-      const confPass = document.getElementById("confirmPassInput").value;
-
-      if (!currentUser || curPass !== currentUser.password) {
-        showAlert(alertBox, "bad", "Текущий пароль указан неверно.");
-        return;
-      }
-      if (newPass !== confPass) {
-        showAlert(alertBox, "bad", "Новый пароль и подтверждение не совпадают.");
-        return;
-      }
-
-      currentUser.password = newPass;
-      await Store.saveUser(currentUser.nick, currentUser);
-      document.getElementById("changePassForm").reset();
-      showAlert(alertBox, "ok", "Пароль успешно изменён.");
-    });
 
     // КОНСТРУКТОР, РЕДАКТОР И УДАЛЕНИЕ ТРЕНАЖЁРОВ
     document.getElementById("createTrainerForm").addEventListener("submit", async (e) => {
@@ -2069,7 +1925,7 @@
       if (!hasExtendedAccess(currentUser)) return;
 
       const nick = document.getElementById("newAccNick").value.trim();
-      const role = document.getElementById("newAccRole").value;
+      const role = normalizeRoleName(document.getElementById("newAccRole").value);
       const status = document.getElementById("newAccStatus").value;
       const password = document.getElementById("newAccPass").value;
       const alertBox = document.getElementById("createAccountAlert");
@@ -2139,26 +1995,27 @@
 
       const pendingList = document.getElementById("pendingList");
       if (pending.length === 0) {
-        pendingList.innerHTML = `<div class="muted">Новых заявок нет.</div>`;
+        pendingList.innerHTML = `<div class="muted">Аккаунтов на проверке нет.</div>`;
       } else {
         pendingList.innerHTML = pending
-          .map(
-            (u) => `
-            <div class="user-card">
-              <div class="user-meta-wrap">
-                <div class="mini-avatar">${renderAvatarImgHTML(u.avatar, u.nick.slice(0, 2).toUpperCase())}</div>
-                <div>
-                  <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge">${u.role}</span></div>
-                  <div class="muted" style="font-size: 12px;">Подана: ${u.createdAt || "—"} ${u.note ? "• Комментарий: " + u.note : ""}</div>
+          .map((u) => {
+            const r = normalizeRoleName(u.role);
+            return `
+              <div class="user-card">
+                <div class="user-meta-wrap">
+                  <div class="mini-avatar">${renderAvatarImgHTML(u.avatar, u.nick.slice(0, 2).toUpperCase())}</div>
+                  <div>
+                    <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge ${getRoleBadgeClass(r, false)}">${r}</span></div>
+                    <div class="muted" style="font-size: 12px;">Создан: ${u.createdAt || "—"} ${u.note ? "• " + u.note : ""}</div>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn ok sm" onclick="approveUser('${u.nick}')">Активировать</button>
+                  <button class="btn danger sm" onclick="rejectUser('${u.nick}')">Отклонить</button>
                 </div>
               </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button class="btn ok sm" onclick="approveUser('${u.nick}')">Одобрить вход</button>
-                <button class="btn danger sm" onclick="rejectUser('${u.nick}')">Отклонить</button>
-              </div>
-            </div>
-          `
-          )
+            `;
+          })
           .join("");
       }
 
@@ -2167,7 +2024,7 @@
         .map((u) => {
           const isChief = u.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase();
           const isFrozen = u.status === "frozen";
-          const roleText = isChief ? "Главный куратор" : u.role;
+          const roleText = isChief ? "Главный куратор" : normalizeRoleName(u.role);
           const scoreText = u.bestScore ? `Лучший результат: ${u.bestScore}` : "Тесты ещё не проходил";
 
           const canExtManage = !isChief && hasExtendedAccess(currentUser);
@@ -2180,7 +2037,7 @@
                 <div>
                   <div style="font-weight: 800; font-size: 15px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                     <span>${u.nick}</span>
-                    <span class="role-badge ${isChief ? "role-chief" : ""}">${roleText}</span>
+                    <span class="role-badge ${getRoleBadgeClass(roleText, isChief)}">${roleText}</span>
                     ${u.extendedAccess && !isChief ? `<span class="role-badge role-ext">Расширенный доступ</span>` : ""}
                     ${isFrozen ? `<span class="role-badge role-frozen">Заморожен</span>` : ""}
                   </div>
@@ -2208,11 +2065,12 @@
                         : ""
                     }
                     <select class="select" style="padding: 6px 10px; font-size: 12px; width: auto;" onchange="changeUserRole('${u.nick}', this.value)">
-                      <option value="Хеллпер" ${u.role === "Хеллпер" ? "selected" : ""}>Хеллпер</option>
-                      <option value="Администратор" ${u.role === "Администратор" ? "selected" : ""}>Администратор</option>
-                      <option value="Куратор" ${u.role === "Куратор" ? "selected" : ""}>Куратор</option>
+                      <option value="Хелпер" ${roleText === "Хелпер" ? "selected" : ""}>Хелпер</option>
+                      <option value="Повышенный хелпер" ${roleText === "Повышенный хелпер" ? "selected" : ""}>Повышенный хелпер</option>
+                      <option value="Администратор" ${roleText === "Администратор" ? "selected" : ""}>Администратор</option>
+                      <option value="Куратор" ${roleText === "Куратор" ? "selected" : ""}>Куратор</option>
                     </select>
-                    <button class="btn sm" onclick="resetUserPass('${u.nick}')">Сменить пароль</button>
+                    <button class="btn sm" onclick="resetUserPass('${u.nick}')">Сменить код доступа</button>
                     <button class="btn danger sm" onclick="removeUser('${u.nick}')">Удалить</button>
                   `
                     : ""
@@ -2288,20 +2146,24 @@
       if (!hasExtendedAccess(currentUser)) return;
       const user = await Store.getUser(nick);
       if (!user) return;
-      user.role = newRole;
+      user.role = normalizeRoleName(newRole);
       await Store.saveUser(nick, user);
+      if (currentUser && currentUser.nick.toLowerCase() === nick.toLowerCase()) {
+        currentUser.role = user.role;
+        updateHeaderUserDisplay();
+      }
       loadAdminPanel();
     };
 
     window.resetUserPass = async function (nick) {
       if (!hasExtendedAccess(currentUser)) return;
-      const nextPass = prompt(`Введите новый пароль для ${nick} (не указывайте пароли от Амазинга, ВК и других сетей):`);
+      const nextPass = prompt(`Введите новый код доступа для ${nick} (не указывайте настоящие пароли):`);
       if (!nextPass || nextPass.trim().length < 4) return;
       const user = await Store.getUser(nick);
       if (!user) return;
       user.password = nextPass.trim();
       await Store.saveUser(nick, user);
-      alert(`Пароль для ${nick} обновлён.`);
+      alert(`Код доступа для ${nick} обновлён.`);
     };
 
     window.removeUser = async function (nick) {
@@ -2322,7 +2184,7 @@
       );
       document.getElementById("summaryTitle").textContent = `Сводка: ${user.nick}`;
       document.getElementById("summaryMeta").textContent =
-        `Должность: ${user.role} • Всего прохождений: ${user.testsCompleted || 0} • Лучший результат: ${user.bestScore || "—"}`;
+        `Должность: ${normalizeRoleName(user.role)} • Всего прохождений: ${user.testsCompleted || 0} • Лучший результат: ${user.bestScore || "—"}`;
 
       const list = document.getElementById("summaryList");
       const history = Array.isArray(user.history) ? user.history.slice().reverse() : [];
@@ -2695,10 +2557,11 @@
     });
 
     (async function initApp() {
-      const savedNick = localStorage.getItem("sky_session_nick_v5");
+      const savedNick = localStorage.getItem("sky_session_nick_v6");
       if (savedNick) {
         const user = await Store.getUser(savedNick);
         if (user && user.status === "approved") {
+          user.role = normalizeRoleName(user.role);
           currentUser = user;
         }
       }
