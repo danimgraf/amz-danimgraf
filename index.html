@@ -407,6 +407,13 @@
       gap: 10px;
     }
 
+    .actions-left, .actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .ref-list, .admin-list, .history-list { display: grid; gap: 10px; }
 
     .ref-item, .user-card, .item-card {
@@ -660,7 +667,7 @@
             </div>
             <div class="modes" id="modeButtons">
               <button class="btn active" data-mode="all">Все вопросы</button>
-              <button class="btn" data-mode="term">Определить термин</button>
+              <button class="btn" data-mode="term">Определить нарушение</button>
               <button class="btn" data-mode="punish">Мера наказания</button>
             </div>
           </div>
@@ -688,8 +695,13 @@
           </div>
 
           <div class="actions">
-            <button class="btn" id="restartBtn">Начать заново</button>
-            <button class="btn primary" id="nextBtn" disabled>Следующий вопрос</button>
+            <div class="actions-left">
+              <button class="btn" id="restartBtn">Начать заново</button>
+              <button class="btn warn" id="retryWrongBtn" style="display: none;">Пройти неправильные вопросы</button>
+            </div>
+            <div class="actions-right">
+              <button class="btn primary" id="nextBtn" disabled>Следующий вопрос</button>
+            </div>
           </div>
         </div>
       </section>
@@ -698,8 +710,9 @@
       <section id="cheatView" style="display: none;">
         <div class="panel">
           <span class="tag">Справочник</span>
-          <h1 style="margin-bottom: 10px;">Шпаргалка по терминам и наказаниям</h1>
-          <input type="text" class="input" style="margin-bottom: 14px;" id="searchInput" placeholder="Поиск по термину, описанию или наказанию..." />
+          <h1 style="margin-bottom: 10px;">Шпаргалка по правилам и наказаниям</h1>
+          <div class="modes" id="cheatTabs" style="margin-bottom: 12px;"></div>
+          <input type="text" class="input" style="margin-bottom: 14px;" id="searchInput" placeholder="Поиск по причине, описанию или наказанию..." />
           <div class="ref-list" id="refList"></div>
         </div>
       </section>
@@ -746,7 +759,7 @@
               <div class="builder-grid">
                 <div class="form-group">
                   <label class="form-label">Название тренажёра</label>
-                  <input type="text" class="input" id="newTrainerTitle" placeholder="Например: Тренажёр №2: Правила чата" required />
+                  <input type="text" class="input" id="newTrainerTitle" placeholder="Например: Тренажёр №3: Правила сервера" required />
                 </div>
                 <div class="form-group">
                   <label class="form-label">Короткое описание</label>
@@ -771,12 +784,12 @@
             <form id="addQuestionForm" style="margin-bottom: 18px;">
               <div class="builder-grid">
                 <div class="form-group">
-                  <label class="form-label">Термин / тема / код</label>
-                  <input type="text" class="input" id="qTermInput" placeholder="Например: MG или Мут 30 мин" required />
+                  <label class="form-label">Причина / термин / тема</label>
+                  <input type="text" class="input" id="qTermInput" placeholder="Например: MG в ГЧ" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Мера наказания / пояснение</label>
-                  <input type="text" class="input" id="qPunishInput" placeholder="Например: Мут на 30 минут" required />
+                  <label class="form-label">Мера наказания</label>
+                  <input type="text" class="input" id="qPunishInput" placeholder="Например: Блокировка голосового чата на 1 час" required />
                 </div>
               </div>
               <div class="form-group">
@@ -892,7 +905,7 @@
     const CHIEF_CURATOR_NICK = "Danim_Graf";
     const useFirebase = FIREBASE_DB_URL.trim().startsWith("https://");
 
-    const DEFAULT_TERMS = [
+    const TRAINER_1_ITEMS = [
       {
         term: "DB",
         desc: "Давить игроков с помощью транспортного средства",
@@ -967,12 +980,266 @@
       }
     ];
 
+    const TRAINER_2_ITEMS = [
+      // Общение — текстовый чат
+      {
+        term: "Реклама в /r (или /rb, /d, /j, /jb)",
+        desc: "Реклама различных игровых аспектов в чатах организаций или работ (в том числе о работе бизнеса и о наборе в семью)",
+        punish: "Замечание или Блокировка чата на 10 – 30 минут",
+        note: "Реклама игровых аспектов в чатах организаций или работ запрещена."
+      },
+      {
+        term: "NonRP в /ad",
+        desc: "Отправка неролевых, непонятных или некорректных сообщений в поле для редакции ТРК",
+        punish: "Замечание или Блокировка чата на 10 – 30 минут",
+        note: "В объявлениях ТРК допускаются только корректные и ролевые сообщения."
+      },
+      {
+        term: "NonRP в /call",
+        desc: "Отправка неролевых, непонятных или некорректных сообщений в поле для вызова игровых служб",
+        punish: "Замечание или Блокировка чата на 10 – 30 минут",
+        note: "При вызове игровых служб через /call нужно писать по существу в рамках RP."
+      },
+      {
+        term: "NonRP в /d",
+        desc: "Отправка неролевых, непонятных или некорректных сообщений в чате департамента государственных организаций",
+        punish: "Замечание или Блокировка чата на 10 – 30 минут",
+        note: "Чат департамента /d используется для служебных и корректных сообщений."
+      },
+      {
+        term: "NonRP в /todo/do/me/try",
+        desc: "Использование неролевых, непонятных или некорректных словосочетаний в чатах для отыгровки действий",
+        punish: "Замечание или Блокировка чата на 10 – 30 минут",
+        note: "Команды отыгровки /todo, /do, /me и /try должны содержать корректные RP-формулировки."
+      },
+      {
+        term: "Провокация",
+        desc: "Провокация на нарушение в чате",
+        punish: "Замечание или Блокировка чата на 10 – 30 минут",
+        note: "Подстрекательство к нарушению правил чата наказывается как Провокация."
+      },
+      {
+        term: "MG",
+        desc: "Смешивание игровой и внеигровой информации",
+        punish: "Замечание или Блокировка чата на 20 – 60 минут",
+        note: "Смешение IC и OOC информации — MG."
+      },
+      {
+        term: "Флуд",
+        desc: "Отправка однотипных по тексту или смыслу сообщений более двух раз",
+        punish: "Замечание или Блокировка чата на 20 – 60 минут",
+        note: "Более двух однотипных по тексту или смыслу сообщений подряд — Флуд."
+      },
+      {
+        term: "CAPS LOCK",
+        desc: "Написание сообщений верхним регистром",
+        punish: "Замечание или Блокировка чата на 20 – 60 минут",
+        note: "Написание сообщений заглавными буквами (верхним регистром) — CAPS LOCK."
+      },
+      {
+        term: "Угрозы в ООС",
+        desc: "Угрожать людям во внеигровом чате игровыми наказаниями, увольнением, насилием и т.д.",
+        punish: "Блокировка чата (по регламенту внеигрового общения)",
+        note: "Угрозы в OOC-чате (наказаниями, увольнением, насилием и т.д.) запрещены."
+      },
+      {
+        term: "Реклама (случайно)",
+        desc: "Случайная реклама каких-либо сторонних ресурсов, программ, серверов, групп, YouTube каналов и прочего",
+        punish: "Замечание или Блокировка чата на 30 минут",
+        note: "Если реклама сторонних ресурсов/площадок отправлена случайно — замечание или мут на 30 минут."
+      },
+      {
+        term: "Реклама (намеренно)",
+        desc: "Намеренная реклама каких-либо сторонних ресурсов, программ, серверов, групп, YouTube каналов и прочего",
+        punish: "Блокировка аккаунта на 30 – 9999 дней",
+        note: "За намеренную рекламу сторонних проектов, программ или каналов выдаётся блокировка аккаунта на 30 – 9999 дней."
+      },
+      {
+        term: "Упоминание членов семьи (ООС или MG)",
+        desc: "Упоминание в негативном ключе в любом чате родственников игроков",
+        punish: "Блокировка чата на 30 – 200 минут или Предупреждение (варн)",
+        note: "Негативное упоминание родственников игроков в чате наказывается мутом на 30 – 200 минут или варном."
+      },
+      {
+        term: "Язык вражды/Риторика ненависти",
+        desc: "Резко негативное отношение к игрокам по религиозным, национальным или культурным признакам",
+        punish: "Блокировка чата на 30 – 200 минут или варн (за систематическое нарушение — ДеМорган до 7 дней)",
+        note: "За систематическое нарушение по религиозным, национальным или культурным признакам — ДеМорган до 7 дней."
+      },
+      {
+        term: "Оскорбление в ООС",
+        desc: "Написание оскорбительных сообщений во внеигровом чате (игроки, родственники, религия, раса, пол, физические/речевые особенности, в том числе завуалированно)",
+        punish: "Блокировка чата на 30 – 300 минут или Предупреждение (варн)",
+        note: "Оскорбления в OOC, в том числе в завуалированном виде, влекут мут на 30 – 300 минут или варн."
+      },
+      {
+        term: "MG оскорбление",
+        desc: "Написание неролевых оскорбительных сообщений в игровом чате (игроки, родственники, религия, раса, пол, физические/речевые особенности, в том числе завуалированно)",
+        punish: "Блокировка чата на 30 – 300 минут или Предупреждение (варн)",
+        note: "Неролевые оскорбления в IC-чате (включая завуалированные) — MG оскорбление."
+      },
+      {
+        term: "Оскорбление администрации",
+        desc: "Написание оскорбительных сообщений в репорт или любой другой чат с целью оскорбления администрации",
+        punish: "Блокировка связи с администрацией на 20 – 180 минут, мут на 30 – 180 минут или варн",
+        note: "При неоднократном оскорблении администрации — блокировка связи с администрацией на 60 – 300 минут или варн."
+      },
+      {
+        term: "Оскорбление проекта",
+        desc: "Написание оскорбительных сообщений в репорт или любой другой чат с целью оскорбления игрового проекта",
+        punish: "Блокировка связи с администрацией на 20 – 180 минут, мут на 30 – 300 минут или варн",
+        note: "Оскорбление проекта в репорте или чатах наказывается ограничением связи/чата или варном."
+      },
+      {
+        term: "NonRP обман или Обман администрации",
+        desc: "Сообщать игрокам или администрации ложную информацию о собственном участии в системном криминальном мероприятии",
+        punish: "Заключение в ДеМоргане на 300 минут",
+        note: "Ложные сведения об участии в системном криминальном мероприятии — ДеМорган на 300 минут."
+      },
+      {
+        term: "NonRP обман",
+        desc: "Сообщать игрокам ложную информацию во внеигровом чате, то есть обманывать их",
+        punish: "Блокировка чата на 30 минут или Предупреждение (варн)",
+        note: "Обман игроков в OOC-чате наказывается блокировкой чата на 30 минут или варном."
+      },
+
+      // Голосовой чат
+      {
+        term: "Настройте микрофон",
+        desc: "Использование микрофона с неправильными настройками (сверхвысокая чувствительность или громкость)",
+        punish: "Сообщение от администратора или замечание; при игнорировании — блокировка голосового чата на 1 час",
+        note: "Сначала делается замечание по настройке микрофона, при игнорировании — мут ГЧ на 1 час."
+      },
+      {
+        term: "Soundpad",
+        desc: "Использование Soundpad и/или других подобных программ для воспроизведения звуков через канал голосового чата",
+        punish: "Сообщение от администратора или замечание; при игнорировании — блокировка голосового чата на 1 час",
+        note: "Воспроизведение звуков через Soundpad в ГЧ при игнорировании замечания — мут ГЧ на 1 час."
+      },
+      {
+        term: "Voice changer",
+        desc: "Использование модуляторов голоса (Voice changer, Voicemod и подобные), если голос становится неразборчивым или вызывает дискомфорт при прослушивании",
+        punish: "Замечание; при игнорировании — блокировка голосового чата на 1 час или ДеМорган до 3 дней",
+        note: "Применяется, когда модулятор делает речь неразборчивой для большинства или вызывает дискомфорт."
+      },
+      {
+        term: "MG в ГЧ",
+        desc: "Произносить OOC информацию в голосовом чате без предупреждения (например: OOC информация [Зайди в Discord])",
+        punish: "Блокировка голосового чата на 1 час",
+        note: "OOC-информация в голосовом чате без предупреждения — MG в ГЧ (мут ГЧ на 1 час)."
+      },
+      {
+        term: "ООС угрозы",
+        desc: "Во время OOC обсуждения в голосовом чате угрожать игрокам наказаниями, увольнением, насилием и так далее",
+        punish: "Блокировка голосового чата на 1 час",
+        note: "Угрозы во время OOC-обсуждения в ГЧ — блокировка голосового чата на 1 час."
+      },
+      {
+        term: "NonRP отыгровка",
+        desc: "NonRP отыгровка в голосовом чате (например: отыгровка в свою пользу, мат в отыгровке)",
+        punish: "Блокировка голосового чата на 1 час",
+        note: "Отыгровка в свою пользу или мат в отыгровке в ГЧ наказываются блокировкой ГЧ на 1 час."
+      },
+      {
+        term: "Провокация (ГЧ)",
+        desc: "Провоцировать других игроков на нарушение в голосовом чате",
+        punish: "Блокировка голосового чата на 1 час",
+        note: "Провокация игроков на нарушение в ГЧ — блокировка голосового чата на 1 час."
+      },
+      {
+        term: "Музыка в ГЧ",
+        desc: "Намеренное включение музыки через голосовой чат",
+        punish: "Замечание; при игнорировании — блокировка голосового чата на 1 час или ДеМорган до 3 дней",
+        note: "Намеренное включение музыки в ГЧ при игнорировании замечания — мут ГЧ на 1 час или ДеМорган до 3 дней."
+      },
+      {
+        term: "Неадекватное поведение",
+        desc: "Коверкание слов, выкрикивание, передразнивание, систематические перебивания других игроков в голосовом чате",
+        punish: "Замечание; при игнорировании — блокировка голосового чата на 1 час или ДеМорган до 3 дней",
+        note: "Неадекватное поведение в ГЧ (выкрикивание, передразнивание, перебивания) — мут ГЧ на 1 час или ДеМорган до 3 дней."
+      },
+      {
+        term: "Оскорбление игроков (ООС или MG)",
+        desc: "Неролевое оскорбление игроков в ГЧ (без игровой причины или переход на оскорбления после OOC-общения)",
+        punish: "Блокировка голосового чата на 1 – 2 часа или Предупреждение (варн)",
+        note: "Оскорбление игроков без игровой причины или при OOC-переходе — мут ГЧ на 1 – 2 часа или варн."
+      },
+      {
+        term: "Оскорбление администрации (ГЧ)",
+        desc: "Оскорбление администрации в голосовом чате",
+        punish: "Блокировка голосового чата на 1 – 2 часа или Предупреждение (варн)",
+        note: "Оскорбление администрации в ГЧ — мут ГЧ на 1 – 2 часа или варн."
+      },
+      {
+        term: "Оскорбление проекта (ГЧ)",
+        desc: "Оскорбление игрового проекта в голосовом чате",
+        punish: "Блокировка голосового чата на 1 – 2 часа или Предупреждение (варн)",
+        note: "Оскорбление проекта в ГЧ — мут ГЧ на 1 – 2 часа или варн."
+      },
+      {
+        term: "Язык вражды (ГЧ)",
+        desc: "Высказывать негативное отношение к игрокам по религиозным, национальным или культурным признакам в ГЧ (независимо от контекста, IC или OOC)",
+        punish: "Блокировка голосового чата на 1 – 3 часа или варн (за систематическое нарушение — ДеМорган на 7 дней)",
+        note: "Действует независимо от контекста и тематики; за систематическое нарушение — ДеМорган на 7 дней."
+      },
+      {
+        term: "Упоминание членов семьи (ГЧ)",
+        desc: "Упоминание в негативном ключе или оскорбление родственников игроков в голосовом чате",
+        punish: "Блокировка голосового чата на 1 – 3 часа или Предупреждение (варн)",
+        note: "Негативное упоминание или оскорбление родственников в ГЧ — мут ГЧ на 1 – 3 часа или варн."
+      },
+
+      // Музыкальный центр и аудиосистема
+      {
+        term: "NonRP (музыкальный центр)",
+        desc: "Создание помех объектом музыкального центра",
+        punish: "Заключение в ДеМоргане на 30 минут",
+        note: "Помехи объектом музыкального центра — ДеМорган на 30 минут."
+      },
+      {
+        term: "Оскорбление через музыку",
+        desc: "Любые оскорбления в сторону других игроков или реальных людей через музыкальный центр или аудиосистему",
+        punish: "Заключение в ДеМоргане на 100 минут",
+        note: "Оскорбления игроков или реальных людей через музыку — ДеМорган на 100 минут."
+      },
+      {
+        term: "СГУ в музыке",
+        desc: "Проигрывание звуков СГУ через музыкальный центр или аудиосистему",
+        punish: "Замечание; при игнорировании — выгрузка муз. центра/аудиосистемы и ДеМорган на 30 – 60 минут",
+        note: "При систематических нарушениях аудиосистема может быть изъята администрацией без предупреждения."
+      },
+      {
+        term: "Мат в музыке",
+        desc: "Злоупотребление нецензурной лексикой или неадекватные звуки (стоны, визги и т.п.) через музыкальный центр или аудиосистему",
+        punish: "Замечание; при игнорировании — выгрузка муз. центра/аудиосистемы и ДеМорган на 30 – 60 минут",
+        note: "При систематических нарушениях аудиосистема может быть изъята без предупреждения."
+      },
+      {
+        term: "Bass Boosted",
+        desc: "Проигрывание музыки с некомфортными низкими частотами через музыкальный центр или аудиосистему",
+        punish: "Замечание; при игнорировании — выгрузка муз. центра/аудиосистемы и ДеМорган на 30 – 60 минут",
+        note: "При систематических нарушениях аудиосистема может быть изъята администрацией без предупреждения."
+      },
+      {
+        term: "Реклама (музыкальный центр / аудиосистема)",
+        desc: "Реклама внеигровых аспектов (серверов, проектов, различных групп и подобного) через музыкальный центр или аудиосистему",
+        punish: "Единичный случай — замечание; неоднократно или намеренно — блокировка аккаунта на 7 дней",
+        note: "За неоднократную или намеренную рекламу через муз. центр или аудиосистему — бан аккаунта на 7 дней."
+      }
+    ];
+
     const DEFAULT_TRAINERS = {
       trainer_1: {
         id: "trainer_1",
         title: "Тренажёр №1: Терминология",
         desc: "Определения, исключения и меры наказаний для состава сервера SKY.",
-        items: DEFAULT_TERMS
+        items: TRAINER_1_ITEMS
+      },
+      trainer_2: {
+        id: "trainer_2",
+        title: "Тренажёр №2: Текстовый, голосовой чат и аудиосистемы",
+        desc: "Правила общения в текстовом чате, голосовом чате и через музыкальный центр / аудиосистему.",
+        items: TRAINER_2_ITEMS
       }
     };
 
@@ -982,7 +1249,7 @@
           const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
           return (await res.json()) || {};
         }
-        return JSON.parse(localStorage.getItem("sky_users_v3") || "{}");
+        return JSON.parse(localStorage.getItem("sky_users_v4") || "{}");
       },
       async getUser(nick) {
         const key = nick.trim();
@@ -1005,7 +1272,7 @@
         }
         const all = await this.getAllUsers();
         all[key] = userObj;
-        localStorage.setItem("sky_users_v3", JSON.stringify(all));
+        localStorage.setItem("sky_users_v4", JSON.stringify(all));
       },
       async deleteUser(nick) {
         const key = nick.trim();
@@ -1017,7 +1284,7 @@
         }
         const all = await this.getAllUsers();
         delete all[key];
-        localStorage.setItem("sky_users_v3", JSON.stringify(all));
+        localStorage.setItem("sky_users_v4", JSON.stringify(all));
       },
       async getTrainers() {
         if (useFirebase) {
@@ -1025,14 +1292,23 @@
           const data = await res.json();
           if (!data || Object.keys(data).length === 0) {
             await this.saveTrainers(DEFAULT_TRAINERS);
-            return { ...DEFAULT_TRAINERS };
+            return structuredClone(DEFAULT_TRAINERS);
+          }
+          // Если в базе ещё нет тренажёра №2, добавляем его по умолчанию
+          if (!data.trainer_2) {
+            data.trainer_2 = structuredClone(DEFAULT_TRAINERS.trainer_2);
+            await this.saveTrainers(data);
           }
           return data;
         }
-        const saved = JSON.parse(localStorage.getItem("sky_trainers_v3") || "null");
+        const saved = JSON.parse(localStorage.getItem("sky_trainers_v4") || "null");
         if (!saved || Object.keys(saved).length === 0) {
-          localStorage.setItem("sky_trainers_v3", JSON.stringify(DEFAULT_TRAINERS));
-          return { ...DEFAULT_TRAINERS };
+          localStorage.setItem("sky_trainers_v4", JSON.stringify(DEFAULT_TRAINERS));
+          return structuredClone(DEFAULT_TRAINERS);
+        }
+        if (!saved.trainer_2) {
+          saved.trainer_2 = structuredClone(DEFAULT_TRAINERS.trainer_2);
+          localStorage.setItem("sky_trainers_v4", JSON.stringify(saved));
         }
         return saved;
       },
@@ -1045,14 +1321,14 @@
           });
           return;
         }
-        localStorage.setItem("sky_trainers_v3", JSON.stringify(trainersObj));
+        localStorage.setItem("sky_trainers_v4", JSON.stringify(trainersObj));
       },
       async getSiteLock() {
         if (useFirebase) {
           const res = await fetch(`${FIREBASE_DB_URL}/siteLock.json`);
           return (await res.json()) || { closed: false, reason: "" };
         }
-        return JSON.parse(localStorage.getItem("sky_site_lock_v3") || '{"closed":false,"reason":""}');
+        return JSON.parse(localStorage.getItem("sky_site_lock_v4") || '{"closed":false,"reason":""}');
       },
       async saveSiteLock(lockObj) {
         if (useFirebase) {
@@ -1063,7 +1339,7 @@
           });
           return;
         }
-        localStorage.setItem("sky_site_lock_v3", JSON.stringify(lockObj));
+        localStorage.setItem("sky_site_lock_v4", JSON.stringify(lockObj));
       }
     };
 
@@ -1083,15 +1359,13 @@
 
     function hasAdminAccess(user) {
       if (!user || user.status !== "approved") return false;
-      return (
-        hasExtendedAccess(user) ||
-        user.role === "Администратор"
-      );
+      return hasExtendedAccess(user) || user.role === "Администратор";
     }
 
     let currentUser = null;
-    let trainersMap = { ...DEFAULT_TRAINERS };
+    let trainersMap = structuredClone(DEFAULT_TRAINERS);
     let activeTrainerId = "trainer_1";
+    let activeCheatTrainerId = "trainer_1";
     let siteLockState = { closed: false, reason: "" };
 
     function showAlert(el, type, text) {
@@ -1277,7 +1551,7 @@
         }
 
         currentUser = user;
-        localStorage.setItem("sky_session_nick_v3", user.nick);
+        localStorage.setItem("sky_session_nick_v4", user.nick);
         await enterPortal();
       } catch (err) {
         showAlert(loginAlert, "bad", "Ошибка входа.");
@@ -1319,7 +1593,7 @@
 
       document.getElementById("logoutBtn").addEventListener("click", async () => {
         currentUser = null;
-        localStorage.removeItem("sky_session_nick_v3");
+        localStorage.removeItem("sky_session_nick_v4");
         document.getElementById("appScreen").style.display = "none";
         document.getElementById("authScreen").style.display = "block";
         loginAlert.className = "alert";
@@ -1366,6 +1640,9 @@
       if (!trainersMap[activeTrainerId]) {
         activeTrainerId = Object.keys(trainersMap)[0] || "trainer_1";
       }
+      if (!trainersMap[activeCheatTrainerId]) {
+        activeCheatTrainerId = Object.keys(trainersMap)[0] || "trainer_1";
+      }
 
       document.getElementById("authScreen").style.display = "none";
       document.getElementById("appScreen").style.display = "block";
@@ -1388,7 +1665,6 @@
         `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>${extTag}`;
 
       buildTopNav();
-      // При входе в аккаунт всегда открывается личный кабинет
       switchView(hasAdminAccess(currentUser) ? "admin" : "profile");
     }
 
@@ -1419,7 +1695,6 @@
       }
     }
 
-    // Смена пароля
     document.getElementById("changePassForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const alertBox = document.getElementById("changePassAlert");
@@ -1481,6 +1756,9 @@
 
       if (activeTrainerId === tid) {
         activeTrainerId = Object.keys(trainersMap)[0];
+      }
+      if (activeCheatTrainerId === tid) {
+        activeCheatTrainerId = Object.keys(trainersMap)[0];
       }
 
       buildTopNav();
@@ -1854,7 +2132,7 @@
 
     document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminPanel);
 
-    // ЛОГИКА ТРЕНАЖЁРА
+    // ЛОГИКА ТРЕНАЖЁРА И ПОВТОРА НЕПРАВИЛЬНЫХ ВОПРОСОВ
     function shuffle(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1873,11 +2151,13 @@
         const note = item.note || `${item.term} — ${item.desc}.`;
         if (mode === "all" || mode === "term") {
           const allTerms = [...new Set(items.map((x) => x.term).filter((x) => x !== item.term))];
-          const fallbackTerms = ["MG", "PG", "DB", "SK", "TK", "RVK"].filter((x) => x !== item.term && !allTerms.includes(x));
+          const fallbackTerms = ["MG", "PG", "DB", "SK", "TK", "RVK", "Флуд", "CAPS LOCK", "Провокация"].filter(
+            (x) => x !== item.term && !allTerms.includes(x)
+          );
           const wrongs = shuffle([...allTerms, ...fallbackTerms]).slice(0, 3);
           list.push({
-            label: "ОПРЕДЕЛИТЬ ТЕРМИН",
-            question: `Какой термин соответствует описанию: «${item.desc}»?`,
+            label: "ОПРЕДЕЛИТЬ НАРУШЕНИЕ",
+            question: `Какая причина / термин соответствует описанию: «${item.desc}»?`,
             options: shuffle([item.term, ...wrongs]),
             answer: item.term,
             explain: `${note} Наказание: ${item.punish}.`
@@ -1887,9 +2167,9 @@
           const allPunishes = [...new Set(items.map((x) => x.punish).filter((x) => x !== item.punish))];
           const fallbackPunishes = [
             "Заключение в ДеМоргане на 60 минут",
-            "Предупреждение (варн)",
-            "Блокировка аккаунта на 7 дней",
-            "Мут на 30 минут"
+            "Блокировка голосового чата на 1 час",
+            "Замечание или Блокировка чата на 20 – 60 минут",
+            "Предупреждение (варн)"
           ].filter((x) => x !== item.punish && !allPunishes.includes(x));
           const wrongs = shuffle([...allPunishes, ...fallbackPunishes]).slice(0, 3);
           list.push({
@@ -1905,7 +2185,17 @@
       return shuffle(list);
     }
 
-    let state = { mode: "all", questions: [], index: 0, score: 0, streak: 0, answered: false };
+    let state = {
+      mode: "all",
+      questions: [],
+      wrongQuestions: [],
+      isRetryWrong: false,
+      index: 0,
+      score: 0,
+      streak: 0,
+      answered: false,
+      resultSaved: false
+    };
 
     const qCounter = document.getElementById("qCounter");
     const streakBadge = document.getElementById("streakBadge");
@@ -1918,6 +2208,7 @@
     const feedbackTitle = document.getElementById("feedbackTitle");
     const feedbackText = document.getElementById("feedbackText");
     const nextBtn = document.getElementById("nextBtn");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
 
     function loadActiveTrainer() {
       const trainer = trainersMap[activeTrainerId] || Object.values(trainersMap)[0];
@@ -1932,22 +2223,59 @@
     function startQuiz(mode = state.mode) {
       const trainer = trainersMap[activeTrainerId];
       const questions = trainer ? buildQuestionsForTrainer(trainer, mode) : [];
-      state = { mode, questions, index: 0, score: 0, streak: 0, answered: false };
+      state = {
+        mode,
+        questions,
+        wrongQuestions: [],
+        isRetryWrong: false,
+        index: 0,
+        score: 0,
+        streak: 0,
+        answered: false,
+        resultSaved: false
+      };
+      retryWrongBtn.style.display = "none";
+      renderQuestion();
+    }
+
+    function startWrongQuestionsRetry() {
+      if (!state.wrongQuestions || state.wrongQuestions.length === 0) return;
+      const retrySet = shuffle(state.wrongQuestions.map((q) => ({ ...q, options: shuffle(q.options) })));
+      state = {
+        mode: state.mode,
+        questions: retrySet,
+        wrongQuestions: [],
+        isRetryWrong: true,
+        index: 0,
+        score: 0,
+        streak: 0,
+        answered: false,
+        resultSaved: false
+      };
+      retryWrongBtn.style.display = "none";
       renderQuestion();
     }
 
     async function saveTestResult(score, total) {
-      if (!currentUser || total === 0) return;
+      if (!currentUser || total === 0 || state.resultSaved) return;
+      state.resultSaved = true;
+
       const trainer = trainersMap[activeTrainerId];
       const pct = Math.round((score / total) * 100);
-      const modeNames = { all: "Все вопросы", term: "Определить термин", punish: "Мера наказания" };
+      const modeNames = {
+        all: "Все вопросы",
+        term: "Определить нарушение",
+        punish: "Мера наказания"
+      };
+      const baseModeLabel = modeNames[state.mode] || state.mode;
+      const modeLabel = state.isRetryWrong ? `${baseModeLabel} (работа над ошибками)` : baseModeLabel;
 
       currentUser.testsCompleted = (currentUser.testsCompleted || 0) + 1;
       currentUser.bestScore = `${score}/${total} (${pct}%)`;
       if (!Array.isArray(currentUser.history)) currentUser.history = [];
       currentUser.history.push({
         trainerTitle: trainer ? trainer.title : "Тренажёр",
-        modeLabel: modeNames[state.mode] || state.mode,
+        modeLabel,
         score,
         total,
         pct,
@@ -1967,6 +2295,7 @@
         optionsBox.innerHTML = "";
         feedbackBox.style.display = "none";
         nextBtn.disabled = true;
+        retryWrongBtn.style.display = "none";
         return;
       }
 
@@ -1974,14 +2303,24 @@
         const pct = Math.round((state.score / total) * 100);
         qCounter.textContent = `Завершено: ${total} из ${total}`;
         progressBar.style.width = "100%";
-        qTypeLabel.textContent = "ИТОГ ТРЕНИРОВКИ";
+        qTypeLabel.textContent = state.isRetryWrong ? "ИТОГ РАБОТЫ НАД ОШИБКАМИ" : "ИТОГ ТРЕНИРОВКИ";
         qText.textContent = `Вы набрали ${state.score} из ${total} (${pct}%).`;
         optionsBox.innerHTML = "";
         feedbackBox.style.display = "block";
-        feedbackBox.className = "feedback show ok";
-        feedbackTitle.textContent = "Результат добавлен в сводку";
-        feedbackText.textContent = "Нажмите «Начать заново» для повторного прохождения.";
         nextBtn.disabled = true;
+
+        if (state.wrongQuestions.length > 0) {
+          feedbackBox.className = "feedback show bad";
+          feedbackTitle.textContent = `Неправильных ответов: ${state.wrongQuestions.length}`;
+          feedbackText.textContent = "Нажмите «Пройти неправильные вопросы», чтобы закрепить ошибки.";
+          retryWrongBtn.style.display = "inline-block";
+        } else {
+          feedbackBox.className = "feedback show ok";
+          feedbackTitle.textContent = "Все вопросы пройдены без ошибок!";
+          feedbackText.textContent = "Результат сохранён в личном кабинете.";
+          retryWrongBtn.style.display = "none";
+        }
+
         saveTestResult(state.score, total);
         return;
       }
@@ -1992,7 +2331,9 @@
       feedbackBox.className = "feedback";
       feedbackBox.style.display = "none";
 
-      qCounter.textContent = `Вопрос ${state.index + 1} из ${total}`;
+      qCounter.textContent = state.isRetryWrong
+        ? `Работа над ошибками: ${state.index + 1} из ${total}`
+        : `Вопрос ${state.index + 1} из ${total}`;
       streakBadge.textContent = `Серия: ${state.streak}`;
       scoreBadge.textContent = `Верно: ${state.score}`;
       progressBar.style.width = `${(state.index / total) * 100}%`;
@@ -2031,6 +2372,7 @@
         feedbackTitle.textContent = "Верно!";
       } else {
         state.streak = 0;
+        state.wrongQuestions.push(q);
         clickedBtn.classList.add("wrong");
         feedbackBox.className = "feedback show bad";
         feedbackTitle.textContent = `Ошибка — правильный ответ: ${q.answer}`;
@@ -2049,6 +2391,7 @@
     });
 
     document.getElementById("restartBtn").addEventListener("click", () => startQuiz(state.mode));
+    retryWrongBtn.addEventListener("click", startWrongQuestionsRetry);
 
     document.querySelectorAll("#modeButtons .btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2058,12 +2401,33 @@
       });
     });
 
+    // ШПАРГАЛКА ПО ТРЕНАЖЁРАМ
+    function renderCheatTabs() {
+      const tabsEl = document.getElementById("cheatTabs");
+      const list = Object.values(trainersMap);
+      if (!trainersMap[activeCheatTrainerId] && list[0]) {
+        activeCheatTrainerId = list[0].id;
+      }
+      tabsEl.innerHTML = list
+        .map(
+          (t) => `<button type="button" class="btn sm ${t.id === activeCheatTrainerId ? "active" : ""}" data-cheat-id="${t.id}">${t.title}</button>`
+        )
+        .join("");
+
+      tabsEl.querySelectorAll("button[data-cheat-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCheatTrainerId = btn.dataset.cheatId;
+          renderCheatTabs();
+          renderCheat(document.getElementById("searchInput").value);
+        });
+      });
+    }
+
     function renderCheat(filter = "") {
+      renderCheatTabs();
       const query = filter.trim().toLowerCase();
-      const firstTrainer = Object.values(trainersMap)[0];
-      const sourceItems = firstTrainer && Array.isArray(firstTrainer.items) && firstTrainer.items.length > 0
-        ? firstTrainer.items
-        : DEFAULT_TERMS;
+      const trainer = trainersMap[activeCheatTrainerId] || Object.values(trainersMap)[0];
+      const sourceItems = trainer && Array.isArray(trainer.items) ? trainer.items : [];
 
       const filtered = sourceItems.filter(
         (t) =>
@@ -2103,7 +2467,7 @@
     });
 
     (async function initApp() {
-      const savedNick = localStorage.getItem("sky_session_nick_v3");
+      const savedNick = localStorage.getItem("sky_session_nick_v4");
       if (savedNick) {
         const user = await Store.getUser(savedNick);
         if (user && user.status === "approved") {
