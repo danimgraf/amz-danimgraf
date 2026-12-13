@@ -472,7 +472,6 @@
 
     .site-lock-banner.show { display: block; }
 
-    /* Модальное окно сводки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -513,7 +512,7 @@
 </head>
 <body>
   <div class="container">
-    <!-- ЭКРАН ЗАКРЫТОГО САЙТА ДЛЯ ОБЫЧНЫХ ПОЛЬЗОВАТЕЛЕЙ -->
+    <!-- ЭКРАН ЗАКРЫТОГО САЙТА -->
     <div id="siteClosedScreen" class="auth-wrap" style="display: none;">
       <div class="panel" style="text-align: center;">
         <span class="tag" style="color: #fca5a5; background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4);">ДОСТУП ВРЕМЕННО ЗАКРЫТ</span>
@@ -532,7 +531,7 @@
             Приветствуем вас на сайте тренажёров хелперов Amazing Online для сервера SKY by Danim_Graf
           </div>
           <p class="welcome-sub">
-            Для входа в систему необходимо подать заявку — после одобрения в кабинете администратора откроется доступ к тренажёрам.
+            Для входа в систему необходимо подать заявку — после одобрения в личном кабинете откроется доступ к тренажёрам.
           </p>
 
           <div class="features-strip">
@@ -621,8 +620,37 @@
         <nav class="nav-pills" id="topNav"></nav>
       </header>
 
+      <!-- ЛИЧНЫЙ КАБИНЕТ ХЕЛПЕРА -->
+      <section id="profileView" style="display: none;">
+        <div class="panel">
+          <span class="tag">Личный кабинет</span>
+          <h1>Профиль и результаты</h1>
+          <div class="admin-grid" style="margin-top: 14px;">
+            <div class="stat-card">
+              <div class="muted">Никнейм</div>
+              <div class="stat-num" id="profNick" style="font-size: 19px;">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="muted">Должность</div>
+              <div class="stat-num" id="profRole" style="font-size: 19px;">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="muted">Пройдено тестов</div>
+              <div class="stat-num" id="profTests">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="muted">Лучший результат</div>
+              <div class="stat-num" id="profBest" style="font-size: 19px;">—</div>
+            </div>
+          </div>
+
+          <h2>История пройденных тренажёров</h2>
+          <div class="history-list" id="profHistoryList"></div>
+        </div>
+      </section>
+
       <!-- ТРЕНАЖЁР -->
-      <section id="trainerView">
+      <section id="trainerView" style="display: none;">
         <div class="panel">
           <div class="hero-top">
             <div>
@@ -707,7 +735,7 @@
       <section id="builderView" style="display: none;">
         <div class="panel">
           <span class="tag">Редактор и конструктор</span>
-          <h1>Создание и редактирование тренажёров</h1>
+          <h1>Создание, редактирование и удаление тренажёров</h1>
           <p class="muted" style="margin-bottom: 18px;">
             Доступно главному куратору и пользователям с расширенным доступом.
           </p>
@@ -717,8 +745,8 @@
             <form id="createTrainerForm">
               <div class="builder-grid">
                 <div class="form-group">
-                  <label class="form-label">Название тренажёра (например: Тренажёр №2: Правила чата)</label>
-                  <input type="text" class="input" id="newTrainerTitle" required />
+                  <label class="form-label">Название тренажёра</label>
+                  <input type="text" class="input" id="newTrainerTitle" placeholder="Например: Тренажёр №2: Правила чата" required />
                 </div>
                 <div class="form-group">
                   <label class="form-label">Короткое описание</label>
@@ -731,7 +759,10 @@
           </div>
 
           <div class="item-card">
-            <h2>Редактирование вопросов тренажёра</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <h2 style="margin:0;">Редактирование и удаление тренажёра</h2>
+              <button type="button" class="btn danger sm" id="deleteTrainerBtn">Удалить выбранный тренажёр</button>
+            </div>
             <div class="form-group">
               <label class="form-label">Выберите тренажёр</label>
               <select class="select" id="editTrainerSelect"></select>
@@ -762,13 +793,13 @@
         </div>
       </section>
 
-      <!-- КАБИНЕТ АДМИНИСТРАТОРА / КУРАТОРА -->
+      <!-- ЛИЧНЫЙ КАБИНЕТ АДМИНИСТРАТОРА / КУРАТОРА -->
       <section id="adminView" style="display: none;">
         <div class="panel">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
             <div>
-              <span class="tag">Управление составом</span>
-              <h1>Кабинет администратора</h1>
+              <span class="tag">Личный кабинет руководства</span>
+              <h1>Панель управления составом</h1>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button class="btn danger sm" id="toggleSiteLockBtn" style="display: none;">Закрыть доступ к сайту</button>
@@ -795,6 +826,41 @@
             </div>
           </div>
 
+          <!-- СОЗДАНИЕ АККАУНТА КУРАТОРАМИ И ВЫШЕ -->
+          <div class="item-card" id="createAccountBox" style="display: none; margin-bottom: 20px;">
+            <h2>Создать аккаунт пользователя</h2>
+            <form id="createAccountForm">
+              <div class="builder-grid">
+                <div class="form-group">
+                  <label class="form-label">Игровой никнейм (Name_Surname)</label>
+                  <input type="text" class="input" id="newAccNick" placeholder="Например: Petr_Petrov" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Должность</label>
+                  <select class="select" id="newAccRole" required>
+                    <option value="Хеллпер">Хеллпер</option>
+                    <option value="Администратор">Администратор</option>
+                    <option value="Куратор">Куратор</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Статус аккаунта</label>
+                  <select class="select" id="newAccStatus">
+                    <option value="approved">Одобрен (сразу активен)</option>
+                    <option value="pending">На проверке</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Пароль аккаунта</label>
+                <input type="password" class="input" id="newAccPass" placeholder="Минимум 4 символа" minlength="4" required />
+                <div class="pass-warn">НЕ В КОЕМ СЛУЧАЕ НЕ УКАЗЫВАЙТЕ ПАРОЛИ ОТ АМАЗИНГА, ВК И ДРУГИХ СЕТЕЙ</div>
+              </div>
+              <button type="submit" class="btn ok">Создать аккаунт</button>
+              <div class="alert" id="createAccountAlert"></div>
+            </form>
+          </div>
+
           <h2>Новые заявки на доступ</h2>
           <div class="admin-list" id="pendingList" style="margin-bottom: 22px;"></div>
 
@@ -809,7 +875,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО СВОДКИ ПО ХЕЛПЕРУ -->
+  <!-- МОДАЛЬНОЕ ОКНО СВОДКИ -->
   <div class="modal-backdrop" id="summaryModal">
     <div class="modal-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
@@ -916,7 +982,7 @@
           const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
           return (await res.json()) || {};
         }
-        return JSON.parse(localStorage.getItem("sky_users_v2") || "{}");
+        return JSON.parse(localStorage.getItem("sky_users_v3") || "{}");
       },
       async getUser(nick) {
         const key = nick.trim();
@@ -939,7 +1005,7 @@
         }
         const all = await this.getAllUsers();
         all[key] = userObj;
-        localStorage.setItem("sky_users_v2", JSON.stringify(all));
+        localStorage.setItem("sky_users_v3", JSON.stringify(all));
       },
       async deleteUser(nick) {
         const key = nick.trim();
@@ -951,7 +1017,7 @@
         }
         const all = await this.getAllUsers();
         delete all[key];
-        localStorage.setItem("sky_users_v2", JSON.stringify(all));
+        localStorage.setItem("sky_users_v3", JSON.stringify(all));
       },
       async getTrainers() {
         if (useFirebase) {
@@ -959,14 +1025,14 @@
           const data = await res.json();
           if (!data || Object.keys(data).length === 0) {
             await this.saveTrainers(DEFAULT_TRAINERS);
-            return DEFAULT_TRAINERS;
+            return { ...DEFAULT_TRAINERS };
           }
           return data;
         }
-        const saved = JSON.parse(localStorage.getItem("sky_trainers_v2") || "null");
+        const saved = JSON.parse(localStorage.getItem("sky_trainers_v3") || "null");
         if (!saved || Object.keys(saved).length === 0) {
-          localStorage.setItem("sky_trainers_v2", JSON.stringify(DEFAULT_TRAINERS));
-          return DEFAULT_TRAINERS;
+          localStorage.setItem("sky_trainers_v3", JSON.stringify(DEFAULT_TRAINERS));
+          return { ...DEFAULT_TRAINERS };
         }
         return saved;
       },
@@ -979,14 +1045,14 @@
           });
           return;
         }
-        localStorage.setItem("sky_trainers_v2", JSON.stringify(trainersObj));
+        localStorage.setItem("sky_trainers_v3", JSON.stringify(trainersObj));
       },
       async getSiteLock() {
         if (useFirebase) {
           const res = await fetch(`${FIREBASE_DB_URL}/siteLock.json`);
           return (await res.json()) || { closed: false, reason: "" };
         }
-        return JSON.parse(localStorage.getItem("sky_site_lock_v2") || '{"closed":false,"reason":""}');
+        return JSON.parse(localStorage.getItem("sky_site_lock_v3") || '{"closed":false,"reason":""}');
       },
       async saveSiteLock(lockObj) {
         if (useFirebase) {
@@ -997,7 +1063,7 @@
           });
           return;
         }
-        localStorage.setItem("sky_site_lock_v2", JSON.stringify(lockObj));
+        localStorage.setItem("sky_site_lock_v3", JSON.stringify(lockObj));
       }
     };
 
@@ -1005,18 +1071,20 @@
       return Boolean(user && user.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase());
     }
 
+    function isCuratorOrAbove(user) {
+      if (!user || user.status !== "approved") return false;
+      return isChiefCurator(user) || user.role === "Главный куратор" || user.role === "Куратор";
+    }
+
     function hasExtendedAccess(user) {
       if (!user || user.status !== "approved") return false;
-      return isChiefCurator(user) || Boolean(user.extendedAccess);
+      return isCuratorOrAbove(user) || Boolean(user.extendedAccess);
     }
 
     function hasAdminAccess(user) {
       if (!user || user.status !== "approved") return false;
       return (
-        isChiefCurator(user) ||
         hasExtendedAccess(user) ||
-        user.role === "Главный куратор" ||
-        user.role === "Куратор" ||
         user.role === "Администратор"
       );
     }
@@ -1209,7 +1277,7 @@
         }
 
         currentUser = user;
-        localStorage.setItem("sky_session_nick_v2", user.nick);
+        localStorage.setItem("sky_session_nick_v3", user.nick);
         await enterPortal();
       } catch (err) {
         showAlert(loginAlert, "bad", "Ошибка входа.");
@@ -1218,27 +1286,24 @@
 
     function buildTopNav() {
       const nav = document.getElementById("topNav");
+      const cabinetBtn = hasAdminAccess(currentUser)
+        ? `<button class="btn" data-view="admin">Личный кабинет</button>`
+        : `<button class="btn" data-view="profile">Личный кабинет</button>`;
+
       const trainerButtons = Object.values(trainersMap)
-        .map(
-          (t, idx) =>
-            `<button class="btn" data-view="trainer" data-trainer-id="${t.id}">${idx === 0 && !t.title.startsWith("Тренажёр") ? "Тренажёр №1: " : ""}${t.title}</button>`
-        )
+        .map((t) => `<button class="btn" data-view="trainer" data-trainer-id="${t.id}">${t.title}</button>`)
         .join("");
 
       const builderBtn = hasExtendedAccess(currentUser)
         ? `<button class="btn" data-view="builder">Конструктор тренажёров</button>`
         : "";
 
-      const adminBtn = hasAdminAccess(currentUser)
-        ? `<button class="btn" data-view="admin">Кабинет администратора</button>`
-        : "";
-
       nav.innerHTML = `
+        ${cabinetBtn}
         ${trainerButtons}
         <button class="btn" data-view="cheat">Шпаргалка</button>
         <button class="btn" data-view="password">Сменить пароль</button>
         ${builderBtn}
-        ${adminBtn}
         <button class="btn danger sm" id="logoutBtn">Выйти</button>
       `;
 
@@ -1254,7 +1319,7 @@
 
       document.getElementById("logoutBtn").addEventListener("click", async () => {
         currentUser = null;
-        localStorage.removeItem("sky_session_nick_v2");
+        localStorage.removeItem("sky_session_nick_v3");
         document.getElementById("appScreen").style.display = "none";
         document.getElementById("authScreen").style.display = "block";
         loginAlert.className = "alert";
@@ -1263,8 +1328,10 @@
     }
 
     function switchView(viewName) {
-      if (viewName === "admin" && !hasAdminAccess(currentUser)) viewName = "trainer";
-      if (viewName === "builder" && !hasExtendedAccess(currentUser)) viewName = "trainer";
+      if (viewName === "admin" && !hasAdminAccess(currentUser)) viewName = "profile";
+      if (viewName === "builder" && !hasExtendedAccess(currentUser)) {
+        viewName = hasAdminAccess(currentUser) ? "admin" : "profile";
+      }
 
       document.querySelectorAll("#topNav button[data-view]").forEach((b) => {
         const isMatch =
@@ -1274,12 +1341,14 @@
         b.classList.toggle("active", isMatch);
       });
 
+      document.getElementById("profileView").style.display = viewName === "profile" ? "block" : "none";
       document.getElementById("trainerView").style.display = viewName === "trainer" ? "block" : "none";
       document.getElementById("cheatView").style.display = viewName === "cheat" ? "block" : "none";
       document.getElementById("passwordView").style.display = viewName === "password" ? "block" : "none";
       document.getElementById("builderView").style.display = viewName === "builder" ? "block" : "none";
       document.getElementById("adminView").style.display = viewName === "admin" ? "block" : "none";
 
+      if (viewName === "profile") renderOwnProfile();
       if (viewName === "trainer") loadActiveTrainer();
       if (viewName === "cheat") renderCheat();
       if (viewName === "password") {
@@ -1295,7 +1364,7 @@
 
       trainersMap = await Store.getTrainers();
       if (!trainersMap[activeTrainerId]) {
-        activeTrainerId = Object.keys(trainersMap)[0];
+        activeTrainerId = Object.keys(trainersMap)[0] || "trainer_1";
       }
 
       document.getElementById("authScreen").style.display = "none";
@@ -1319,7 +1388,35 @@
         `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>${extTag}`;
 
       buildTopNav();
-      switchView("trainer");
+      // При входе в аккаунт всегда открывается личный кабинет
+      switchView(hasAdminAccess(currentUser) ? "admin" : "profile");
+    }
+
+    function renderOwnProfile() {
+      document.getElementById("profNick").textContent = currentUser.nick;
+      document.getElementById("profRole").textContent = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
+      document.getElementById("profTests").textContent = currentUser.testsCompleted || 0;
+      document.getElementById("profBest").textContent = currentUser.bestScore || "—";
+
+      const list = document.getElementById("profHistoryList");
+      const history = Array.isArray(currentUser.history) ? currentUser.history.slice().reverse() : [];
+      if (history.length === 0) {
+        list.innerHTML = `<div class="muted">Вы ещё не завершили ни одного тренажёра.</div>`;
+      } else {
+        list.innerHTML = history
+          .map(
+            (h) => `
+            <div class="item-card">
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>${h.trainerTitle}</strong>
+                <span class="pill">${h.score}/${h.total} (${h.pct}%)</span>
+              </div>
+              <div class="muted" style="font-size:12px;">Режим: ${h.modeLabel} • Дата: ${h.date}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
     }
 
     // Смена пароля
@@ -1345,7 +1442,7 @@
       showAlert(alertBox, "ok", "Пароль успешно изменён.");
     });
 
-    // КОНСТРУКТОР И РЕДАКТОР ТРЕНАЖЁРОВ
+    // КОНСТРУКТОР, РЕДАКТОР И УДАЛЕНИЕ ТРЕНАЖЁРОВ
     document.getElementById("createTrainerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!hasExtendedAccess(currentUser)) return;
@@ -1364,18 +1461,47 @@
       renderBuilder();
     });
 
+    document.getElementById("deleteTrainerBtn").addEventListener("click", async () => {
+      if (!hasExtendedAccess(currentUser)) return;
+      const select = document.getElementById("editTrainerSelect");
+      const tid = select.value;
+      const trainer = trainersMap[tid];
+      if (!trainer) return;
+
+      const keys = Object.keys(trainersMap);
+      if (keys.length <= 1) {
+        alert("Нельзя удалить последний оставшийся тренажёр.");
+        return;
+      }
+
+      if (!confirm(`Удалить тренажёр «${trainer.title}»?`)) return;
+
+      delete trainersMap[tid];
+      await Store.saveTrainers(trainersMap);
+
+      if (activeTrainerId === tid) {
+        activeTrainerId = Object.keys(trainersMap)[0];
+      }
+
+      buildTopNav();
+      renderBuilder();
+    });
+
     function renderBuilder() {
       if (!hasExtendedAccess(currentUser)) return;
       const select = document.getElementById("editTrainerSelect");
       const prev = select.value;
+      const list = Object.values(trainersMap);
 
-      select.innerHTML = Object.values(trainersMap)
-        .map((t) => `<option value="${t.id}">${t.title}</option>`)
-        .join("");
+      select.innerHTML = list.map((t) => `<option value="${t.id}">${t.title}</option>`).join("");
 
       if (prev && trainersMap[prev]) {
         select.value = prev;
+      } else if (list[0]) {
+        select.value = list[0].id;
       }
+
+      document.getElementById("deleteTrainerBtn").disabled = list.length <= 1;
       renderBuilderItems();
     }
 
@@ -1443,11 +1569,56 @@
       renderBuilderItems();
     };
 
+    // СОЗДАНИЕ АККАУНТА КУРАТОРАМИ И ВЫШЕ
+    document.getElementById("createAccountForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!hasExtendedAccess(currentUser)) return;
+
+      const nick = document.getElementById("newAccNick").value.trim();
+      const role = document.getElementById("newAccRole").value;
+      const status = document.getElementById("newAccStatus").value;
+      const password = document.getElementById("newAccPass").value;
+      const alertBox = document.getElementById("createAccountAlert");
+
+      if (!nick) return;
+      if (nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
+        showAlert(alertBox, "warn", "Никнейм Danim_Graf уже закреплён за главным куратором.");
+        return;
+      }
+
+      const existing = await Store.getUser(nick);
+      if (existing) {
+        showAlert(alertBox, "bad", `Аккаунт с никнеймом «${nick}» уже существует.`);
+        return;
+      }
+
+      await Store.saveUser(nick, {
+        nick,
+        role,
+        password,
+        note: `Создан руководителем ${currentUser.nick}`,
+        status,
+        extendedAccess: false,
+        createdAt: new Date().toLocaleString("ru-RU"),
+        testsCompleted: 0,
+        bestScore: null,
+        history: []
+      });
+
+      document.getElementById("createAccountForm").reset();
+      showAlert(alertBox, "ok", `Аккаунт ${nick} (${role}) создан.`);
+      loadAdminPanel();
+    });
+
     // АДМИН-ПАНЕЛЬ
     async function loadAdminPanel() {
       if (!hasAdminAccess(currentUser)) return;
 
       await refreshSiteLockUI();
+
+      document.getElementById("createAccountBox").style.display =
+        hasExtendedAccess(currentUser) ? "block" : "none";
+
       const lockBtn = document.getElementById("toggleSiteLockBtn");
       if (isChiefCurator(currentUser)) {
         lockBtn.style.display = "inline-block";
@@ -1750,6 +1921,7 @@
 
     function loadActiveTrainer() {
       const trainer = trainersMap[activeTrainerId] || Object.values(trainersMap)[0];
+      if (!trainer) return;
       activeTrainerId = trainer.id;
       document.getElementById("trainerBadge").textContent = trainer.title;
       document.getElementById("trainerTitle").textContent = trainer.title;
@@ -1931,7 +2103,7 @@
     });
 
     (async function initApp() {
-      const savedNick = localStorage.getItem("sky_session_nick_v2");
+      const savedNick = localStorage.getItem("sky_session_nick_v3");
       if (savedNick) {
         const user = await Store.getUser(savedNick);
         if (user && user.status === "approved") {
