@@ -73,6 +73,16 @@
       color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       box-shadow: 0 8px 24px var(--accent-glow);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
 
     .brand-title { font-weight: 800; font-size: 17px; letter-spacing: 0.3px; }
@@ -173,6 +183,111 @@
     h1 { font-size: 24px; margin-bottom: 8px; }
     h2 { font-size: 19px; margin-bottom: 10px; }
     .muted { color: var(--muted); font-size: 14px; }
+
+    /* АВАТАРКИ */
+    .avatar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .avatar-preview {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      border: 2px solid var(--accent);
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .avatar-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .avatar-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .avatar-option:hover {
+      border-color: rgba(125, 162, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .avatar-option.selected {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.12);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    .avatar-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.04);
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .avatar-label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
 
     .auth-wrap { max-width: 720px; margin: 18px auto; }
 
@@ -431,6 +546,12 @@
       gap: 12px;
     }
 
+    .user-meta-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .ref-head {
       display: flex;
       flex-wrap: wrap;
@@ -617,7 +738,7 @@
 
       <header class="topbar">
         <div class="brand">
-          <div class="brand-badge">SKY</div>
+          <div class="brand-badge" id="topBrandAvatar">SKY</div>
           <div>
             <div class="brand-title">AMAZING SKY • by Danim_Graf</div>
             <div class="brand-sub" id="userInfoLine">Загрузка профиля...</div>
@@ -632,6 +753,19 @@
         <div class="panel">
           <span class="tag">Личный кабинет</span>
           <h1>Профиль и результаты</h1>
+
+          <div class="item-card" style="margin: 14px 0 18px;">
+            <div class="avatar-row" style="margin-bottom: 10px;">
+              <div class="avatar-preview" id="profileAvatarPreview"></div>
+              <div>
+                <h2 style="margin-bottom: 4px;">Аватарка профиля</h2>
+                <div class="muted">Выберите один из доступных вариантов — аватарка сохранится в вашем аккаунте.</div>
+              </div>
+            </div>
+            <div class="avatar-picker-grid" id="profileAvatarGrid"></div>
+            <div class="alert" id="profileAvatarAlert"></div>
+          </div>
+
           <div class="admin-grid" style="margin-top: 14px;">
             <div class="stat-card">
               <div class="muted">Никнейм</div>
@@ -820,6 +954,18 @@
             </div>
           </div>
 
+          <div class="item-card" style="margin-bottom: 18px;">
+            <div class="avatar-row" style="margin-bottom: 10px;">
+              <div class="avatar-preview" id="adminAvatarPreview"></div>
+              <div>
+                <h2 style="margin-bottom: 4px;">Ваша аватарка</h2>
+                <div class="muted">Выберите аватарку для вашего аккаунта в системе.</div>
+              </div>
+            </div>
+            <div class="avatar-picker-grid" id="adminAvatarGrid"></div>
+            <div class="alert" id="adminAvatarAlert"></div>
+          </div>
+
           <div class="admin-grid">
             <div class="stat-card">
               <div class="muted">Ожидают одобрения</div>
@@ -892,7 +1038,10 @@
   <div class="modal-backdrop" id="summaryModal">
     <div class="modal-card">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
-        <h2 style="margin: 0;" id="summaryTitle">Сводка по тренажёрам</h2>
+        <div class="user-meta-wrap">
+          <div class="mini-avatar" id="summaryAvatarBox"></div>
+          <h2 style="margin: 0;" id="summaryTitle">Сводка по тренажёрам</h2>
+        </div>
         <button type="button" class="btn sm" id="closeSummaryBtn">Закрыть</button>
       </div>
       <div class="muted" id="summaryMeta" style="margin-bottom: 14px;"></div>
@@ -904,6 +1053,21 @@
     const FIREBASE_DB_URL = "https://amazing-sky-trainer-default-rtdb.firebaseio.com/";
     const CHIEF_CURATOR_NICK = "Danim_Graf";
     const useFirebase = FIREBASE_DB_URL.trim().startsWith("https://");
+
+    const AVATAR_OPTIONS = [
+      { id: "14.png", name: "Вариант 1 (14.png)", src: "14.png" },
+      { id: "835.png", name: "Вариант 2 (835.png)", src: "835.png" },
+      { id: "895.png", name: "Вариант 3 (895.png)", src: "895.png" }
+    ];
+
+    function getAvatarOption(avatarId) {
+      return AVATAR_OPTIONS.find((a) => a.id === avatarId) || AVATAR_OPTIONS[0];
+    }
+
+    function renderAvatarImgHTML(avatarId, fallbackText = "SKY") {
+      const av = getAvatarOption(avatarId);
+      return `<img src="${av.src}" alt="${av.name}" onerror="this.remove(); this.parentElement.textContent='${fallbackText}';" />`;
+    }
 
     const TRAINER_1_ITEMS = [
       {
@@ -981,7 +1145,6 @@
     ];
 
     const TRAINER_2_ITEMS = [
-      // Общение — текстовый чат
       {
         term: "Реклама в /r (или /rb, /d, /j, /jb)",
         desc: "Реклама различных игровых аспектов в чатах организаций или работ (в том числе о работе бизнеса и о наборе в семью)",
@@ -1102,8 +1265,6 @@
         punish: "Блокировка чата на 30 минут или Предупреждение (варн)",
         note: "Обман игроков в OOC-чате наказывается блокировкой чата на 30 минут или варном."
       },
-
-      // Голосовой чат
       {
         term: "Настройте микрофон",
         desc: "Использование микрофона с неправильными настройками (сверхвысокая чувствительность или громкость)",
@@ -1188,8 +1349,6 @@
         punish: "Блокировка голосового чата на 1 – 3 часа или Предупреждение (варн)",
         note: "Негативное упоминание или оскорбление родственников в ГЧ — мут ГЧ на 1 – 3 часа или варн."
       },
-
-      // Музыкальный центр и аудиосистема
       {
         term: "NonRP (музыкальный центр)",
         desc: "Создание помех объектом музыкального центра",
@@ -1218,7 +1377,7 @@
         term: "Bass Boosted",
         desc: "Проигрывание музыки с некомфортными низкими частотами через музыкальный центр или аудиосистему",
         punish: "Замечание; при игнорировании — выгрузка муз. центра/аудиосистемы и ДеМорган на 30 – 60 минут",
-        note: "При систематических нарушениях аудиосистема может быть изъята администрацией без предупреждения."
+        note: "При систематических нарушениях аудиосистема может быть изъята без предупреждения."
       },
       {
         term: "Реклама (музыкальный центр / аудиосистема)",
@@ -1249,7 +1408,7 @@
           const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
           return (await res.json()) || {};
         }
-        return JSON.parse(localStorage.getItem("sky_users_v4") || "{}");
+        return JSON.parse(localStorage.getItem("sky_users_v5") || "{}");
       },
       async getUser(nick) {
         const key = nick.trim();
@@ -1272,7 +1431,7 @@
         }
         const all = await this.getAllUsers();
         all[key] = userObj;
-        localStorage.setItem("sky_users_v4", JSON.stringify(all));
+        localStorage.setItem("sky_users_v5", JSON.stringify(all));
       },
       async deleteUser(nick) {
         const key = nick.trim();
@@ -1284,7 +1443,7 @@
         }
         const all = await this.getAllUsers();
         delete all[key];
-        localStorage.setItem("sky_users_v4", JSON.stringify(all));
+        localStorage.setItem("sky_users_v5", JSON.stringify(all));
       },
       async getTrainers() {
         if (useFirebase) {
@@ -1294,21 +1453,20 @@
             await this.saveTrainers(DEFAULT_TRAINERS);
             return structuredClone(DEFAULT_TRAINERS);
           }
-          // Если в базе ещё нет тренажёра №2, добавляем его по умолчанию
           if (!data.trainer_2) {
             data.trainer_2 = structuredClone(DEFAULT_TRAINERS.trainer_2);
             await this.saveTrainers(data);
           }
           return data;
         }
-        const saved = JSON.parse(localStorage.getItem("sky_trainers_v4") || "null");
+        const saved = JSON.parse(localStorage.getItem("sky_trainers_v5") || "null");
         if (!saved || Object.keys(saved).length === 0) {
-          localStorage.setItem("sky_trainers_v4", JSON.stringify(DEFAULT_TRAINERS));
+          localStorage.setItem("sky_trainers_v5", JSON.stringify(DEFAULT_TRAINERS));
           return structuredClone(DEFAULT_TRAINERS);
         }
         if (!saved.trainer_2) {
           saved.trainer_2 = structuredClone(DEFAULT_TRAINERS.trainer_2);
-          localStorage.setItem("sky_trainers_v4", JSON.stringify(saved));
+          localStorage.setItem("sky_trainers_v5", JSON.stringify(saved));
         }
         return saved;
       },
@@ -1321,14 +1479,14 @@
           });
           return;
         }
-        localStorage.setItem("sky_trainers_v4", JSON.stringify(trainersObj));
+        localStorage.setItem("sky_trainers_v5", JSON.stringify(trainersObj));
       },
       async getSiteLock() {
         if (useFirebase) {
           const res = await fetch(`${FIREBASE_DB_URL}/siteLock.json`);
           return (await res.json()) || { closed: false, reason: "" };
         }
-        return JSON.parse(localStorage.getItem("sky_site_lock_v4") || '{"closed":false,"reason":""}');
+        return JSON.parse(localStorage.getItem("sky_site_lock_v5") || '{"closed":false,"reason":""}');
       },
       async saveSiteLock(lockObj) {
         if (useFirebase) {
@@ -1339,7 +1497,7 @@
           });
           return;
         }
-        localStorage.setItem("sky_site_lock_v4", JSON.stringify(lockObj));
+        localStorage.setItem("sky_site_lock_v5", JSON.stringify(lockObj));
       }
     };
 
@@ -1371,6 +1529,72 @@
     function showAlert(el, type, text) {
       el.className = `alert show ${type}`;
       el.textContent = text;
+    }
+
+    function updateHeaderUserDisplay() {
+      if (!currentUser) return;
+      const avatarId = currentUser.avatar || AVATAR_OPTIONS[0].id;
+      document.getElementById("topBrandAvatar").innerHTML = renderAvatarImgHTML(avatarId, "SKY");
+
+      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
+      const roleClass = isChiefCurator(currentUser)
+        ? "role-chief"
+        : displayRole === "Куратор"
+        ? "role-curator"
+        : displayRole === "Администратор"
+        ? "role-admin"
+        : "role-helper";
+
+      const extTag =
+        !isChiefCurator(currentUser) && currentUser.extendedAccess
+          ? ` • <span class="role-badge role-ext">Расширенный доступ</span>`
+          : "";
+
+      document.getElementById("userInfoLine").innerHTML =
+        `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>${extTag}`;
+    }
+
+    function renderAvatarPicker(previewElId, gridElId, alertElId) {
+      if (!currentUser) return;
+      const activeId = currentUser.avatar || AVATAR_OPTIONS[0].id;
+      const previewEl = document.getElementById(previewElId);
+      const gridEl = document.getElementById(gridElId);
+      const alertEl = document.getElementById(alertElId);
+
+      if (previewEl) {
+        previewEl.innerHTML = renderAvatarImgHTML(activeId, currentUser.nick.slice(0, 2).toUpperCase());
+      }
+
+      if (gridEl) {
+        gridEl.innerHTML = AVATAR_OPTIONS.map((av) => {
+          const isSel = av.id === activeId;
+          return `
+            <button type="button" class="avatar-option ${isSel ? "selected" : ""}" data-avatar-id="${av.id}">
+              <div class="avatar-thumb">
+                <img src="${av.src}" alt="${av.name}" onerror="this.remove(); this.parentElement.textContent='${av.id}';" />
+              </div>
+              <span class="avatar-label">${isSel ? "Выбрано • " : ""}${av.id}</span>
+            </button>
+          `;
+        }).join("");
+
+        gridEl.querySelectorAll(".avatar-option").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const chosenId = btn.dataset.avatarId;
+            currentUser.avatar = chosenId;
+            await Store.saveUser(currentUser.nick, currentUser);
+            updateHeaderUserDisplay();
+            renderAvatarPicker("profileAvatarPreview", "profileAvatarGrid", "profileAvatarAlert");
+            renderAvatarPicker("adminAvatarPreview", "adminAvatarGrid", "adminAvatarAlert");
+            if (alertEl) {
+              showAlert(alertEl, "ok", `Аватарка (${chosenId}) сохранена.`);
+            }
+            if (hasAdminAccess(currentUser) && document.getElementById("adminView").style.display !== "none") {
+              loadAdminPanel();
+            }
+          });
+        });
+      }
     }
 
     async function refreshSiteLockUI() {
@@ -1460,6 +1684,7 @@
           role,
           password,
           note,
+          avatar: AVATAR_OPTIONS[0].id,
           status: "pending",
           extendedAccess: false,
           createdAt: new Date().toLocaleString("ru-RU"),
@@ -1515,6 +1740,7 @@
             role: "Главный куратор",
             password,
             note: "Главный куратор",
+            avatar: AVATAR_OPTIONS[0].id,
             status: "approved",
             extendedAccess: true,
             createdAt: new Date().toLocaleString("ru-RU"),
@@ -1550,8 +1776,13 @@
           return;
         }
 
+        if (!user.avatar) {
+          user.avatar = AVATAR_OPTIONS[0].id;
+          await Store.saveUser(user.nick, user);
+        }
+
         currentUser = user;
-        localStorage.setItem("sky_session_nick_v4", user.nick);
+        localStorage.setItem("sky_session_nick_v5", user.nick);
         await enterPortal();
       } catch (err) {
         showAlert(loginAlert, "bad", "Ошибка входа.");
@@ -1593,7 +1824,7 @@
 
       document.getElementById("logoutBtn").addEventListener("click", async () => {
         currentUser = null;
-        localStorage.removeItem("sky_session_nick_v4");
+        localStorage.removeItem("sky_session_nick_v5");
         document.getElementById("appScreen").style.display = "none";
         document.getElementById("authScreen").style.display = "block";
         loginAlert.className = "alert";
@@ -1647,28 +1878,13 @@
       document.getElementById("authScreen").style.display = "none";
       document.getElementById("appScreen").style.display = "block";
 
-      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
-      const roleClass = isChiefCurator(currentUser)
-        ? "role-chief"
-        : displayRole === "Куратор"
-        ? "role-curator"
-        : displayRole === "Администратор"
-        ? "role-admin"
-        : "role-helper";
-
-      const extTag =
-        !isChiefCurator(currentUser) && currentUser.extendedAccess
-          ? ` • <span class="role-badge role-ext">Расширенный доступ</span>`
-          : "";
-
-      document.getElementById("userInfoLine").innerHTML =
-        `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>${extTag}`;
-
+      updateHeaderUserDisplay();
       buildTopNav();
       switchView(hasAdminAccess(currentUser) ? "admin" : "profile");
     }
 
     function renderOwnProfile() {
+      renderAvatarPicker("profileAvatarPreview", "profileAvatarGrid", "profileAvatarAlert");
       document.getElementById("profNick").textContent = currentUser.nick;
       document.getElementById("profRole").textContent = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
       document.getElementById("profTests").textContent = currentUser.testsCompleted || 0;
@@ -1875,6 +2091,7 @@
         role,
         password,
         note: `Создан руководителем ${currentUser.nick}`,
+        avatar: AVATAR_OPTIONS[0].id,
         status,
         extendedAccess: false,
         createdAt: new Date().toLocaleString("ru-RU"),
@@ -1893,6 +2110,7 @@
       if (!hasAdminAccess(currentUser)) return;
 
       await refreshSiteLockUI();
+      renderAvatarPicker("adminAvatarPreview", "adminAvatarGrid", "adminAvatarAlert");
 
       document.getElementById("createAccountBox").style.display =
         hasExtendedAccess(currentUser) ? "block" : "none";
@@ -1927,9 +2145,12 @@
           .map(
             (u) => `
             <div class="user-card">
-              <div>
-                <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge">${u.role}</span></div>
-                <div class="muted" style="font-size: 12px;">Подана: ${u.createdAt || "—"} ${u.note ? "• Комментарий: " + u.note : ""}</div>
+              <div class="user-meta-wrap">
+                <div class="mini-avatar">${renderAvatarImgHTML(u.avatar, u.nick.slice(0, 2).toUpperCase())}</div>
+                <div>
+                  <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge">${u.role}</span></div>
+                  <div class="muted" style="font-size: 12px;">Подана: ${u.createdAt || "—"} ${u.note ? "• Комментарий: " + u.note : ""}</div>
+                </div>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <button class="btn ok sm" onclick="approveUser('${u.nick}')">Одобрить вход</button>
@@ -1954,15 +2175,18 @@
 
           return `
             <div class="user-card">
-              <div>
-                <div style="font-weight: 800; font-size: 15px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <span>${u.nick}</span>
-                  <span class="role-badge ${isChief ? "role-chief" : ""}">${roleText}</span>
-                  ${u.extendedAccess && !isChief ? `<span class="role-badge role-ext">Расширенный доступ</span>` : ""}
-                  ${isFrozen ? `<span class="role-badge role-frozen">Заморожен</span>` : ""}
-                </div>
-                <div class="muted" style="font-size: 12px;">
-                  Пройдено тестов: ${u.testsCompleted || 0} • ${scoreText}
+              <div class="user-meta-wrap">
+                <div class="mini-avatar">${renderAvatarImgHTML(u.avatar, u.nick.slice(0, 2).toUpperCase())}</div>
+                <div>
+                  <div style="font-weight: 800; font-size: 15px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span>${u.nick}</span>
+                    <span class="role-badge ${isChief ? "role-chief" : ""}">${roleText}</span>
+                    ${u.extendedAccess && !isChief ? `<span class="role-badge role-ext">Расширенный доступ</span>` : ""}
+                    ${isFrozen ? `<span class="role-badge role-frozen">Заморожен</span>` : ""}
+                  </div>
+                  <div class="muted" style="font-size: 12px;">
+                    Пройдено тестов: ${u.testsCompleted || 0} • ${scoreText}
+                  </div>
                 </div>
               </div>
 
@@ -2092,6 +2316,10 @@
       const user = await Store.getUser(nick);
       if (!user) return;
 
+      document.getElementById("summaryAvatarBox").innerHTML = renderAvatarImgHTML(
+        user.avatar,
+        user.nick.slice(0, 2).toUpperCase()
+      );
       document.getElementById("summaryTitle").textContent = `Сводка: ${user.nick}`;
       document.getElementById("summaryMeta").textContent =
         `Должность: ${user.role} • Всего прохождений: ${user.testsCompleted || 0} • Лучший результат: ${user.bestScore || "—"}`;
@@ -2467,7 +2695,7 @@
     });
 
     (async function initApp() {
-      const savedNick = localStorage.getItem("sky_session_nick_v4");
+      const savedNick = localStorage.getItem("sky_session_nick_v5");
       if (savedNick) {
         const user = await Store.getUser(savedNick);
         if (user && user.status === "approved") {
