@@ -40,9 +40,9 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 20px 18px 52px;
     }
 
     .topbar {
@@ -111,13 +111,19 @@
       color: #86efac;
     }
 
+    .btn.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
     .btn.danger {
       background: rgba(239, 68, 68, 0.16);
       border-color: rgba(239, 68, 68, 0.45);
       color: #fca5a5;
     }
 
-    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     .panel {
@@ -149,9 +155,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.06);
@@ -161,9 +167,11 @@
     .role-curator { color: #38bdf8; border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); }
     .role-admin { color: #c084fc; border-color: rgba(192, 132, 252, 0.4); background: rgba(192, 132, 252, 0.12); }
     .role-helper { color: #86efac; border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.12); }
+    .role-ext { color: #67e8f9; border-color: rgba(103, 232, 249, 0.45); background: rgba(103, 232, 249, 0.12); }
+    .role-frozen { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.18); }
 
     h1 { font-size: 24px; margin-bottom: 8px; }
-    h2 { font-size: 19px; margin-bottom: 8px; }
+    h2 { font-size: 19px; margin-bottom: 10px; }
     .muted { color: var(--muted); font-size: 14px; }
 
     .auth-wrap { max-width: 720px; margin: 18px auto; }
@@ -240,22 +248,22 @@
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.42);
-      letter-spacing: 0.2px;
     }
 
-    .input, .select {
+    .input, .select, .textarea {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease;
+      font-family: inherit;
     }
 
-    .input:focus, .select:focus { border-color: var(--accent); }
+    .textarea { min-height: 82px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
 
     .alert {
       padding: 12px 14px;
@@ -399,9 +407,9 @@
       gap: 10px;
     }
 
-    .ref-list, .admin-list { display: grid; gap: 10px; }
+    .ref-list, .admin-list, .history-list { display: grid; gap: 10px; }
 
-    .ref-item, .user-card {
+    .ref-item, .user-card, .item-card {
       padding: 14px 16px;
       border-radius: 13px;
       border: 1px solid var(--border);
@@ -438,7 +446,7 @@
 
     .admin-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -452,6 +460,49 @@
 
     .stat-num { font-size: 24px; font-weight: 800; color: var(--accent-2); }
 
+    .site-lock-banner {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      color: #fecaca;
+      margin-bottom: 18px;
+    }
+
+    .site-lock-banner.show { display: block; }
+
+    /* Модальное окно сводки */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
     .footer {
       text-align: center;
       color: var(--muted);
@@ -462,6 +513,16 @@
 </head>
 <body>
   <div class="container">
+    <!-- ЭКРАН ЗАКРЫТОГО САЙТА ДЛЯ ОБЫЧНЫХ ПОЛЬЗОВАТЕЛЕЙ -->
+    <div id="siteClosedScreen" class="auth-wrap" style="display: none;">
+      <div class="panel" style="text-align: center;">
+        <span class="tag" style="color: #fca5a5; background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4);">ДОСТУП ВРЕМЕННО ЗАКРЫТ</span>
+        <h1 style="margin-bottom: 10px;">Сайт тренажёров временно закрыт</h1>
+        <p class="muted" id="closedReasonText" style="margin-bottom: 20px;">Причина не указана.</p>
+        <button type="button" class="btn primary" id="openChiefLoginBtn">Вход для главного куратора</button>
+      </div>
+    </div>
+
     <!-- НАЧАЛЬНАЯ СТРАНИЦА -->
     <div id="authScreen" class="auth-wrap">
       <div class="panel">
@@ -484,8 +545,8 @@
               <div class="feature-desc">Подтверждение для хелперов, администраторов и кураторов</div>
             </div>
             <div class="feature-box">
-              <div class="feature-title">Учёт прохождений</div>
-              <div class="feature-desc">Результаты сохраняются в профиле игрока</div>
+              <div class="feature-title">Сводка прохождений</div>
+              <div class="feature-desc">История результатов по каждому хелперу</div>
             </div>
           </div>
         </div>
@@ -544,6 +605,10 @@
 
     <!-- ОСНОВНОЙ ПОРТАЛ -->
     <div id="appScreen" style="display: none;">
+      <div class="site-lock-banner" id="chiefClosedBanner">
+        <strong>Сайт закрыт для остальных пользователей.</strong> Причина: <span id="chiefClosedReason"></span>
+      </div>
+
       <header class="topbar">
         <div class="brand">
           <div class="brand-badge">SKY</div>
@@ -553,28 +618,21 @@
           </div>
         </div>
 
-        <nav class="nav-pills" id="topNav">
-          <button class="btn active" data-view="trainer1">Тренажёр №1: Терминология</button>
-          <button class="btn" data-view="trainer2" disabled>Тренажёр №2 (Скоро)</button>
-          <button class="btn" data-view="cheat">Шпаргалка</button>
-          <button class="btn" data-view="password">Сменить пароль</button>
-          <button class="btn" data-view="admin" id="adminTabBtn" style="display: none;">Кабинет администратора</button>
-          <button class="btn danger sm" id="logoutBtn">Выйти</button>
-        </nav>
+        <nav class="nav-pills" id="topNav"></nav>
       </header>
 
-      <!-- ТРЕНАЖЁР №1 -->
+      <!-- ТРЕНАЖЁР -->
       <section id="trainerView">
         <div class="panel">
           <div class="hero-top">
             <div>
-              <span class="tag">Тренажёр №1 • Терминология и наказания</span>
-              <h1>Проверка знаний терминологии</h1>
-              <p class="muted">Определения, исключения и меры наказаний для состава сервера SKY.</p>
+              <span class="tag" id="trainerBadge">Тренажёр</span>
+              <h1 id="trainerTitle">Проверка знаний</h1>
+              <p class="muted" id="trainerSubtitle">Выберите режим и отвечайте на вопросы.</p>
             </div>
             <div class="modes" id="modeButtons">
               <button class="btn active" data-mode="all">Все вопросы</button>
-              <button class="btn" data-mode="term">Определи термин</button>
+              <button class="btn" data-mode="term">Определить термин</button>
               <button class="btn" data-mode="punish">Мера наказания</button>
             </div>
           </div>
@@ -591,7 +649,7 @@
             <div class="progress-bar" id="progressBar"></div>
           </div>
 
-          <div class="q-label" id="qTypeLabel">ТЕРМИНОЛОГИЯ</div>
+          <div class="q-label" id="qTypeLabel">ВОПРОС</div>
           <div class="q-text" id="qText">Загрузка вопроса...</div>
 
           <div class="options" id="optionsBox"></div>
@@ -613,7 +671,7 @@
         <div class="panel">
           <span class="tag">Справочник</span>
           <h1 style="margin-bottom: 10px;">Шпаргалка по терминам и наказаниям</h1>
-          <input type="text" class="input" style="margin-bottom: 14px;" id="searchInput" placeholder="Поиск по термину, описанию или наказанию (например: DB, слет, варн)..." />
+          <input type="text" class="input" style="margin-bottom: 14px;" id="searchInput" placeholder="Поиск по термину, описанию или наказанию..." />
           <div class="ref-list" id="refList"></div>
         </div>
       </section>
@@ -623,7 +681,7 @@
         <div class="panel" style="max-width: 540px; margin: 0 auto;">
           <span class="tag">Безопасность аккаунта</span>
           <h1>Смена пароля</h1>
-          <p class="muted" style="margin-bottom: 16px;">Обновите пароль для входа в аккаунт <strong id="passNickLabel"></strong>.</p>
+          <p class="muted" style="margin-bottom: 16px;">Обновление пароля для аккаунта <strong id="passNickLabel"></strong>.</p>
 
           <form id="changePassForm">
             <div class="form-group">
@@ -645,6 +703,65 @@
         </div>
       </section>
 
+      <!-- КОНСТРУКТОР И РЕДАКТОР ТРЕНАЖЁРОВ -->
+      <section id="builderView" style="display: none;">
+        <div class="panel">
+          <span class="tag">Редактор и конструктор</span>
+          <h1>Создание и редактирование тренажёров</h1>
+          <p class="muted" style="margin-bottom: 18px;">
+            Доступно главному куратору и пользователям с расширенным доступом.
+          </p>
+
+          <div class="item-card" style="margin-bottom: 18px;">
+            <h2>Создать новый тренажёр</h2>
+            <form id="createTrainerForm">
+              <div class="builder-grid">
+                <div class="form-group">
+                  <label class="form-label">Название тренажёра (например: Тренажёр №2: Правила чата)</label>
+                  <input type="text" class="input" id="newTrainerTitle" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Короткое описание</label>
+                  <input type="text" class="input" id="newTrainerDesc" placeholder="Что проверяет этот тренажёр" />
+                </div>
+              </div>
+              <button type="submit" class="btn primary">Создать тренажёр</button>
+              <div class="alert" id="createTrainerAlert"></div>
+            </form>
+          </div>
+
+          <div class="item-card">
+            <h2>Редактирование вопросов тренажёра</h2>
+            <div class="form-group">
+              <label class="form-label">Выберите тренажёр</label>
+              <select class="select" id="editTrainerSelect"></select>
+            </div>
+
+            <form id="addQuestionForm" style="margin-bottom: 18px;">
+              <div class="builder-grid">
+                <div class="form-group">
+                  <label class="form-label">Термин / тема / код</label>
+                  <input type="text" class="input" id="qTermInput" placeholder="Например: MG или Мут 30 мин" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Мера наказания / пояснение</label>
+                  <input type="text" class="input" id="qPunishInput" placeholder="Например: Мут на 30 минут" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Описание ситуации или определения</label>
+                <textarea class="textarea" id="qDescInput" placeholder="Опишите правило или ситуацию..." required></textarea>
+              </div>
+              <button type="submit" class="btn ok">Добавить позицию в тренажёр</button>
+              <div class="alert" id="addQuestionAlert"></div>
+            </form>
+
+            <h3 style="font-size: 15px; margin-bottom: 10px;">Текущие позиции выбранного тренажёра</h3>
+            <div class="ref-list" id="builderItemsList"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- КАБИНЕТ АДМИНИСТРАТОРА / КУРАТОРА -->
       <section id="adminView" style="display: none;">
         <div class="panel">
@@ -653,7 +770,10 @@
               <span class="tag">Управление составом</span>
               <h1>Кабинет администратора</h1>
             </div>
-            <button class="btn sm" id="refreshAdminBtn">Обновить списки</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn danger sm" id="toggleSiteLockBtn" style="display: none;">Закрыть доступ к сайту</button>
+              <button class="btn sm" id="refreshAdminBtn">Обновить списки</button>
+            </div>
           </div>
 
           <div class="admin-grid">
@@ -666,15 +786,19 @@
               <div class="stat-num" id="statApproved">0</div>
             </div>
             <div class="stat-card">
+              <div class="muted">Заморожено аккаунтов</div>
+              <div class="stat-num" id="statFrozen">0</div>
+            </div>
+            <div class="stat-card">
               <div class="muted">Пройдено тестов</div>
               <div class="stat-num" id="statTests">0</div>
             </div>
           </div>
 
-          <h2 style="margin-bottom: 10px;">Новые заявки на доступ</h2>
+          <h2>Новые заявки на доступ</h2>
           <div class="admin-list" id="pendingList" style="margin-bottom: 22px;"></div>
 
-          <h2 style="margin-bottom: 10px;">Одобренные пользователи и результаты</h2>
+          <h2>Пользователи и сводка по тренажёрам</h2>
           <div class="admin-list" id="approvedList"></div>
         </div>
       </section>
@@ -685,412 +809,24 @@
     </div>
   </div>
 
+  <!-- МОДАЛЬНОЕ ОКНО СВОДКИ ПО ХЕЛПЕРУ -->
+  <div class="modal-backdrop" id="summaryModal">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+        <h2 style="margin: 0;" id="summaryTitle">Сводка по тренажёрам</h2>
+        <button type="button" class="btn sm" id="closeSummaryBtn">Закрыть</button>
+      </div>
+      <div class="muted" id="summaryMeta" style="margin-bottom: 14px;"></div>
+      <div class="history-list" id="summaryList"></div>
+    </div>
+  </div>
+
   <script>
-    const FIREBASE_DB_URL = "https://amazing-sky-trainer-default-rtdb.firebaseio.com/";
+    const FIREBASE_DB_URL = "";
     const CHIEF_CURATOR_NICK = "Danim_Graf";
     const useFirebase = FIREBASE_DB_URL.trim().startsWith("https://");
 
-    const Store = {
-      async getAllUsers() {
-        if (useFirebase) {
-          const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
-          const data = await res.json();
-          return data || {};
-        }
-        return JSON.parse(localStorage.getItem("sky_users") || "{}");
-      },
-      async getUser(nick) {
-        const key = nick.trim();
-        if (useFirebase) {
-          const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`);
-          return await res.json();
-        }
-        const all = await this.getAllUsers();
-        return all[key] || null;
-      },
-      async saveUser(nick, userObj) {
-        const key = nick.trim();
-        if (useFirebase) {
-          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(userObj)
-          });
-          return;
-        }
-        const all = await this.getAllUsers();
-        all[key] = userObj;
-        localStorage.setItem("sky_users", JSON.stringify(all));
-      },
-      async deleteUser(nick) {
-        const key = nick.trim();
-        if (useFirebase) {
-          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
-            method: "DELETE"
-          });
-          return;
-        }
-        const all = await this.getAllUsers();
-        delete all[key];
-        localStorage.setItem("sky_users", JSON.stringify(all));
-      }
-    };
-
-    function isChiefCurator(user) {
-      return Boolean(user && user.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase());
-    }
-
-    function hasAdminAccess(user) {
-      if (!user || user.status !== "approved") return false;
-      return (
-        isChiefCurator(user) ||
-        user.role === "Главный куратор" ||
-        user.role === "Куратор" ||
-        user.role === "Администратор"
-      );
-    }
-
-    let currentUser = null;
-
-    const tabLoginBtn = document.getElementById("tabLoginBtn");
-    const tabApplyBtn = document.getElementById("tabApplyBtn");
-    const loginForm = document.getElementById("loginForm");
-    const applyForm = document.getElementById("applyForm");
-    const loginAlert = document.getElementById("loginAlert");
-    const applyAlert = document.getElementById("applyAlert");
-
-    function showAlert(el, type, text) {
-      el.className = `alert show ${type}`;
-      el.textContent = text;
-    }
-
-    tabLoginBtn.addEventListener("click", () => {
-      tabLoginBtn.classList.add("active");
-      tabApplyBtn.classList.remove("active");
-      loginForm.style.display = "block";
-      applyForm.style.display = "none";
-      loginAlert.className = "alert";
-    });
-
-    tabApplyBtn.addEventListener("click", () => {
-      tabApplyBtn.classList.add("active");
-      tabLoginBtn.classList.remove("active");
-      applyForm.style.display = "block";
-      loginForm.style.display = "none";
-      applyAlert.className = "alert";
-    });
-
-    applyForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nick = document.getElementById("applyNick").value.trim();
-      const role = document.getElementById("applyRole").value;
-      const password = document.getElementById("applyPass").value;
-      const note = document.getElementById("applyNote").value.trim();
-
-      if (!nick) return;
-
-      if (nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
-        showAlert(applyAlert, "warn", "Никнейм Danim_Graf закреплён за Главным куратором. Используйте вкладку «Вход в аккаунт».");
-        return;
-      }
-
-      try {
-        const existing = await Store.getUser(nick);
-        if (existing) {
-          if (existing.status === "approved") {
-            showAlert(applyAlert, "warn", `Аккаунт ${nick} уже одобрен. Перейдите во вкладку «Вход в аккаунт».`);
-          } else {
-            showAlert(applyAlert, "warn", `Заявка для ${nick} уже подана и ожидает одобрения.`);
-          }
-          return;
-        }
-
-        const newUser = {
-          nick,
-          role,
-          password,
-          note,
-          status: "pending",
-          createdAt: new Date().toLocaleString("ru-RU"),
-          testsCompleted: 0,
-          bestScore: null
-        };
-
-        await Store.saveUser(nick, newUser);
-        showAlert(applyAlert, "ok", `Заявка от ${nick} (${role}) отправлена. Ожидайте одобрения в кабинете администратора.`);
-        applyForm.reset();
-      } catch (err) {
-        showAlert(applyAlert, "bad", "Ошибка при отправке заявки.");
-      }
-    });
-
-    document.getElementById("checkStatusBtn").addEventListener("click", async () => {
-      const nick = (document.getElementById("loginNick").value || document.getElementById("applyNick").value).trim();
-      if (!nick) {
-        showAlert(loginAlert, "warn", "Введите игровой никнейм, чтобы проверить статус заявки.");
-        return;
-      }
-      const user = await Store.getUser(nick);
-      if (!user) {
-        showAlert(loginAlert, "bad", `Заявка с никнеймом «${nick}» не найдена.`);
-      } else if (user.status === "pending") {
-        showAlert(loginAlert, "warn", `Заявка «${nick}» (${user.role}) на рассмотрении.`);
-      } else if (user.status === "rejected") {
-        showAlert(loginAlert, "bad", `Заявка «${nick}» отклонена.`);
-      } else {
-        showAlert(loginAlert, "ok", `Доступ для «${nick}» (${user.role}) одобрен. Введите пароль и войдите.`);
-      }
-    });
-
-    function switchView(viewName) {
-      if (viewName === "admin" && !hasAdminAccess(currentUser)) {
-        viewName = "trainer1";
-      }
-      document.querySelectorAll("#topNav .btn[data-view]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.view === viewName);
-      });
-      document.getElementById("trainerView").style.display = viewName === "trainer1" ? "block" : "none";
-      document.getElementById("cheatView").style.display = viewName === "cheat" ? "block" : "none";
-      document.getElementById("passwordView").style.display = viewName === "password" ? "block" : "none";
-      document.getElementById("adminView").style.display = viewName === "admin" ? "block" : "none";
-
-      if (viewName === "admin") loadAdminPanel();
-      if (viewName === "password") {
-        document.getElementById("passNickLabel").textContent = currentUser.nick;
-        document.getElementById("changePassAlert").className = "alert";
-      }
-    }
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const nick = document.getElementById("loginNick").value.trim();
-      const password = document.getElementById("loginPass").value;
-
-      try {
-        let user = await Store.getUser(nick);
-
-        if (!user && nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
-          user = {
-            nick: CHIEF_CURATOR_NICK,
-            role: "Главный куратор",
-            password,
-            note: "Главный куратор",
-            status: "approved",
-            createdAt: new Date().toLocaleString("ru-RU"),
-            testsCompleted: 0,
-            bestScore: null
-          };
-          await Store.saveUser(CHIEF_CURATOR_NICK, user);
-        }
-
-        if (!user) {
-          showAlert(loginAlert, "bad", "Аккаунт не найден. Сначала подайте заявку.");
-          return;
-        }
-
-        if (user.password !== password) {
-          showAlert(loginAlert, "bad", "Неверный пароль.");
-          return;
-        }
-
-        if (user.status === "pending") {
-          showAlert(loginAlert, "warn", "Заявка ещё не одобрена.");
-          return;
-        }
-
-        if (user.status === "rejected") {
-          showAlert(loginAlert, "bad", "Доступ закрыт или заявка отклонена.");
-          return;
-        }
-
-        currentUser = user;
-        localStorage.setItem("sky_session_nick", user.nick);
-        enterPortal();
-      } catch (err) {
-        showAlert(loginAlert, "bad", "Ошибка входа.");
-      }
-    });
-
-    function enterPortal() {
-      document.getElementById("authScreen").style.display = "none";
-      document.getElementById("appScreen").style.display = "block";
-
-      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
-      const roleClass = isChiefCurator(currentUser)
-        ? "role-chief"
-        : displayRole === "Куратор"
-        ? "role-curator"
-        : displayRole === "Администратор"
-        ? "role-admin"
-        : "role-helper";
-
-      document.getElementById("userInfoLine").innerHTML =
-        `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>`;
-
-      const adminTabBtn = document.getElementById("adminTabBtn");
-      adminTabBtn.style.display = hasAdminAccess(currentUser) ? "inline-block" : "none";
-
-      // Всегда открываем тренажёр, а не админку
-      switchView("trainer1");
-      renderCheat();
-      startQuiz("all");
-    }
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentUser = null;
-      localStorage.removeItem("sky_session_nick");
-      document.getElementById("appScreen").style.display = "none";
-      document.getElementById("authScreen").style.display = "block";
-      loginAlert.className = "alert";
-    });
-
-    // Смена пароля
-    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const alertBox = document.getElementById("changePassAlert");
-      const curPass = document.getElementById("currentPassInput").value;
-      const newPass = document.getElementById("newPassInput").value;
-      const confPass = document.getElementById("confirmPassInput").value;
-
-      if (!currentUser || curPass !== currentUser.password) {
-        showAlert(alertBox, "bad", "Текущий пароль указан неверно.");
-        return;
-      }
-
-      if (newPass !== confPass) {
-        showAlert(alertBox, "bad", "Новый пароль и подтверждение не совпадают.");
-        return;
-      }
-
-      currentUser.password = newPass;
-      await Store.saveUser(currentUser.nick, currentUser);
-      document.getElementById("changePassForm").reset();
-      showAlert(alertBox, "ok", "Пароль успешно изменён.");
-    });
-
-    // АДМИН-ПАНЕЛЬ
-    async function loadAdminPanel() {
-      if (!hasAdminAccess(currentUser)) return;
-      const all = await Store.getAllUsers();
-      const users = Object.values(all);
-
-      const pending = users.filter((u) => u.status === "pending");
-      const approved = users.filter((u) => u.status === "approved");
-      const totalTests = approved.reduce((sum, u) => sum + (u.testsCompleted || 0), 0);
-
-      document.getElementById("statPending").textContent = pending.length;
-      document.getElementById("statApproved").textContent = approved.length;
-      document.getElementById("statTests").textContent = totalTests;
-
-      const pendingList = document.getElementById("pendingList");
-      if (pending.length === 0) {
-        pendingList.innerHTML = `<div class="muted">Новых заявок нет.</div>`;
-      } else {
-        pendingList.innerHTML = pending
-          .map(
-            (u) => `
-            <div class="user-card">
-              <div>
-                <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge">${u.role}</span></div>
-                <div class="muted" style="font-size: 12px;">Подана: ${u.createdAt || "—"} ${u.note ? "• Комментарий: " + u.note : ""}</div>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <button class="btn ok sm" onclick="approveUser('${u.nick}')">Одобрить вход</button>
-                <button class="btn danger sm" onclick="rejectUser('${u.nick}')">Отклонить</button>
-              </div>
-            </div>
-          `
-          )
-          .join("");
-      }
-
-      const approvedList = document.getElementById("approvedList");
-      approvedList.innerHTML = approved
-        .map((u) => {
-          const isChief = u.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase();
-          const roleText = isChief ? "Главный куратор" : u.role;
-          const scoreText = u.bestScore ? `Лучший результат: ${u.bestScore}` : "Тесты ещё не проходил";
-          const canManage = !isChief && isChiefCurator(currentUser);
-
-          return `
-            <div class="user-card">
-              <div>
-                <div style="font-weight: 800; font-size: 15px;">
-                  ${u.nick} <span class="role-badge ${isChief ? "role-chief" : ""}">${roleText}</span>
-                </div>
-                <div class="muted" style="font-size: 12px;">
-                  Пройдено тестов: ${u.testsCompleted || 0} • ${scoreText}
-                </div>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                ${
-                  canManage
-                    ? `
-                    <select class="select" style="padding: 6px 10px; font-size: 12px; width: auto;" onchange="changeUserRole('${u.nick}', this.value)">
-                      <option value="Хеллпер" ${u.role === "Хеллпер" ? "selected" : ""}>Хеллпер</option>
-                      <option value="Администратор" ${u.role === "Администратор" ? "selected" : ""}>Администратор</option>
-                      <option value="Куратор" ${u.role === "Куратор" ? "selected" : ""}>Куратор</option>
-                    </select>
-                    <button class="btn sm" onclick="resetUserPass('${u.nick}')">Сменить пароль</button>
-                    <button class="btn danger sm" onclick="removeUser('${u.nick}')">Удалить</button>
-                  `
-                    : `<span class="muted" style="font-size: 12px;">${isChief ? "Главный куратор" : "Только просмотр"}</span>`
-                }
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    window.approveUser = async function (nick) {
-      if (!hasAdminAccess(currentUser)) return;
-      const user = await Store.getUser(nick);
-      if (!user) return;
-      user.status = "approved";
-      await Store.saveUser(nick, user);
-      loadAdminPanel();
-    };
-
-    window.rejectUser = async function (nick) {
-      if (!hasAdminAccess(currentUser)) return;
-      const user = await Store.getUser(nick);
-      if (!user) return;
-      user.status = "rejected";
-      await Store.saveUser(nick, user);
-      loadAdminPanel();
-    };
-
-    window.changeUserRole = async function (nick, newRole) {
-      if (!isChiefCurator(currentUser)) return;
-      const user = await Store.getUser(nick);
-      if (!user) return;
-      user.role = newRole;
-      await Store.saveUser(nick, user);
-      loadAdminPanel();
-    };
-
-    window.resetUserPass = async function (nick) {
-      if (!isChiefCurator(currentUser)) return;
-      const nextPass = prompt(`Введите новый пароль для ${nick} (не используйте пароли от Амазинга, ВК и других сетей):`);
-      if (!nextPass || nextPass.trim().length < 4) return;
-      const user = await Store.getUser(nick);
-      if (!user) return;
-      user.password = nextPass.trim();
-      await Store.saveUser(nick, user);
-      alert(`Пароль для ${nick} обновлён.`);
-    };
-
-    window.removeUser = async function (nick) {
-      if (!isChiefCurator(currentUser)) return;
-      if (!confirm(`Удалить аккаунт ${nick}?`)) return;
-      await Store.deleteUser(nick);
-      loadAdminPanel();
-    };
-
-    document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminPanel);
-
-    const TERMS = [
+    const DEFAULT_TERMS = [
       {
         term: "DB",
         desc: "Давить игроков с помощью транспортного средства",
@@ -1165,6 +901,789 @@
       }
     ];
 
+    const DEFAULT_TRAINERS = {
+      trainer_1: {
+        id: "trainer_1",
+        title: "Тренажёр №1: Терминология",
+        desc: "Определения, исключения и меры наказаний для состава сервера SKY.",
+        items: DEFAULT_TERMS
+      }
+    };
+
+    const Store = {
+      async getAllUsers() {
+        if (useFirebase) {
+          const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+          return (await res.json()) || {};
+        }
+        return JSON.parse(localStorage.getItem("sky_users_v2") || "{}");
+      },
+      async getUser(nick) {
+        const key = nick.trim();
+        if (useFirebase) {
+          const res = await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`);
+          return await res.json();
+        }
+        const all = await this.getAllUsers();
+        return all[key] || null;
+      },
+      async saveUser(nick, userObj) {
+        const key = nick.trim();
+        if (useFirebase) {
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(userObj)
+          });
+          return;
+        }
+        const all = await this.getAllUsers();
+        all[key] = userObj;
+        localStorage.setItem("sky_users_v2", JSON.stringify(all));
+      },
+      async deleteUser(nick) {
+        const key = nick.trim();
+        if (useFirebase) {
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(key)}.json`, {
+            method: "DELETE"
+          });
+          return;
+        }
+        const all = await this.getAllUsers();
+        delete all[key];
+        localStorage.setItem("sky_users_v2", JSON.stringify(all));
+      },
+      async getTrainers() {
+        if (useFirebase) {
+          const res = await fetch(`${FIREBASE_DB_URL}/trainers.json`);
+          const data = await res.json();
+          if (!data || Object.keys(data).length === 0) {
+            await this.saveTrainers(DEFAULT_TRAINERS);
+            return DEFAULT_TRAINERS;
+          }
+          return data;
+        }
+        const saved = JSON.parse(localStorage.getItem("sky_trainers_v2") || "null");
+        if (!saved || Object.keys(saved).length === 0) {
+          localStorage.setItem("sky_trainers_v2", JSON.stringify(DEFAULT_TRAINERS));
+          return DEFAULT_TRAINERS;
+        }
+        return saved;
+      },
+      async saveTrainers(trainersObj) {
+        if (useFirebase) {
+          await fetch(`${FIREBASE_DB_URL}/trainers.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(trainersObj)
+          });
+          return;
+        }
+        localStorage.setItem("sky_trainers_v2", JSON.stringify(trainersObj));
+      },
+      async getSiteLock() {
+        if (useFirebase) {
+          const res = await fetch(`${FIREBASE_DB_URL}/siteLock.json`);
+          return (await res.json()) || { closed: false, reason: "" };
+        }
+        return JSON.parse(localStorage.getItem("sky_site_lock_v2") || '{"closed":false,"reason":""}');
+      },
+      async saveSiteLock(lockObj) {
+        if (useFirebase) {
+          await fetch(`${FIREBASE_DB_URL}/siteLock.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(lockObj)
+          });
+          return;
+        }
+        localStorage.setItem("sky_site_lock_v2", JSON.stringify(lockObj));
+      }
+    };
+
+    function isChiefCurator(user) {
+      return Boolean(user && user.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase());
+    }
+
+    function hasExtendedAccess(user) {
+      if (!user || user.status !== "approved") return false;
+      return isChiefCurator(user) || Boolean(user.extendedAccess);
+    }
+
+    function hasAdminAccess(user) {
+      if (!user || user.status !== "approved") return false;
+      return (
+        isChiefCurator(user) ||
+        hasExtendedAccess(user) ||
+        user.role === "Главный куратор" ||
+        user.role === "Куратор" ||
+        user.role === "Администратор"
+      );
+    }
+
+    let currentUser = null;
+    let trainersMap = { ...DEFAULT_TRAINERS };
+    let activeTrainerId = "trainer_1";
+    let siteLockState = { closed: false, reason: "" };
+
+    function showAlert(el, type, text) {
+      el.className = `alert show ${type}`;
+      el.textContent = text;
+    }
+
+    async function refreshSiteLockUI() {
+      siteLockState = await Store.getSiteLock();
+      const closedScreen = document.getElementById("siteClosedScreen");
+      const authScreen = document.getElementById("authScreen");
+      const appScreen = document.getElementById("appScreen");
+      const chiefBanner = document.getElementById("chiefClosedBanner");
+
+      if (siteLockState.closed && !isChiefCurator(currentUser)) {
+        closedScreen.style.display = "block";
+        authScreen.style.display = "none";
+        appScreen.style.display = "none";
+        document.getElementById("closedReasonText").textContent =
+          siteLockState.reason || "Причина не указана.";
+        return true;
+      }
+
+      closedScreen.style.display = "none";
+      if (currentUser && isChiefCurator(currentUser) && siteLockState.closed) {
+        chiefBanner.classList.add("show");
+        document.getElementById("chiefClosedReason").textContent =
+          siteLockState.reason || "Причина не указана.";
+      } else {
+        chiefBanner.classList.remove("show");
+      }
+      return false;
+    }
+
+    document.getElementById("openChiefLoginBtn").addEventListener("click", () => {
+      document.getElementById("siteClosedScreen").style.display = "none";
+      document.getElementById("authScreen").style.display = "block";
+      document.getElementById("loginNick").value = CHIEF_CURATOR_NICK;
+    });
+
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabApplyBtn = document.getElementById("tabApplyBtn");
+    const loginForm = document.getElementById("loginForm");
+    const applyForm = document.getElementById("applyForm");
+    const loginAlert = document.getElementById("loginAlert");
+    const applyAlert = document.getElementById("applyAlert");
+
+    tabLoginBtn.addEventListener("click", () => {
+      tabLoginBtn.classList.add("active");
+      tabApplyBtn.classList.remove("active");
+      loginForm.style.display = "block";
+      applyForm.style.display = "none";
+      loginAlert.className = "alert";
+    });
+
+    tabApplyBtn.addEventListener("click", () => {
+      tabApplyBtn.classList.add("active");
+      tabLoginBtn.classList.remove("active");
+      applyForm.style.display = "block";
+      loginForm.style.display = "none";
+      applyAlert.className = "alert";
+    });
+
+    applyForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (await refreshSiteLockUI()) return;
+
+      const nick = document.getElementById("applyNick").value.trim();
+      const role = document.getElementById("applyRole").value;
+      const password = document.getElementById("applyPass").value;
+      const note = document.getElementById("applyNote").value.trim();
+
+      if (!nick) return;
+      if (nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
+        showAlert(applyAlert, "warn", "Никнейм Danim_Graf закреплён за главным куратором.");
+        return;
+      }
+
+      try {
+        const existing = await Store.getUser(nick);
+        if (existing) {
+          if (existing.status === "approved") {
+            showAlert(applyAlert, "warn", `Аккаунт ${nick} уже одобрен.`);
+          } else {
+            showAlert(applyAlert, "warn", `Заявка для ${nick} уже подана и ожидает одобрения.`);
+          }
+          return;
+        }
+
+        await Store.saveUser(nick, {
+          nick,
+          role,
+          password,
+          note,
+          status: "pending",
+          extendedAccess: false,
+          createdAt: new Date().toLocaleString("ru-RU"),
+          testsCompleted: 0,
+          bestScore: null,
+          history: []
+        });
+
+        showAlert(applyAlert, "ok", `Заявка от ${nick} (${role}) отправлена.`);
+        applyForm.reset();
+      } catch (err) {
+        showAlert(applyAlert, "bad", "Ошибка отправки заявки.");
+      }
+    });
+
+    document.getElementById("checkStatusBtn").addEventListener("click", async () => {
+      const nick = (document.getElementById("loginNick").value || document.getElementById("applyNick").value).trim();
+      if (!nick) {
+        showAlert(loginAlert, "warn", "Введите игровой никнейм для проверки статуса.");
+        return;
+      }
+      const user = await Store.getUser(nick);
+      if (!user) {
+        showAlert(loginAlert, "bad", `Заявка с никнеймом «${nick}» не найдена.`);
+      } else if (user.status === "frozen") {
+        showAlert(loginAlert, "bad", "Доступ временно ограничен администратором, если это ошибка - обратитесь к следящему.");
+      } else if (user.status === "pending") {
+        showAlert(loginAlert, "warn", `Заявка «${nick}» (${user.role}) на рассмотрении.`);
+      } else if (user.status === "rejected") {
+        showAlert(loginAlert, "bad", `Заявка «${nick}» отклонена.`);
+      } else {
+        showAlert(loginAlert, "ok", `Доступ для «${nick}» (${user.role}) одобрен.`);
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nick = document.getElementById("loginNick").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const lock = await Store.getSiteLock();
+
+      if (lock.closed && nick.toLowerCase() !== CHIEF_CURATOR_NICK.toLowerCase()) {
+        await refreshSiteLockUI();
+        return;
+      }
+
+      try {
+        let user = await Store.getUser(nick);
+
+        if (!user && nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase()) {
+          user = {
+            nick: CHIEF_CURATOR_NICK,
+            role: "Главный куратор",
+            password,
+            note: "Главный куратор",
+            status: "approved",
+            extendedAccess: true,
+            createdAt: new Date().toLocaleString("ru-RU"),
+            testsCompleted: 0,
+            bestScore: null,
+            history: []
+          };
+          await Store.saveUser(CHIEF_CURATOR_NICK, user);
+        }
+
+        if (!user) {
+          showAlert(loginAlert, "bad", "Аккаунт не найден. Сначала подайте заявку.");
+          return;
+        }
+
+        if (user.password !== password) {
+          showAlert(loginAlert, "bad", "Неверный пароль.");
+          return;
+        }
+
+        if (user.status === "frozen") {
+          showAlert(loginAlert, "bad", "Доступ временно ограничен администратором, если это ошибка - обратитесь к следящему.");
+          return;
+        }
+
+        if (user.status === "pending") {
+          showAlert(loginAlert, "warn", "Заявка ещё не одобрена.");
+          return;
+        }
+
+        if (user.status === "rejected") {
+          showAlert(loginAlert, "bad", "Доступ закрыт.");
+          return;
+        }
+
+        currentUser = user;
+        localStorage.setItem("sky_session_nick_v2", user.nick);
+        await enterPortal();
+      } catch (err) {
+        showAlert(loginAlert, "bad", "Ошибка входа.");
+      }
+    });
+
+    function buildTopNav() {
+      const nav = document.getElementById("topNav");
+      const trainerButtons = Object.values(trainersMap)
+        .map(
+          (t, idx) =>
+            `<button class="btn" data-view="trainer" data-trainer-id="${t.id}">${idx === 0 && !t.title.startsWith("Тренажёр") ? "Тренажёр №1: " : ""}${t.title}</button>`
+        )
+        .join("");
+
+      const builderBtn = hasExtendedAccess(currentUser)
+        ? `<button class="btn" data-view="builder">Конструктор тренажёров</button>`
+        : "";
+
+      const adminBtn = hasAdminAccess(currentUser)
+        ? `<button class="btn" data-view="admin">Кабинет администратора</button>`
+        : "";
+
+      nav.innerHTML = `
+        ${trainerButtons}
+        <button class="btn" data-view="cheat">Шпаргалка</button>
+        <button class="btn" data-view="password">Сменить пароль</button>
+        ${builderBtn}
+        ${adminBtn}
+        <button class="btn danger sm" id="logoutBtn">Выйти</button>
+      `;
+
+      nav.querySelectorAll("button[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const view = btn.dataset.view;
+          if (view === "trainer") {
+            activeTrainerId = btn.dataset.trainerId;
+          }
+          switchView(view);
+        });
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        currentUser = null;
+        localStorage.removeItem("sky_session_nick_v2");
+        document.getElementById("appScreen").style.display = "none";
+        document.getElementById("authScreen").style.display = "block";
+        loginAlert.className = "alert";
+        await refreshSiteLockUI();
+      });
+    }
+
+    function switchView(viewName) {
+      if (viewName === "admin" && !hasAdminAccess(currentUser)) viewName = "trainer";
+      if (viewName === "builder" && !hasExtendedAccess(currentUser)) viewName = "trainer";
+
+      document.querySelectorAll("#topNav button[data-view]").forEach((b) => {
+        const isMatch =
+          viewName === "trainer"
+            ? b.dataset.view === "trainer" && b.dataset.trainerId === activeTrainerId
+            : b.dataset.view === viewName;
+        b.classList.toggle("active", isMatch);
+      });
+
+      document.getElementById("trainerView").style.display = viewName === "trainer" ? "block" : "none";
+      document.getElementById("cheatView").style.display = viewName === "cheat" ? "block" : "none";
+      document.getElementById("passwordView").style.display = viewName === "password" ? "block" : "none";
+      document.getElementById("builderView").style.display = viewName === "builder" ? "block" : "none";
+      document.getElementById("adminView").style.display = viewName === "admin" ? "block" : "none";
+
+      if (viewName === "trainer") loadActiveTrainer();
+      if (viewName === "cheat") renderCheat();
+      if (viewName === "password") {
+        document.getElementById("passNickLabel").textContent = currentUser.nick;
+        document.getElementById("changePassAlert").className = "alert";
+      }
+      if (viewName === "builder") renderBuilder();
+      if (viewName === "admin") loadAdminPanel();
+    }
+
+    async function enterPortal() {
+      if (await refreshSiteLockUI()) return;
+
+      trainersMap = await Store.getTrainers();
+      if (!trainersMap[activeTrainerId]) {
+        activeTrainerId = Object.keys(trainersMap)[0];
+      }
+
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+
+      const displayRole = isChiefCurator(currentUser) ? "Главный куратор" : currentUser.role;
+      const roleClass = isChiefCurator(currentUser)
+        ? "role-chief"
+        : displayRole === "Куратор"
+        ? "role-curator"
+        : displayRole === "Администратор"
+        ? "role-admin"
+        : "role-helper";
+
+      const extTag =
+        !isChiefCurator(currentUser) && currentUser.extendedAccess
+          ? ` • <span class="role-badge role-ext">Расширенный доступ</span>`
+          : "";
+
+      document.getElementById("userInfoLine").innerHTML =
+        `Игрок: <strong>${currentUser.nick}</strong> • <span class="role-badge ${roleClass}">${displayRole}</span>${extTag}`;
+
+      buildTopNav();
+      switchView("trainer");
+    }
+
+    // Смена пароля
+    document.getElementById("changePassForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById("changePassAlert");
+      const curPass = document.getElementById("currentPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+      const confPass = document.getElementById("confirmPassInput").value;
+
+      if (!currentUser || curPass !== currentUser.password) {
+        showAlert(alertBox, "bad", "Текущий пароль указан неверно.");
+        return;
+      }
+      if (newPass !== confPass) {
+        showAlert(alertBox, "bad", "Новый пароль и подтверждение не совпадают.");
+        return;
+      }
+
+      currentUser.password = newPass;
+      await Store.saveUser(currentUser.nick, currentUser);
+      document.getElementById("changePassForm").reset();
+      showAlert(alertBox, "ok", "Пароль успешно изменён.");
+    });
+
+    // КОНСТРУКТОР И РЕДАКТОР ТРЕНАЖЁРОВ
+    document.getElementById("createTrainerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!hasExtendedAccess(currentUser)) return;
+
+      const title = document.getElementById("newTrainerTitle").value.trim();
+      const desc = document.getElementById("newTrainerDesc").value.trim() || "Пользовательский тренажёр.";
+      if (!title) return;
+
+      const id = `trainer_${Date.now()}`;
+      trainersMap[id] = { id, title, desc, items: [] };
+      await Store.saveTrainers(trainersMap);
+
+      document.getElementById("createTrainerForm").reset();
+      showAlert(document.getElementById("createTrainerAlert"), "ok", `Тренажёр «${title}» создан.`);
+      buildTopNav();
+      renderBuilder();
+    });
+
+    function renderBuilder() {
+      if (!hasExtendedAccess(currentUser)) return;
+      const select = document.getElementById("editTrainerSelect");
+      const prev = select.value;
+
+      select.innerHTML = Object.values(trainersMap)
+        .map((t) => `<option value="${t.id}">${t.title}</option>`)
+        .join("");
+
+      if (prev && trainersMap[prev]) {
+        select.value = prev;
+      }
+      renderBuilderItems();
+    }
+
+    document.getElementById("editTrainerSelect").addEventListener("change", renderBuilderItems);
+
+    function renderBuilderItems() {
+      const tid = document.getElementById("editTrainerSelect").value;
+      const trainer = trainersMap[tid];
+      const listEl = document.getElementById("builderItemsList");
+      if (!trainer || !trainer.items || trainer.items.length === 0) {
+        listEl.innerHTML = `<div class="muted">В этом тренажёре пока нет позиций. Добавьте первую позицию выше.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = trainer.items
+        .map(
+          (item, idx) => `
+          <div class="ref-item">
+            <div class="ref-head">
+              <span class="ref-term">${item.term}</span>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="ref-punish">${item.punish}</span>
+                <button type="button" class="btn danger sm" onclick="deleteTrainerItem('${tid}', ${idx})">Удалить</button>
+              </div>
+            </div>
+            <div class="muted">${item.desc}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("addQuestionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!hasExtendedAccess(currentUser)) return;
+
+      const tid = document.getElementById("editTrainerSelect").value;
+      const trainer = trainersMap[tid];
+      if (!trainer) return;
+
+      const term = document.getElementById("qTermInput").value.trim();
+      const punish = document.getElementById("qPunishInput").value.trim();
+      const desc = document.getElementById("qDescInput").value.trim();
+
+      if (!Array.isArray(trainer.items)) trainer.items = [];
+      trainer.items.push({
+        term,
+        punish,
+        desc,
+        note: `${term} — ${desc}.`
+      });
+
+      await Store.saveTrainers(trainersMap);
+      document.getElementById("addQuestionForm").reset();
+      showAlert(document.getElementById("addQuestionAlert"), "ok", "Позиция добавлена в тренажёр.");
+      renderBuilderItems();
+    });
+
+    window.deleteTrainerItem = async function (tid, idx) {
+      if (!hasExtendedAccess(currentUser)) return;
+      const trainer = trainersMap[tid];
+      if (!trainer || !Array.isArray(trainer.items)) return;
+      trainer.items.splice(idx, 1);
+      await Store.saveTrainers(trainersMap);
+      renderBuilderItems();
+    };
+
+    // АДМИН-ПАНЕЛЬ
+    async function loadAdminPanel() {
+      if (!hasAdminAccess(currentUser)) return;
+
+      await refreshSiteLockUI();
+      const lockBtn = document.getElementById("toggleSiteLockBtn");
+      if (isChiefCurator(currentUser)) {
+        lockBtn.style.display = "inline-block";
+        lockBtn.textContent = siteLockState.closed ? "Открыть доступ к сайту" : "Закрыть доступ к сайту";
+        lockBtn.className = siteLockState.closed ? "btn ok sm" : "btn danger sm";
+      } else {
+        lockBtn.style.display = "none";
+      }
+
+      const all = await Store.getAllUsers();
+      const users = Object.values(all);
+
+      const pending = users.filter((u) => u.status === "pending");
+      const frozen = users.filter((u) => u.status === "frozen");
+      const approved = users.filter((u) => u.status === "approved" || u.status === "frozen");
+      const totalTests = users.reduce((sum, u) => sum + (u.testsCompleted || 0), 0);
+
+      document.getElementById("statPending").textContent = pending.length;
+      document.getElementById("statApproved").textContent = users.filter((u) => u.status === "approved").length;
+      document.getElementById("statFrozen").textContent = frozen.length;
+      document.getElementById("statTests").textContent = totalTests;
+
+      const pendingList = document.getElementById("pendingList");
+      if (pending.length === 0) {
+        pendingList.innerHTML = `<div class="muted">Новых заявок нет.</div>`;
+      } else {
+        pendingList.innerHTML = pending
+          .map(
+            (u) => `
+            <div class="user-card">
+              <div>
+                <div style="font-weight: 800; font-size: 15px;">${u.nick} <span class="role-badge">${u.role}</span></div>
+                <div class="muted" style="font-size: 12px;">Подана: ${u.createdAt || "—"} ${u.note ? "• Комментарий: " + u.note : ""}</div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn ok sm" onclick="approveUser('${u.nick}')">Одобрить вход</button>
+                <button class="btn danger sm" onclick="rejectUser('${u.nick}')">Отклонить</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const approvedList = document.getElementById("approvedList");
+      approvedList.innerHTML = approved
+        .map((u) => {
+          const isChief = u.nick.toLowerCase() === CHIEF_CURATOR_NICK.toLowerCase();
+          const isFrozen = u.status === "frozen";
+          const roleText = isChief ? "Главный куратор" : u.role;
+          const scoreText = u.bestScore ? `Лучший результат: ${u.bestScore}` : "Тесты ещё не проходил";
+
+          const canExtManage = !isChief && hasExtendedAccess(currentUser);
+          const canFreeze = !isChief && hasAdminAccess(currentUser) && (isChiefCurator(currentUser) || !u.extendedAccess);
+
+          return `
+            <div class="user-card">
+              <div>
+                <div style="font-weight: 800; font-size: 15px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span>${u.nick}</span>
+                  <span class="role-badge ${isChief ? "role-chief" : ""}">${roleText}</span>
+                  ${u.extendedAccess && !isChief ? `<span class="role-badge role-ext">Расширенный доступ</span>` : ""}
+                  ${isFrozen ? `<span class="role-badge role-frozen">Заморожен</span>` : ""}
+                </div>
+                <div class="muted" style="font-size: 12px;">
+                  Пройдено тестов: ${u.testsCompleted || 0} • ${scoreText}
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <button class="btn sm" onclick="openUserSummary('${u.nick}')">Сводка</button>
+                ${
+                  canFreeze
+                    ? isFrozen
+                      ? `<button class="btn ok sm" onclick="unfreezeUser('${u.nick}')">Разморозить</button>`
+                      : `<button class="btn warn sm" onclick="freezeUser('${u.nick}')">Заморозить</button>`
+                    : ""
+                }
+                ${
+                  canExtManage
+                    ? `
+                    ${
+                      isChiefCurator(currentUser)
+                        ? `<button class="btn sm" onclick="toggleExtendedAccess('${u.nick}')">${u.extendedAccess ? "Снять расш. доступ" : "Выдать расш. доступ"}</button>`
+                        : ""
+                    }
+                    <select class="select" style="padding: 6px 10px; font-size: 12px; width: auto;" onchange="changeUserRole('${u.nick}', this.value)">
+                      <option value="Хеллпер" ${u.role === "Хеллпер" ? "selected" : ""}>Хеллпер</option>
+                      <option value="Администратор" ${u.role === "Администратор" ? "selected" : ""}>Администратор</option>
+                      <option value="Куратор" ${u.role === "Куратор" ? "selected" : ""}>Куратор</option>
+                    </select>
+                    <button class="btn sm" onclick="resetUserPass('${u.nick}')">Сменить пароль</button>
+                    <button class="btn danger sm" onclick="removeUser('${u.nick}')">Удалить</button>
+                  `
+                    : ""
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("toggleSiteLockBtn").addEventListener("click", async () => {
+      if (!isChiefCurator(currentUser)) return;
+      if (siteLockState.closed) {
+        await Store.saveSiteLock({ closed: false, reason: "" });
+      } else {
+        const reason = prompt("Укажите причину временного закрытия сайта:");
+        if (reason === null) return;
+        await Store.saveSiteLock({
+          closed: true,
+          reason: reason.trim() || "Технические работы"
+        });
+      }
+      await loadAdminPanel();
+    });
+
+    window.approveUser = async function (nick) {
+      if (!hasAdminAccess(currentUser)) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.status = "approved";
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.rejectUser = async function (nick) {
+      if (!hasAdminAccess(currentUser)) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.status = "rejected";
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.freezeUser = async function (nick) {
+      if (!hasAdminAccess(currentUser)) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.status = "frozen";
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.unfreezeUser = async function (nick) {
+      if (!hasAdminAccess(currentUser)) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.status = "approved";
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.toggleExtendedAccess = async function (nick) {
+      if (!isChiefCurator(currentUser)) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.extendedAccess = !user.extendedAccess;
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.changeUserRole = async function (nick, newRole) {
+      if (!hasExtendedAccess(currentUser)) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.role = newRole;
+      await Store.saveUser(nick, user);
+      loadAdminPanel();
+    };
+
+    window.resetUserPass = async function (nick) {
+      if (!hasExtendedAccess(currentUser)) return;
+      const nextPass = prompt(`Введите новый пароль для ${nick} (не указывайте пароли от Амазинга, ВК и других сетей):`);
+      if (!nextPass || nextPass.trim().length < 4) return;
+      const user = await Store.getUser(nick);
+      if (!user) return;
+      user.password = nextPass.trim();
+      await Store.saveUser(nick, user);
+      alert(`Пароль для ${nick} обновлён.`);
+    };
+
+    window.removeUser = async function (nick) {
+      if (!hasExtendedAccess(currentUser)) return;
+      if (!confirm(`Удалить аккаунт ${nick}?`)) return;
+      await Store.deleteUser(nick);
+      loadAdminPanel();
+    };
+
+    // СВОДКА ПО ПОЛЬЗОВАТЕЛЮ
+    window.openUserSummary = async function (nick) {
+      const user = await Store.getUser(nick);
+      if (!user) return;
+
+      document.getElementById("summaryTitle").textContent = `Сводка: ${user.nick}`;
+      document.getElementById("summaryMeta").textContent =
+        `Должность: ${user.role} • Всего прохождений: ${user.testsCompleted || 0} • Лучший результат: ${user.bestScore || "—"}`;
+
+      const list = document.getElementById("summaryList");
+      const history = Array.isArray(user.history) ? user.history.slice().reverse() : [];
+
+      if (history.length === 0) {
+        list.innerHTML = `<div class="muted">Пользователь ещё не завершил ни одного тренажёра.</div>`;
+      } else {
+        list.innerHTML = history
+          .map(
+            (h) => `
+            <div class="item-card">
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <strong>${h.trainerTitle}</strong>
+                <span class="pill">${h.score}/${h.total} (${h.pct}%)</span>
+              </div>
+              <div class="muted" style="font-size:12px;">Режим: ${h.modeLabel} • Дата: ${h.date}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("summaryModal").classList.add("show");
+    };
+
+    document.getElementById("closeSummaryBtn").addEventListener("click", () => {
+      document.getElementById("summaryModal").classList.remove("show");
+    });
+
+    document.getElementById("summaryModal").addEventListener("click", (e) => {
+      if (e.target.id === "summaryModal") {
+        e.currentTarget.classList.remove("show");
+      }
+    });
+
+    document.getElementById("refreshAdminBtn").addEventListener("click", loadAdminPanel);
+
+    // ЛОГИКА ТРЕНАЖЁРА
     function shuffle(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1174,31 +1693,44 @@
       return copy;
     }
 
-    function buildQuestions(mode) {
+    function buildQuestionsForTrainer(trainer, mode) {
+      const items = Array.isArray(trainer.items) ? trainer.items : [];
+      if (items.length === 0) return [];
+
       const list = [];
-      TERMS.forEach((item) => {
+      items.forEach((item) => {
+        const note = item.note || `${item.term} — ${item.desc}.`;
         if (mode === "all" || mode === "term") {
-          const wrongs = shuffle(TERMS.filter((x) => x.term !== item.term)).slice(0, 3).map((x) => x.term);
+          const allTerms = [...new Set(items.map((x) => x.term).filter((x) => x !== item.term))];
+          const fallbackTerms = ["MG", "PG", "DB", "SK", "TK", "RVK"].filter((x) => x !== item.term && !allTerms.includes(x));
+          const wrongs = shuffle([...allTerms, ...fallbackTerms]).slice(0, 3);
           list.push({
-            label: "ОПРЕДЕЛИ ТЕРМИН",
+            label: "ОПРЕДЕЛИТЬ ТЕРМИН",
             question: `Какой термин соответствует описанию: «${item.desc}»?`,
             options: shuffle([item.term, ...wrongs]),
             answer: item.term,
-            explain: `${item.term} — ${item.note} Наказание: ${item.punish}.`
+            explain: `${note} Наказание: ${item.punish}.`
           });
         }
         if (mode === "all" || mode === "punish") {
-          const uniquePunishes = [...new Set(TERMS.filter((x) => x.punish !== item.punish).map((x) => x.punish))];
-          const wrongs = shuffle(uniquePunishes).slice(0, 3);
+          const allPunishes = [...new Set(items.map((x) => x.punish).filter((x) => x !== item.punish))];
+          const fallbackPunishes = [
+            "Заключение в ДеМоргане на 60 минут",
+            "Предупреждение (варн)",
+            "Блокировка аккаунта на 7 дней",
+            "Мут на 30 минут"
+          ].filter((x) => x !== item.punish && !allPunishes.includes(x));
+          const wrongs = shuffle([...allPunishes, ...fallbackPunishes]).slice(0, 3);
           list.push({
             label: "МЕРА НАКАЗАНИЯ",
             question: `Какое наказание предусмотрено за «${item.term}» (${item.desc})?`,
             options: shuffle([item.punish, ...wrongs]),
             answer: item.punish,
-            explain: `${item.note} За «${item.term}» выдаётся: ${item.punish}.`
+            explain: `${note} Наказание: ${item.punish}.`
           });
         }
       });
+
       return shuffle(list);
     }
 
@@ -1216,31 +1748,67 @@
     const feedbackText = document.getElementById("feedbackText");
     const nextBtn = document.getElementById("nextBtn");
 
+    function loadActiveTrainer() {
+      const trainer = trainersMap[activeTrainerId] || Object.values(trainersMap)[0];
+      activeTrainerId = trainer.id;
+      document.getElementById("trainerBadge").textContent = trainer.title;
+      document.getElementById("trainerTitle").textContent = trainer.title;
+      document.getElementById("trainerSubtitle").textContent = trainer.desc || "";
+      startQuiz(state.mode);
+    }
+
     function startQuiz(mode = state.mode) {
-      state = { mode, questions: buildQuestions(mode), index: 0, score: 0, streak: 0, answered: false };
+      const trainer = trainersMap[activeTrainerId];
+      const questions = trainer ? buildQuestionsForTrainer(trainer, mode) : [];
+      state = { mode, questions, index: 0, score: 0, streak: 0, answered: false };
       renderQuestion();
     }
 
     async function saveTestResult(score, total) {
-      if (!currentUser) return;
+      if (!currentUser || total === 0) return;
+      const trainer = trainersMap[activeTrainerId];
       const pct = Math.round((score / total) * 100);
+      const modeNames = { all: "Все вопросы", term: "Определить термин", punish: "Мера наказания" };
+
       currentUser.testsCompleted = (currentUser.testsCompleted || 0) + 1;
       currentUser.bestScore = `${score}/${total} (${pct}%)`;
+      if (!Array.isArray(currentUser.history)) currentUser.history = [];
+      currentUser.history.push({
+        trainerTitle: trainer ? trainer.title : "Тренажёр",
+        modeLabel: modeNames[state.mode] || state.mode,
+        score,
+        total,
+        pct,
+        date: new Date().toLocaleString("ru-RU")
+      });
+
       await Store.saveUser(currentUser.nick, currentUser);
     }
 
     function renderQuestion() {
       const total = state.questions.length;
+      if (total === 0) {
+        qCounter.textContent = "Вопросов нет";
+        progressBar.style.width = "0%";
+        qTypeLabel.textContent = "ПУСТО";
+        qText.textContent = "В этом тренажёре пока нет вопросов.";
+        optionsBox.innerHTML = "";
+        feedbackBox.style.display = "none";
+        nextBtn.disabled = true;
+        return;
+      }
+
       if (state.index >= total) {
+        const pct = Math.round((state.score / total) * 100);
         qCounter.textContent = `Завершено: ${total} из ${total}`;
         progressBar.style.width = "100%";
         qTypeLabel.textContent = "ИТОГ ТРЕНИРОВКИ";
-        qText.textContent = `Вы набрали ${state.score} из ${total} (${Math.round((state.score / total) * 100)}%).`;
+        qText.textContent = `Вы набрали ${state.score} из ${total} (${pct}%).`;
         optionsBox.innerHTML = "";
         feedbackBox.style.display = "block";
         feedbackBox.className = "feedback show ok";
-        feedbackTitle.textContent = "Результат сохранён";
-        feedbackText.textContent = "Нажмите «Начать заново» или выберите другой режим.";
+        feedbackTitle.textContent = "Результат добавлен в сводку";
+        feedbackText.textContent = "Нажмите «Начать заново» для повторного прохождения.";
         nextBtn.disabled = true;
         saveTestResult(state.score, total);
         return;
@@ -1318,21 +1886,20 @@
       });
     });
 
-    document.querySelectorAll("#topNav .btn[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (btn.disabled) return;
-        switchView(btn.dataset.view);
-      });
-    });
-
     function renderCheat(filter = "") {
       const query = filter.trim().toLowerCase();
-      const filtered = TERMS.filter(
+      const firstTrainer = Object.values(trainersMap)[0];
+      const sourceItems = firstTrainer && Array.isArray(firstTrainer.items) && firstTrainer.items.length > 0
+        ? firstTrainer.items
+        : DEFAULT_TERMS;
+
+      const filtered = sourceItems.filter(
         (t) =>
           t.term.toLowerCase().includes(query) ||
           t.desc.toLowerCase().includes(query) ||
           t.punish.toLowerCase().includes(query)
       );
+
       document.getElementById("refList").innerHTML =
         filtered
           .map(
@@ -1363,14 +1930,18 @@
       }
     });
 
-    (async function initSession() {
-      const savedNick = localStorage.getItem("sky_session_nick");
+    (async function initApp() {
+      const savedNick = localStorage.getItem("sky_session_nick_v2");
       if (savedNick) {
         const user = await Store.getUser(savedNick);
         if (user && user.status === "approved") {
           currentUser = user;
-          enterPortal();
         }
+      }
+      if (currentUser) {
+        await enterPortal();
+      } else {
+        await refreshSiteLockUI();
       }
     })();
   </script>
