@@ -476,44 +476,191 @@ select:focus-visible{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,212,
 .select-wrap::after{content:"▾";position:absolute;right:15px;pointer-events:none;color:var(--muted);font-size:11px}
 option{background:#0a1d31;color:#eaf4ff}
 
-/* Открытка */
-.postcard-section{margin-top:clamp(30px,5vw,52px)}
-.postcard{
-  position:relative;overflow:hidden;padding:clamp(24px,4.6vw,48px);border-radius:28px;text-align:center;
+/* Письмо в конверте */
+.postcard-section{margin-top:clamp(34px,5.5vw,64px)}
+.env-scene{position:relative}
+.env-scene [hidden]{display:none!important}
+.env-head{transition:opacity .4s ease,transform .5s ease}
+.env-stage{
+  position:relative;width:min(500px,94%);margin:clamp(26px,4vw,40px) auto 0;
+  transition:opacity .38s ease,transform .38s ease;
+}
+.envelope{
+  position:relative;display:block;width:100%;aspect-ratio:3/2;cursor:pointer;outline:none;
+  -webkit-tap-highlight-color:transparent;user-select:none;
+  animation:envFloat 5.5s ease-in-out infinite;
+}
+@keyframes envFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-7px) rotate(.6deg)}}
+.env-shadow{
+  position:absolute;left:8%;right:8%;bottom:-9%;height:14%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,0));filter:blur(6px);
+}
+.env-body{
+  position:absolute;inset:0;perspective:1100px;perspective-origin:50% 20%;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.3);
+}
+.envelope:hover .env-body,.envelope:focus-visible .env-body{transform:translateY(-5px) scale(1.015)}
+.envelope:focus-visible .env-inside{box-shadow:0 24px 44px rgba(0,0,0,.5),0 0 0 3px rgba(255,212,121,.9),0 0 30px rgba(255,212,121,.6)}
+.env-inside{
+  position:absolute;inset:0;z-index:0;border-radius:14px;
+  box-shadow:0 24px 44px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.3);
+  transition:box-shadow .3s ease;
   background:
-    radial-gradient(600px 320px at 12% 0%,rgba(255,212,121,.16),transparent 66%),
-    radial-gradient(600px 340px at 92% 100%,rgba(127,216,255,.14),transparent 66%),
-    linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.045));
-  border:1px solid rgba(255,212,121,.30);
-  box-shadow:0 34px 90px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.16);
-  backdrop-filter:blur(18px);
+    radial-gradient(circle,rgba(255,214,140,.2) 1.1px,transparent 1.6px) 0 0/15px 15px,
+    linear-gradient(180deg,#36060f 0%,#5f0c19 55%,#7a1322 100%);
 }
-.postcard::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
+.env-glow{
+  position:absolute;left:14%;right:14%;top:-18%;height:60%;z-index:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,226,150,.85),rgba(255,214,121,0));
+  opacity:0;transition:opacity .6s ease .45s;filter:blur(8px);
+}
+.env-sheet{
+  position:absolute;left:7%;right:7%;top:7%;bottom:6%;z-index:2;border-radius:5px 5px 3px 3px;
+  background:linear-gradient(180deg,#fffaf0 0%,#f8eed8 60%,#efdfbd 100%);
+  box-shadow:0 -2px 10px rgba(0,0,0,.28),inset 0 0 0 1px rgba(196,154,84,.4);
+  display:flex;flex-direction:column;align-items:center;padding-top:6.5%;
+  transition:transform .85s cubic-bezier(.2,.8,.2,1) .95s;
+}
+.sheet-title{
+  font-family:var(--font-script);font-size:clamp(15px,4.4vw,25px);line-height:1.1;color:#a3182c;white-space:nowrap;
+}
+.sheet-line{display:block;width:62%;height:2px;margin-top:8%;border-radius:2px;background:rgba(120,84,40,.22)}
+.sheet-line + .sheet-line{margin-top:5%}
+.sheet-line.short{width:40%}
+.env-pocket{
+  position:absolute;inset:0;z-index:3;width:100%;height:100%;display:block;
+  border-radius:14px;overflow:hidden;
+}
+.flap-shadow{transition:opacity .3s ease .25s}
+.env-scene.opening .flap-shadow{opacity:0}
+.env-address{
+  position:absolute;left:0;right:0;bottom:7%;z-index:4;text-align:center;pointer-events:none;color:#ffe9c0;
+}
+.env-address b{
+  display:block;font-family:var(--font-script);font-weight:400;font-size:clamp(17px,4.8vw,27px);line-height:1.1;
+  text-shadow:0 2px 6px rgba(60,0,10,.55);
+}
+.env-address i{
+  display:block;margin-top:4px;font-style:normal;font-size:clamp(7px,1.8vw,9.5px);font-weight:800;
+  letter-spacing:.24em;text-transform:uppercase;opacity:.78;
+}
+.env-flap{
+  position:absolute;left:0;top:0;width:100%;height:58%;z-index:5;
+  transform-origin:50% 0;transform:rotateX(0deg);transform-style:preserve-3d;
+  transition:transform .8s cubic-bezier(.5,.05,.2,1) .28s,z-index 0s linear .68s;
+}
+.flap-face{
+  position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.flap-in{transform:rotateY(180deg)}
+.env-seal{
+  position:absolute;left:50%;top:58%;z-index:6;width:21%;aspect-ratio:1;
+  transform:translate(-50%,-50%);display:grid;place-items:center;
+  border-radius:47% 53% 52% 48%/51% 47% 53% 49%;
+  background:radial-gradient(circle at 34% 28%,#fff3c4 0%,#f6c654 30%,#d2931f 62%,#8e5a0c 100%);
+  box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(110,62,0,.55);
+  animation:sealPulse 2.4s ease-in-out infinite;
+}
+.env-seal::before{
+  content:"";position:absolute;inset:13%;border-radius:50%;
+  border:1.5px solid rgba(120,70,6,.5);box-shadow:inset 0 1px 2px rgba(255,255,255,.4);
+}
+.env-seal svg{position:relative;width:52%;height:52%;display:block;filter:drop-shadow(0 1px 0 rgba(255,246,210,.55))}
+@keyframes sealPulse{
+  0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(110,62,0,.55),0 0 0 0 rgba(255,214,121,.55)}
+  55%{box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(110,62,0,.55),0 0 0 16px rgba(255,214,121,0)}
+}
+.env-hint{
+  margin:clamp(22px,4vw,30px) auto 0;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#ffe9bd;
+  transition:opacity .3s ease;
+}
+.env-hint span{display:inline-block;animation:hintNudge 1.6s ease-in-out infinite}
+@keyframes hintNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* — вскрытие — */
+.env-scene.opening .envelope{animation-play-state:paused;cursor:default}
+.env-scene.opening .env-head{opacity:0;transform:translateY(-10px)}
+.env-scene.opening .env-hint{opacity:0}
+.env-scene.opening .env-seal{animation:sealBreak .55s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes sealBreak{
+  0%{transform:translate(-50%,-50%) scale(1) rotate(0)}
+  30%{transform:translate(-50%,-50%) scale(1.22) rotate(-9deg);opacity:1}
+  100%{transform:translate(-50%,-135%) scale(.55) rotate(28deg);opacity:0}
+}
+.env-scene.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.env-scene.opening .env-glow{opacity:1}
+.env-scene.opening .env-sheet{transform:translateY(-56%)}
+.env-scene.opening .env-address{opacity:.55;transition:opacity .5s ease}
+.env-scene.swap .env-stage{opacity:0;transform:translateY(34px) scale(.94)}
+.env-scene.resealed .env-stage{animation:envBack .6s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes envBack{from{opacity:0;transform:translateY(-26px) scale(.9)}to{opacity:1;transform:none}}
+
+/* — само письмо — */
+.letter{
+  position:relative;max-width:780px;margin:0 auto;text-align:center;color:#4a3524;border-radius:5px;outline:none;
+  padding:clamp(34px,5.6vw,62px) clamp(22px,6vw,70px) clamp(30px,5vw,54px);
   background:
-    radial-gradient(3px 3px at 12% 22%,#fff,transparent),
-    radial-gradient(2px 2px at 82% 16%,#ffe9b8,transparent),
-    radial-gradient(2px 2px at 68% 82%,#cdeeff,transparent),
-    radial-gradient(3px 3px at 26% 88%,#fff,transparent),
-    radial-gradient(2px 2px at 92% 62%,#ffd9a1,transparent);
-  opacity:.75;animation:starBlink 5s ease-in-out infinite;
+    radial-gradient(120% 55% at 50% 0%,rgba(255,255,255,.8),rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,rgba(120,80,30,0) 33.2%,rgba(120,80,30,.1) 33.35%,rgba(255,255,255,.55) 33.6%,rgba(255,255,255,0) 34.6%),
+    linear-gradient(180deg,rgba(120,80,30,0) 66.2%,rgba(120,80,30,.1) 66.35%,rgba(255,255,255,.55) 66.6%,rgba(255,255,255,0) 67.6%),
+    linear-gradient(172deg,#fffaf0 0%,#f9efd9 55%,#f0e0be 100%);
+  box-shadow:0 0 0 1px rgba(196,154,84,.5),0 42px 90px rgba(0,0,0,.5),0 12px 28px rgba(0,0,0,.32),0 0 60px rgba(255,214,121,.14);
 }
-.postcard-branch{width:58px;margin:0 auto 14px;opacity:.9}
-.postcard h2{
-  margin:0;font-family:var(--font-script);font-size:clamp(30px,5.6vw,52px);line-height:1.1;
-  background:linear-gradient(180deg,#fffaf0,#ffd479 70%,#e0a83c);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 8px 30px rgba(255,200,100,.35));
+.letter::before{
+  content:"";position:absolute;inset:clamp(8px,1.5vw,14px);border-radius:3px;pointer-events:none;
+  border:1px solid rgba(186,138,58,.55);box-shadow:inset 0 0 0 3px rgba(255,255,255,.4),inset 0 0 0 4px rgba(186,138,58,.25);
 }
-.postcard p{
-  margin:18px auto 0;max-width:660px;font-size:clamp(13.5px,1.7vw,15.5px);line-height:1.85;color:#d8e8f6;
+.letter-stamp{
+  position:absolute;top:clamp(20px,3.2vw,32px);right:clamp(20px,3.4vw,36px);
+  width:clamp(50px,8.6vw,74px);aspect-ratio:.84;transform:rotate(6deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff3d6;
+  background:linear-gradient(160deg,#c62c3e,#8a1422);border:3px solid #fffaf0;
+  outline:1.5px dashed rgba(170,120,50,.75);outline-offset:1px;
+  box-shadow:0 4px 10px rgba(80,40,10,.3);
 }
-.postcard p + p{margin-top:14px}
-.postcard .sign{
-  margin-top:22px;font-family:var(--font-script);font-size:clamp(22px,3.4vw,30px);color:var(--gold);
-  filter:drop-shadow(0 6px 22px rgba(255,200,100,.3));
+.letter-stamp b{font-family:var(--font-script);font-weight:400;font-size:clamp(17px,2.9vw,25px);line-height:1}
+.letter-stamp i{font-style:normal;font-size:clamp(5px,.85vw,7px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.postcard-branch{display:block;width:58px;margin:0 auto 12px}
+.letter .letter-kicker{
+  margin:0 auto;max-width:none;font-size:clamp(9px,1.3vw,10.5px);line-height:1.5;font-weight:800;
+  letter-spacing:.22em;text-transform:uppercase;color:#a07a3c;text-align:center;
 }
-.postcard-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.letter h2{
+  margin:10px 0 0;font-family:var(--font-script);font-weight:400;font-size:clamp(30px,5.6vw,52px);line-height:1.1;
+  color:#a3182c;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.7);
+}
+.letter p{
+  margin:18px auto 0;max-width:620px;font-size:clamp(13.5px,1.7vw,15.5px);line-height:1.85;color:#4a3524;
+}
+.letter p + p{margin-top:14px}
+.letter p b{color:#a3182c}
+.letter .divider{margin:26px auto 0;background:linear-gradient(90deg,transparent,rgba(170,120,40,.75),transparent)}
+.wish-title{
+  margin:18px 0 0;font-family:var(--font-script);font-weight:400;font-size:clamp(23px,3.6vw,31px);line-height:1.15;color:#8a5c14;
+}
+.wish-list{list-style:none;margin:14px auto 0;padding:0;max-width:580px;display:grid;gap:9px;text-align:left}
+.wish-list li{
+  display:flex;gap:12px;align-items:flex-start;padding:10px 14px;border-radius:12px;
+  background:rgba(170,120,40,.09);border:1px solid rgba(170,120,40,.24);
+  font-size:clamp(13px,1.6vw,14.5px);line-height:1.6;color:#4a3524;
+}
+.wish-list li > span{flex:0 0 auto;font-size:17px;line-height:1.45}
+.letter .sign{
+  margin-top:24px;font-family:var(--font-script);font-size:clamp(22px,3.4vw,30px);color:#a3182c;
+}
+.letter.unfold{animation:letterUnfold .95s cubic-bezier(.2,.85,.25,1) both;transform-origin:50% 0}
+@keyframes letterUnfold{
+  0%{opacity:0;transform:perspective(1200px) translateY(40px) rotateX(-24deg) scale(.93)}
+  55%{opacity:1}
+  100%{opacity:1;transform:perspective(1200px) translateY(0) rotateX(0) scale(1)}
+}
+.letter.unfold > *:not(.letter-stamp){animation:inkIn .7s ease both;animation-delay:calc(.4s + var(--i,0) * .09s)}
+@keyframes inkIn{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.letter.unfold .letter-stamp{animation:stampIn .5s cubic-bezier(.3,1.5,.5,1) 1.25s both}
+@keyframes stampIn{from{opacity:0;transform:rotate(-14deg) scale(1.7)}to{opacity:1;transform:rotate(6deg) scale(1)}}
+.postcard-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(24px,4vw,34px)}
+.btn[hidden]{display:none}
 .divider{
   height:1px;margin:0 auto 22px;max-width:220px;
   background:linear-gradient(90deg,transparent,rgba(255,212,121,.6),transparent);
@@ -563,8 +710,9 @@ body.opened .fab{transform:none;opacity:1}
   .chip{font-size:9.5px;padding:6px 11px;letter-spacing:.1em}
   .section-label{flex-direction:column;align-items:flex-start;gap:8px;font-size:12px}
   .section-label > .chip{display:none}
-  .postcard p{text-align:left}
-  .postcard .sign{font-size:20px}
+  .letter > p{text-align:left}
+  .letter .sign{font-size:20px}
+  .wish-list li{padding:9px 12px;gap:10px}
   table{font-size:11.8px;min-width:420px}
   thead th,tbody td{padding:9px 10px}
   .tables-2 th:first-child,.tables-2 td:first-child{display:none}
@@ -596,10 +744,11 @@ body.opened .fab{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
+  .letter.unfold > *,.letter.unfold .letter-stamp{animation-delay:0s!important}
 }
 
 /* ============ ЁЛКА СОСТАВА 2026 ============ */
-.mem-link-wrap{margin-top:16px}
+.mem-link-wrap{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .mem-link{
   display:inline-flex;align-items:center;gap:9px;padding:10px 20px;border-radius:999px;
   font-size:12.5px;font-weight:800;letter-spacing:.04em;text-decoration:none;color:#ffe9bd;
@@ -657,17 +806,21 @@ body.opened .fab{transform:none;opacity:1}
 @keyframes bulbTwinkle{0%,100%{opacity:.3}50%{opacity:1}}
 .star-ray{cursor:pointer;transition:filter .22s ease}
 .star-ray:hover,.star-ray.active{filter:brightness(1.3) drop-shadow(0 0 10px rgba(255,224,160,.95))}
-.star-core{animation:starPulse 4.5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.star-facet{pointer-events:none}
+.star-halo{animation:starPulse 4.5s ease-in-out infinite}
+.star-core{animation:starPulse 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.star-glint{transform-origin:center;transform-box:fill-box;animation:glintTurn 7s ease-in-out infinite}
+@keyframes glintTurn{0%,100%{transform:rotate(0) scale(.82);opacity:.75}50%{transform:rotate(45deg) scale(1.12);opacity:1}}
 @keyframes starPulse{0%,100%{opacity:.75}50%{opacity:1}}
 
 /* ---------- шары ---------- */
 .orn{
-  position:absolute;transform:translate(-50%,0);z-index:3;
+  position:absolute;transform:translate(-50%,0);z-index:3;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;
   transition:opacity .35s ease,filter .35s ease;
 }
 .orn-hit{
-  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:0;background:none;padding:0;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;pointer-events:auto;max-width:100%;border:0;background:none;padding:0;
   transition:transform .3s cubic-bezier(.2,.9,.3,1.4);transform-origin:50% -18px;
 }
 .orn.hit .orn-hit,.orn.active .orn-hit,.orn:hover .orn-hit{transform:scale(1.17)}
@@ -902,7 +1055,7 @@ body.opened .fab{transform:none;opacity:1}
     </div>
     <h1>Итоги 2026 года <span class="brand">Amazing Sky</span></h1>
     <p class="hero-sub">Сводка по всем хелперам и администраторам проекта: <b>113</b> помощников за год,
-      <b>42</b> повышения и <b>41</b> следящий. Спасибо каждому, кто делал сервер теплее.</p>
+      <b>42</b> повышения и <b>24</b> следящих. Спасибо каждому, кто делал сервер теплее.</p>
 
     <nav class="tabs" role="tablist" aria-label="Разделы итогов">
       <span class="tab-glow" id="tabGlow" aria-hidden="true"></span>
@@ -915,6 +1068,7 @@ body.opened .fab{transform:none;opacity:1}
     </nav>
     <div class="mem-link-wrap">
       <a class="mem-link" href="#memories"><span aria-hidden="true">🎄</span> Ёлка состава 2026: весь состав года</a>
+      <a class="mem-link" href="#letter"><span aria-hidden="true">✉️</span> Письмо команде на 2027-й</a>
     </div>
   </header>
 
@@ -1038,7 +1192,7 @@ body.opened .fab{transform:none;opacity:1}
     <div class="kpi-grid">
       <article class="kpi glass" style="--c:var(--ruby)">
         <span class="kpi-label">Следящих в 2026</span>
-        <span class="kpi-value num" data-count="41">41</span>
+        <span class="kpi-value num" data-count="24">24</span>
         <span class="kpi-foot">Обучали хелперов</span>
       </article>
       <article class="kpi glass" style="--c:var(--pine)">
@@ -1096,9 +1250,9 @@ body.opened .fab{transform:none;opacity:1}
     <div class="mem-head reveal">
       <span class="mem-eyebrow">🎄 ёлка состава 2026</span>
       <h2>Новогодняя ёлка команды</h2>
-      <p>Каждый шар — человек, который стоял на посту в 2026 году: <b>3 руководителя</b> на лучах звезды,
-        <b id="adminsInline">24</b> следящих у самой вершины и <b id="helpersInline">111</b> хелперов по всем ярусам.
-        Наведите курсор (на телефоне — тапните) на шар или медальон, чтобы прочитать памятную подпись.</p>
+      <p>Каждый шар — человек, который стоял на посту в 2026 году: <b id="leadersInline">5 руководителей</b> на лучах пятиконечной звезды,
+        <b id="adminsInline">24 следящих</b> у самой вершины и <b id="helpersInline">111 хелперов</b> по всем ярусам.
+        Наведите курсор (на телефоне — тапните) на шар, луч звезды или медальон, чтобы прочитать памятную подпись.</p>
     </div>
 
     <div class="tree-tools">
@@ -1109,9 +1263,9 @@ body.opened .fab{transform:none;opacity:1}
         <button class="s-clear" id="treeClear" aria-label="Очистить поиск" hidden>✕</button>
       </div>
       <div class="tree-counts">
-        <span class="pill gold">👑 <span id="leadersCount">3</span> руководителя</span>
-        <span class="pill ruby"><span id="adminsCount">24</span> следящих</span>
-        <span class="pill ice"><span id="helpersCount">111</span> хелперов</span>
+        <span class="pill gold">👑 <span id="leadersCount">5 руководителей</span></span>
+        <span class="pill ruby"><span id="adminsCount">24 следящих</span></span>
+        <span class="pill ice"><span id="helpersCount">111 хелперов</span></span>
         <span class="pill white" id="treeCount">—</span>
       </div>
     </div>
@@ -1122,30 +1276,137 @@ body.opened .fab{transform:none;opacity:1}
     <p class="tree-hint">Подсказка: начните вводить ник в поиске — остальные шары погаснут, а нужный подмигнёт золотом.</p>
   </section>
 
-  <!-- ============ ОТКРЫТКА ============ -->
-  <section class="postcard-section">
-    <div class="postcard reveal">
-      <svg class="postcard-branch" viewBox="0 0 60 60" aria-hidden="true">
-        <path d="M30 54 V22" stroke="#4f7a5e" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M30 26 L16 16 M30 26 L44 16 M30 36 L14 28 M30 36 L46 28 M30 46 L18 40 M30 46 L42 40"
-              stroke="#6ea87f" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="16" cy="16" r="3" fill="#ff8f9e"/><circle cx="44" cy="16" r="3" fill="#ffd479"/>
-        <circle cx="14" cy="28" r="2.6" fill="#8fe3ff"/><circle cx="46" cy="28" r="2.6" fill="#ff8f9e"/>
-        <circle cx="18" cy="40" r="2.6" fill="#ffd479"/><circle cx="42" cy="40" r="2.6" fill="#8fe3ff"/>
-        <circle cx="30" cy="12" r="3.4" fill="#fff3c4"/>
-      </svg>
-      <h2>С Новым 2027 годом, команда!</h2>
-      <p>Дорогие хелперы, следящие и администраторы Amazing Sky! За этот год вы провели <b>113</b> помощников
-        через первые смены, наставничество и сотни разборов — и <b>42</b> из них выросли до админки.
-        Это не сухие цифры, а люди, которым вы дали шанс, знания и веру в себя.</p>
-      <p>Пусть в новом году будет меньше «снято» и больше «повышено», пусть дежурства проходят спокойно,
-        а в голосовых всегда находится кто-то с ответом. Спасибо за терпение, за ночные разборы,
-        за то, что вы держите сервер тёплым даже в самые холодные зимние ночи.</p>
-      <div class="divider"></div>
-      <p style="margin-top:0">Счастья, здоровья и сил — и пусть следующий год принесёт каждому из вас
-        своё заслуженное повышение! ❄️🎄✨</p>
-      <div class="sign">— с любовью, команда Amazing Sky</div>
+  <!-- ============ ПИСЬМО В КОНВЕРТЕ: поздравление и пожелания на 2027 ============ -->
+  <section class="postcard-section" id="letter">
+    <div class="env-scene reveal" id="envScene">
+
+      <!-- запечатанный конверт -->
+      <div class="env-intro" id="envIntro">
+        <div class="mem-head env-head">
+          <span class="mem-eyebrow">✉️ вам письмо</span>
+          <h2>Письмо для команды</h2>
+          <p>Внутри — поздравление с Новым 2027 годом и пожелания всему составу.
+            Сломайте золотую печать, чтобы прочитать.</p>
+        </div>
+
+        <div class="env-stage">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false"
+               aria-controls="envLetter" aria-label="Открыть конверт с поздравлением и пожеланиями на 2027 год">
+            <span class="env-shadow" aria-hidden="true"></span>
+            <span class="env-body" aria-hidden="true">
+              <span class="env-inside"></span>
+              <span class="env-glow"></span>
+
+              <span class="env-flap">
+                <svg class="flap-face flap-out" viewBox="0 0 600 232" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="flapOutG" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#d63d4e"/><stop offset="1" stop-color="#ae1e2f"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M14 0 H586 Q606 0 590 13 L322 219 Q300 236 278 219 L10 13 Q-6 0 14 0 Z" fill="url(#flapOutG)"/>
+                  <path d="M10 13 L278 219 Q300 236 322 219 L590 13" fill="none" stroke="rgba(255,220,150,.55)" stroke-width="2"/>
+                  <path d="M40 9 L288 200 Q300 209 312 200 L560 9" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+                </svg>
+                <svg class="flap-face flap-in" viewBox="0 0 600 232" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="flapInG" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fff4d8"/><stop offset="1" stop-color="#ecd19a"/>
+                    </linearGradient>
+                    <pattern id="flapDots" width="22" height="22" patternUnits="userSpaceOnUse">
+                      <circle cx="11" cy="11" r="1.8" fill="rgba(190,140,50,.5)"/>
+                      <circle cx="0" cy="0" r="1.2" fill="rgba(190,60,70,.35)"/>
+                      <circle cx="22" cy="0" r="1.2" fill="rgba(190,60,70,.35)"/>
+                      <circle cx="0" cy="22" r="1.2" fill="rgba(190,60,70,.35)"/>
+                      <circle cx="22" cy="22" r="1.2" fill="rgba(190,60,70,.35)"/>
+                    </pattern>
+                  </defs>
+                  <path d="M14 0 H586 Q606 0 590 13 L322 219 Q300 236 278 219 L10 13 Q-6 0 14 0 Z" fill="url(#flapInG)"/>
+                  <path d="M14 0 H586 Q606 0 590 13 L322 219 Q300 236 278 219 L10 13 Q-6 0 14 0 Z" fill="url(#flapDots)"/>
+                  <path d="M10 13 L278 219 Q300 236 322 219 L590 13" fill="none" stroke="rgba(170,30,45,.75)" stroke-width="6"/>
+                </svg>
+              </span>
+
+              <span class="env-sheet">
+                <span class="sheet-title">С Новым 2027 годом!</span>
+                <span class="sheet-line"></span><span class="sheet-line"></span><span class="sheet-line short"></span>
+              </span>
+
+              <svg class="env-pocket" viewBox="0 0 600 400" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="envSideL" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#aa1e2f"/><stop offset="1" stop-color="#8a1423"/>
+                  </linearGradient>
+                  <linearGradient id="envSideR" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#a41a2a"/><stop offset="1" stop-color="#7c101d"/>
+                  </linearGradient>
+                  <linearGradient id="envBottomG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c62c3e"/><stop offset="1" stop-color="#99192a"/>
+                  </linearGradient>
+                  <filter id="envBlur" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+                </defs>
+                <path d="M0 0 L300 224 L0 400 Z" fill="url(#envSideL)"/>
+                <path d="M600 0 L300 224 L600 400 Z" fill="url(#envSideR)"/>
+                <path d="M0 0 L300 224 L600 0" fill="none" stroke="rgba(40,0,6,.35)" stroke-width="3"/>
+                <path class="flap-shadow" d="M-6 8 L286 232 Q300 243 314 232 L606 8" fill="none" stroke="rgba(30,0,6,.5)"
+                      stroke-width="11" stroke-linejoin="round" filter="url(#envBlur)"/>
+                <path d="M-2 402 L300 196 L602 402 Z" fill="url(#envBottomG)"/>
+                <path d="M0 400 L300 196 L600 400" fill="none" stroke="rgba(255,220,150,.42)" stroke-width="1.8"/>
+                <g fill="none" stroke="rgba(255,226,170,.5)" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M44 352 v22 M33 363 h22 M36 355 l16 16 M52 355 l-16 16"/>
+                  <path d="M556 352 v22 M545 363 h22 M548 355 l16 16 M564 355 l-16 16"/>
+                </g>
+              </svg>
+
+              <span class="env-address"><b>Команде Amazing Sky</b><i>вскрыть в новогоднюю ночь · 2027</i></span>
+
+              <span class="env-seal">
+                <svg viewBox="0 0 40 40">
+                  <g fill="none" stroke="#7a4a06" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 4 V36 M6.1 12 L33.9 28 M6.1 28 L33.9 12"/>
+                    <path d="M16 7.5 L20 11 L24 7.5 M16 32.5 L20 29 L24 32.5"/>
+                    <path d="M7.2 17.2 L12.2 15.5 L11.2 10.3 M32.8 22.8 L27.8 24.5 L28.8 29.7"/>
+                    <path d="M7.2 22.8 L12.2 24.5 L11.2 29.7 M32.8 17.2 L27.8 15.5 L28.8 10.3"/>
+                  </g>
+                </svg>
+              </span>
+            </span>
+          </div>
+          <p class="env-hint"><span aria-hidden="true">☝️</span> Нажмите на конверт, чтобы вскрыть его</p>
+        </div>
+      </div>
+
+      <!-- письмо: появляется после вскрытия -->
+      <article class="letter" id="envLetter" tabindex="-1" hidden aria-label="Поздравление с Новым 2027 годом">
+        <span class="letter-stamp" aria-hidden="true"><b>2027</b><i>Amazing Sky</i></span>
+        <svg class="postcard-branch" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 54 V22" stroke="#4f7a5e" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M30 26 L16 16 M30 26 L44 16 M30 36 L14 28 M30 36 L46 28 M30 46 L18 40 M30 46 L42 40"
+                stroke="#3f8f62" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3" fill="#d92b47"/><circle cx="44" cy="16" r="3" fill="#e0a83c"/>
+          <circle cx="14" cy="28" r="2.6" fill="#2a7bd6"/><circle cx="46" cy="28" r="2.6" fill="#d92b47"/>
+          <circle cx="18" cy="40" r="2.6" fill="#e0a83c"/><circle cx="42" cy="40" r="2.6" fill="#2a7bd6"/>
+          <circle cx="30" cy="12" r="3.6" fill="#e0a83c"/>
+        </svg>
+        <p class="letter-kicker">Команде Amazing Sky · 31 декабря 2026</p>
+        <h2>С Новым 2027 годом, команда!</h2>
+        <p>Дорогие хелперы, следящие и администраторы Amazing Sky! За этот год вы провели <b>113</b> помощников
+          через первые смены, наставничество и сотни разборов — и <b>42</b> из них выросли до админки.
+          Это не сухие цифры, а люди, которым вы дали шанс, знания и веру в себя.</p>
+        <p>Спасибо за терпение, за ночные разборы, за то, что вы держите сервер тёплым
+          даже в самые холодные зимние ночи.</p>
+        <div class="divider"></div>
+        <h3 class="wish-title">Пожелания на 2027-й</h3>
+        <ul class="wish-list">
+          <li><span aria-hidden="true">⭐</span> Пусть в новом году будет меньше «снято» и больше «повышено».</li>
+          <li><span aria-hidden="true">🌙</span> Пусть дежурства проходят спокойно, а в голосовых всегда находится кто-то с ответом.</li>
+          <li><span aria-hidden="true">🎄</span> Счастья, здоровья и сил — и пусть следующий год принесёт каждому из вас своё заслуженное повышение!</li>
+        </ul>
+        <div class="sign">— с любовью, команда Amazing Sky</div>
+      </article>
+
       <div class="postcard-actions">
+        <button class="btn btn-ghost" id="envCloseBtn" type="button" hidden><span aria-hidden="true">✉️</span> Сложить письмо в конверт</button>
         <button class="btn btn-primary" id="shareBtn"><span aria-hidden="true">🎁</span> Поделиться итогами</button>
         <button class="btn btn-ice" id="backToGlobeBtn"><span aria-hidden="true">❄️</span> Вернуться к шару</button>
       </div>
@@ -1651,6 +1912,7 @@ body.opened .fab{transform:none;opacity:1}
   }
 
   function backToGlobe(){
+    closeEnvelope(true);           /* при следующем визите письмо снова запечатано */
     intro.classList.remove('hidden');
     document.body.classList.remove('opened');
     site.setAttribute('aria-hidden', 'true');
@@ -1705,7 +1967,7 @@ body.opened .fab{transform:none;opacity:1}
   }
 
   $('#shareBtn').addEventListener('click', async function(){
-    const text = 'Итоги 2026 года Amazing Sky: 113 хелперов, 42 повышения, 41 следящий. ' +
+    const text = 'Итоги 2026 года Amazing Sky: 113 хелперов, 42 повышения, 24 следящих. ' +
                  'Лучший следящий — Danim_Graf (12 повышений). С Новым годом, команда! 🎄❄️';
     if (navigator.share){
       try {
@@ -1746,8 +2008,10 @@ body.opened .fab{transform:none;opacity:1}
        3) сохраните файл — подпись сразу появится в карточке на ёлке.
 
      • note: '' (пусто)  →  покажется стандартная фраза DEFAULT_NOTE ниже.
-     • leaders  →  три руководителя на лучах трёхглавой звезды (ровно 3 записи);
-     • admins   →  следящие 2026: крупные золотые/рубиновые шары у вершины;
+     • leaders  →  ПЯТЬ руководителей на лучах пятиконечной звезды: одна запись = один луч.
+                   Порядок лучей: верхний → верхний левый → верхний правый → нижний левый → нижний правый.
+                   (Если записей станет 6–8, звезда сама добавит лучи; если меньше 5 — останется пятиконечной.)
+     • admins   →  следящие 2026 (сейчас их 24): крупные золотые/рубиновые шары с короной у вершины;
      • helpers  →  хелперы 2026: цветные шары по всей ёлке.
      Порядок записей = порядок шаров сверху вниз.
      ===================================================================== */
@@ -1756,13 +2020,15 @@ body.opened .fab{transform:none;opacity:1}
   const TEAM = {
     leaders: [
       { nick: 'David_Kirsanov',     note: '' },
-      { nick: 'Vladislav_Kirsanov', note: '' },
       { nick: 'Kave_Suvorova',      note: '' },
-      { nick: 'Danim_Graf',         note: '' },
-      { nick: 'Alina_Kvyatovskaya', note: '' }
-      
+      { nick: 'Vladislav_Kirsanov', note: '' },
+      { nick: 'Danim_Graf',        note: '' },
+      { nick: 'Alina_Kvyatovskaya',  note: '' }
     ],
 
+    /* Следящие — ровно 24 шара у вершины ёлки.
+       Yoki_Matsuo и Yanislav_Povetkin стоят и на звезде, и здесь — так следящих остаётся 24.
+       Если на ёлке они должны быть только на звезде, удалите две последние строки списка. */
     admins: [
       { nick: 'Andreu_Filimonov',   note: '' },
       { nick: 'Juliana_Vale',       note: '' },
@@ -1870,7 +2136,7 @@ body.opened .fab{transform:none;opacity:1}
       { nick: 'Yuki_Ishiro',            note: '' },
       { nick: 'Danill_Gromov',          note: '' },
       { nick: 'Alex_Perkov',            note: '' },
-      { nick: 'Leo_Venikov',            note: 'Внес шарлотанский вклад в развитие сервера в 2026 году' },
+      { nick: 'Leo_Venikov',            note: '' },
       { nick: 'Danill_Marchuk',         note: '' },
       { nick: 'Roger_Lee',              note: '' },
       { nick: 'Dmitry_Lifanov',         note: '' },
@@ -1885,7 +2151,7 @@ body.opened .fab{transform:none;opacity:1}
       { nick: 'Yuki_Kato',              note: '' },
       { nick: 'Sasha_Shcatov',          note: '' },
       { nick: 'Adrian_Povetkin',        note: '' },
-      { nick: 'Alexey_Voronezh',        note: '' },
+      { nick: 'Alexey_Voronezh',        note: 'Никогда не опускай руки, все обязательно получится' },
       { nick: 'Aleksandr_Kohno',        note: '' },
       { nick: 'Ryouta_Povetkin',        note: '' },
       { nick: 'Evgenia_Mayorova',       note: '' },
@@ -1906,10 +2172,18 @@ body.opened .fab{transform:none;opacity:1}
   };
 
   /* ===================== ДВИЖОК ЁЛКИ ===================== */
-  const ROLE_LABEL = { leader: 'Кураторский состав', admin: 'Следящий', helper: 'Хелпер' };
+  const ROLE_LABEL = { leader: 'Руководитель', admin: 'Следящий', helper: 'Хелпер' };
   const HELPER_COLORS = ['ball-ruby', 'ball-sapphire', 'ball-emerald', 'ball-gold', 'ball-violet'];
-  const treeState = { nodes: [], current: null, query: '' };
+  const treeState = { nodes: [], current: null, query: '', summary: '', lastW: -1 };
   const treeReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pluralRu(n, forms){
+    const a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return forms[2];
+    if (b === 1) return forms[0];
+    if (b > 1 && b < 5) return forms[1];
+    return forms[2];
+  }
 
   function hashRnd(i){
     const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -1944,17 +2218,20 @@ body.opened .fab{transform:none;opacity:1}
     const stage = document.getElementById('treeStage');
     if (!stage) return;
     const wrap = stage.parentElement;
-    const W = Math.max(300, Math.round(wrap.clientWidth || 960));
+    const W = Math.max(260, Math.round(wrap.clientWidth || 960));
+    treeState.lastW = Math.round(wrap.clientWidth || 0);
     const people = teamPeople();
     const N = people.length;
 
     /* живые счётчики в подписи и бейджах */
+    const leadersTxt = Math.min(8, TEAM.leaders.length) + ' ' +
+          pluralRu(Math.min(8, TEAM.leaders.length), ['руководитель', 'руководителя', 'руководителей']);
+    const adminsTxt = TEAM.admins.length + ' ' + pluralRu(TEAM.admins.length, ['следящий', 'следящих', 'следящих']);
+    const helpersTxt = TEAM.helpers.length + ' ' + pluralRu(TEAM.helpers.length, ['хелпер', 'хелпера', 'хелперов']);
     const cntMap = {
-      leadersCount: TEAM.leaders.length,
-      adminsCount: TEAM.admins.length,
-      helpersCount: TEAM.helpers.length,
-      adminsInline: TEAM.admins.length,
-      helpersInline: TEAM.helpers.length
+      leadersCount: leadersTxt, leadersInline: leadersTxt,
+      adminsCount: adminsTxt,   adminsInline: adminsTxt,
+      helpersCount: helpersTxt, helpersInline: helpersTxt
     };
     Object.keys(cntMap).forEach(function(id){
       const el = document.getElementById(id);
@@ -1966,22 +2243,117 @@ body.opened .fab{transform:none;opacity:1}
     const rowStep = unit * 0.9;
     const dAdmin = Math.round(unit * 0.64);
     const dHelper = Math.round(unit * 0.5);
-    const labelW = Math.round(unit < 96 ? unit - 9 : unit * 0.99);
+    const labelW = Math.round(unit < 96 ? unit - 9 : unit - 6);
     const labelFont = Math.max(7.4, Math.min(9.6, unit * 0.095));
     const cx = W / 2;
 
-    /* --- звезда и медальоны руководителей --- */
-    const rayR = Math.max(52, Math.round(unit * 0.9));
-    const starCY = rayR + 88;
-    const medalTopCY = starCY - rayR - 42;
-    const sideMedalCY = starCY + rayR * 0.5 + 44;
-    const sideMedalCX = Math.round(rayR * 0.866 + 66);
-    const foliageTop = Math.round(sideMedalCY + 34);
-    const medalPos = [
-      { x: cx, y: medalTopCY },
-      { x: cx - sideMedalCX, y: sideMedalCY },
-      { x: cx + sideMedalCX, y: sideMedalCY }
-    ];
+    /* --- звезда и медальоны руководителей ---
+       Лучей столько же, сколько руководителей (но не меньше пяти). Медальоны
+       измеряются «вживую» и расставляются так, чтобы не выйти за края сцены
+       и не наложиться друг на друга: на широком экране — сбоку от кончиков
+       лучей, на телефоне — «короной» над и под звездой. */
+    const leaders = TEAM.leaders.slice(0, 8);
+    const rays = Math.max(5, leaders.length);
+    const rayR = Math.max(58, Math.round(unit * 0.98));
+    const innerR = rayR * Math.min(0.62, 0.42 + (rays - 5) * 0.06);
+    const starPad = 6;
+    const starGap = Math.max(9, unit * 0.11);
+    const rayDir = [];
+    for (let r = 0; r < rays; r++){
+      const a = (-90 + (r * 360) / rays) * Math.PI / 180;
+      rayDir.push({ a: a, ux: Math.cos(a), uy: Math.sin(a) });
+    }
+    /* порядок: верхний луч → верхний левый → верхний правый → нижний левый → нижний правый */
+    function rayOfLeader(k){ return k % 2 === 0 ? k / 2 : rays - (k + 1) / 2; }
+    const leaderOfRay = [];
+    for (let r = 0; r < rays; r++) leaderOfRay.push(-1);
+    leaders.forEach(function(l, k){ leaderOfRay[rayOfLeader(k)] = k; });
+
+    let medalFont = Math.max(9, Math.min(13, unit * 0.125));
+    function measureMedals(fontPx){
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap';
+      probe.innerHTML = leaders.map(function(l){
+        return '<button class="medal" type="button" tabindex="-1" style="position:static;transform:none;display:inline-flex;--mf:' +
+               fontPx.toFixed(2) + 'px"><span class="medal-nick">' + esc(l.nick) +
+               '</span><span class="medal-role">Руководитель</span></button>';
+      }).join('');
+      stage.appendChild(probe);
+      const out = Array.prototype.map.call(probe.children, function(el, i){
+        return {
+          w: el.offsetWidth || Math.round(leaders[i].nick.length * fontPx * 0.66 + 30),
+          h: el.offsetHeight || Math.round(fontPx * 2.1 + 18)
+        };
+      });
+      stage.removeChild(probe);
+      return out;
+    }
+    let mSize = measureMedals(medalFont);
+    let mMaxW = mSize.reduce(function(a, m){ return Math.max(a, m.w); }, 0);
+    const medalFitW = (W - 2 * starPad - 2 * (innerR * 0.6 + 6)) / 2;
+    for (let fit = 0; fit < 6 && mMaxW > medalFitW && medalFont > 7; fit++){
+      medalFont = Math.max(7, Math.min(medalFont - 0.5, medalFont * medalFitW / mMaxW));
+      mSize = measureMedals(medalFont);
+      mMaxW = mSize.reduce(function(a, m){ return Math.max(a, m.w); }, 0);
+    }
+    const mH = mSize.reduce(function(a, m){ return Math.max(a, m.h); }, 0);
+
+    /* хватает ли места поставить медальоны сбоку от лучей? */
+    let starCompact = false;
+    leaders.forEach(function(l, k){
+      const d = rayDir[rayOfLeader(k)];
+      if (Math.abs(d.ux) >= 0.2 && Math.abs(d.ux) * rayR + starGap + mSize[k].w + starPad > W / 2) starCompact = true;
+    });
+
+    /* координаты медальонов относительно центра звезды */
+    const medalRel = leaders.map(function(l, k){
+      const r = rayOfLeader(k), d = rayDir[r];
+      const tx = d.ux * rayR, ty = d.uy * rayR;
+      const w = mSize[k].w, h = mH;
+      const sx = d.ux > 0 ? 1 : -1, sy = d.uy < 0 ? -1 : 1;
+      let x, y;
+      if (Math.abs(d.ux) < 0.2){
+        x = 0; y = ty + sy * (starGap + h / 2);
+      } else if (!starCompact){
+        x = tx + sx * (starGap + w / 2); y = ty + d.uy * 6;
+      } else {
+        const clearC = d.uy < 0 ? innerR * 0.6 + 6 : 5;
+        const ax = Math.max(w / 2 + clearC, Math.min(Math.abs(tx), W / 2 - starPad - w / 2));
+        x = sx * ax; y = ty + sy * (starGap + h / 2);
+      }
+      /* последний рубеж: медальон никогда не выходит за край сцены */
+      const lim = Math.max(0, W / 2 - starPad - w / 2);
+      x = Math.max(-lim, Math.min(lim, x));
+      return { x: x, y: y, w: w, h: h, r: r, tx: tx, ty: ty };
+    });
+    /* страховка: если медальоны всё же пересеклись — разводим по вертикали */
+    for (let pass = 0; pass < 8; pass++){
+      let moved = false;
+      for (let i = 0; i < medalRel.length; i++){
+        for (let j = i + 1; j < medalRel.length; j++){
+          const A = medalRel[i], B = medalRel[j];
+          const ox = (A.w + B.w) / 2 + 6 - Math.abs(A.x - B.x);
+          const oy = (A.h + B.h) / 2 + 6 - Math.abs(A.y - B.y);
+          if (ox > 0 && oy > 0){
+            const upper = A.y <= B.y ? A : B, lower = upper === A ? B : A;
+            if (lower.y <= 0) upper.y -= oy;
+            else if (upper.y > 0) lower.y += oy;
+            else { upper.y -= oy / 2; lower.y += oy / 2; }
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+
+    let starRelTop = -rayR - 6;
+    medalRel.forEach(function(m){ starRelTop = Math.min(starRelTop, m.y - m.h / 2); });
+    const starCY = Math.round(14 - starRelTop);
+    /* макушка ёлки спрятана под звездой — звезда «надета» на вершину */
+    const foliageTop = Math.round(starCY + innerR * 0.82);
+    /* первый ряд шаров: под звездой, не задевая её нижние лучи */
+    let firstRowY = Math.max(foliageTop + rowStep * 0.66, starCY + innerR + 8 + dAdmin * 0.86);
+    const medalPos = medalRel.map(function(m){ return { x: cx + m.x, y: starCY + m.y }; });
 
     /* --- ярусы хвои + видимая ширина: шары всегда внутри зелёного --- */
     function tierVisibleHalf(y, tiersList){
@@ -1995,64 +2367,138 @@ body.opened .fab{transform:none;opacity:1}
       return best;
     }
 
-    let rowsCount = 8, tiers = [], rows = [], foliageBottom = 0;
-    for (let attempt = 0; attempt < 90; attempt++){
-      foliageBottom = foliageTop + rowsCount * rowStep + unit * 0.6;
-      const span = foliageBottom - foliageTop;
-      const tiersCount = Math.max(7, Math.min(11, Math.round(rowsCount / 2.6) + 3));
-      tiers = [];
-      for (let t = 0; t < tiersCount; t++){
-        const baseY = foliageTop + (span * (t + 1)) / tiersCount + unit * 0.12;
-        const apexY = foliageTop + (span * t) / tiersCount * 0.72;
-        const halfW = Math.pow((baseY - foliageTop) / span, 0.64) * (W / 2) * 1.05;
-        tiers.push({ apexY: apexY, baseY: baseY, halfW: halfW });
+    /* --- измеряем реальные размеры каждой бирки с ником --- */
+    const labelBox = (function(){
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:' + labelW +
+                            'px;--lf:' + labelFont.toFixed(1) + 'px';
+      probe.innerHTML = people.map(function(pp){
+        return '<div style="display:flex;flex-direction:column;align-items:center"><span class="orn-label">' +
+               esc(pp.nick).replace(/_/g, '_<wbr>') + '</span></div>';
+      }).join('');
+      stage.appendChild(probe);
+      const fallbackH = labelFont * 2.3 + 2;
+      const out = Array.prototype.map.call(probe.querySelectorAll('.orn-label'), function(el){
+        return { w: el.offsetWidth || labelW, h: el.offsetHeight || fallbackH };
+      });
+      stage.removeChild(probe);
+      return out;
+    })();
+
+    /* --- раскладка рядов ---
+       Идём сверху вниз: в ряд помещается столько шаров, сколько позволяет видимая
+       ширина хвои на этой высоте, а шаг до следующего ряда считается по самому
+       высокому шару и самой длинной бирке ряда. Поэтому ни шары, ни подписи
+       не накладываются друг на друга при любом количестве людей. */
+    const dOf = function(pp){ return pp.role === 'admin' ? dAdmin : dHelper; };
+    const capTop = 0.16;                       /* шляпка-крепление над шаром (доля диаметра) */
+    const vGap = Math.max(3, unit * 0.04);
+    const jxMax = unit * 0.07, jyMax = unit * 0.07;
+    const silhouettePow = W < 520 ? 0.52 : 0.64;
+
+    function layoutRows(span){
+      const tCount = Math.max(7, Math.min(11, Math.round(span / (rowStep * 2.6)) + 3));
+      const tl = [];
+      for (let t = 0; t < tCount; t++){
+        const baseY = foliageTop + (span * (t + 1)) / tCount + unit * 0.12;
+        const apexY = foliageTop + (span * t) / tCount * 0.72;
+        const halfW = Math.pow((baseY - foliageTop) / span, silhouettePow) * (W / 2) * 1.05;
+        tl.push({ apexY: apexY, baseY: baseY, halfW: halfW });
       }
-      rows = [];
-      let total = 0;
-      for (let j = 0; j < rowsCount; j++){
-        const y = foliageTop + rowStep * (j + 0.66);
-        const halfW = tierVisibleHalf(y, tiers);
+      const rl = [];
+      let i = 0, y = firstRowY;
+      while (i < N && rl.length < 600){
+        const halfW = tierVisibleHalf(Math.min(y, foliageTop + span), tl);
         const cap = Math.max(1, Math.floor((2 * halfW * 0.9) / unit) + 1);
-        rows.push({ y: y, halfW: halfW, cap: cap });
-        total += cap;
+        const n = Math.min(cap, N - i);
+        let dMax = 0, lMax = 0;
+        for (let k = i; k < i + n; k++){
+          dMax = Math.max(dMax, dOf(people[k]));
+          lMax = Math.max(lMax, labelBox[k].h);
+        }
+        const row = { y: y, halfW: halfW, n: n, start: i, dMax: dMax, lMax: lMax, spare: 0 };
+        rl.push(row);
+        i += n;
+        if (i < N){
+          const need = dMax / 2 + 5 + lMax + vGap + dOf(people[i]) * (0.5 + capTop);
+          const pitch = Math.max(need, rowStep);
+          row.spare = pitch - need;
+          y += pitch;
+        }
       }
-      if (total >= N * 1.04) break;
-      rowsCount += 1;
+      const last = rl[rl.length - 1];
+      const used = last ? last.y + last.dMax / 2 + 5 + last.lMax + unit * 0.3 - foliageTop : unit * 4;
+      return { tiers: tl, rows: rl, used: used };
     }
 
-    /* --- распределяем людей по рядам пропорционально ёмкости --- */
-    const totalCap = rows.reduce(function(a, r){ return a + r.cap; }, 0);
-    const counts = rows.map(function(r){ return Math.round(N * r.cap / totalCap); });
-    let diff = N - counts.reduce(function(a, b){ return a + b; }, 0);
-    let idxFix = rows.length - 1;
-    while (diff !== 0 && idxFix >= -rows.length){
-      const i = ((idxFix % rows.length) + rows.length) % rows.length;
-      if (diff > 0 && counts[i] < rows[i].cap){ counts[i] += 1; diff -= 1; }
-      else if (diff < 0 && counts[i] > 1){ counts[i] -= 1; diff += 1; }
-      idxFix -= 1;
+    /* подбираем высоту хвои: она должна ровно вместить все ряды */
+    function solveRows(){
+      let sp = Math.max(unit * 6, Math.sqrt(Math.max(1, N)) * unit * 2.2);
+      let L = layoutRows(sp);
+      for (let it = 0; it < 16; it++){
+        if (Math.abs(L.used - sp) < 1.5) break;
+        sp = L.used; L = layoutRows(sp);
+      }
+      for (let it = 0; it < 10 && L.used > sp + 0.5; it++){
+        sp = L.used * 1.015; L = layoutRows(sp);
+      }
+      L.span = sp;
+      return L;
     }
 
-    /* --- позиции шаров --- */
+    /* нижние медальоны звезды не должны задевать верхние ряды шаров */
+    function rowsHitMedals(rl){
+      for (let mi = 0; mi < medalRel.length; mi++){
+        const m = medalRel[mi];
+        if (m.y <= 0) continue;
+        const mTop = starCY + m.y - m.h / 2 - 6, mBot = starCY + m.y + m.h / 2 + 6;
+        const innerEdge = Math.abs(m.x) - m.w / 2;
+        for (let ri = 0; ri < rl.length; ri++){
+          const row = rl[ri];
+          const top = row.y - row.dMax * (0.5 + capTop) - jyMax;
+          if (top > mBot) break;
+          const bottom = row.y + row.dMax / 2 + 5 + row.lMax + jyMax;
+          if (bottom < mTop) continue;
+          if ((row.n - 1) * unit / 2 + labelW / 2 + jxMax > innerEdge - 4) return true;
+        }
+      }
+      return false;
+    }
+
+    let solved = solveRows();
+    if (rowsHitMedals(solved.rows)){
+      let lowBottom = 0;
+      medalRel.forEach(function(m){ if (m.y > 0) lowBottom = Math.max(lowBottom, starCY + m.y + m.h / 2); });
+      firstRowY = Math.max(firstRowY, lowBottom + 10 + dAdmin * 0.66);
+      solved = solveRows();
+    }
+    const tiers = solved.tiers, rows = solved.rows;
+    const foliageBottom = foliageTop + solved.span;
+
+    /* --- позиции шаров (лёгкий «живой» разброс только в пределах свободного места) --- */
     const placements = [];
-    let pi = 0;
     rows.forEach(function(row, ri){
-      const n = Math.min(counts[ri], N - pi);
-      if (n <= 0) return;
       const maxHalf = row.halfW * 0.9;
-      const spacing = n > 1 ? Math.min(unit, (2 * maxHalf) / (n - 1)) : 0;
-      for (let k = 0; k < n; k++){
-        const person = people[pi + k];
-        const jx = (hashRnd(pi + k) - 0.5) * unit * 0.14;
-        const jy = (hashRnd(pi + k + 99) - 0.5) * rowStep * 0.22;
+      const spacing = row.n > 1 ? Math.min(unit, (2 * maxHalf) / (row.n - 1)) : 0;
+      let pairMax = 0;
+      for (let k = row.start; k < row.start + row.n - 1; k++){
+        pairMax = Math.max(pairMax, (labelBox[k].w + labelBox[k + 1].w) / 2);
+      }
+      const jxCap = row.n > 1 ? Math.max(0, Math.min(jxMax, (spacing - pairMax - 4) / 2)) : jxMax;
+      const upRoom = ri > 0 ? Math.min(jyMax, rows[ri - 1].spare / 2) : 0;
+      const downRoom = ri < rows.length - 1 ? Math.min(jyMax, row.spare / 2) : jyMax * 0.5;
+      for (let k = 0; k < row.n; k++){
+        const idx = row.start + k, person = people[idx];
+        const jx = (hashRnd(idx) - 0.5) * 2 * jxCap;
+        const jr = (hashRnd(idx + 99) - 0.5) * 2;
         placements.push({
           person: person,
-          x: cx + (k - (n - 1) / 2) * spacing + jx,
-          y: row.y + jy,
-          d: person.role === 'admin' ? dAdmin : dHelper,
+          x: cx + (k - (row.n - 1) / 2) * spacing + jx,
+          y: row.y + (jr < 0 ? jr * upRoom : jr * downRoom),
+          d: dOf(person),
           ri: ri
         });
       }
-      pi += n;
     });
 
     /* --- ствол, подставка, подарки --- */
@@ -2073,8 +2519,12 @@ body.opened .fab{transform:none;opacity:1}
         '<stop offset="0" stop-color="#22855f"/><stop offset="0.55" stop-color="#126b4d"/><stop offset="1" stop-color="#08422f"/></linearGradient>' +
       '<linearGradient id="trunkG" x1="0" y1="0" x2="1" y2="0">' +
         '<stop offset="0" stop-color="#5a3a18"/><stop offset="0.45" stop-color="#8a5c28"/><stop offset="1" stop-color="#3f2610"/></linearGradient>' +
-      '<radialGradient id="starG" cx="50%" cy="50%" r="50%">' +
-        '<stop offset="0" stop-color="#fffdf0"/><stop offset="0.45" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a83c"/></radialGradient>' +
+      '<radialGradient id="starLt" gradientUnits="userSpaceOnUse" cx="' + cx + '" cy="' + starCY + '" r="' + rayR + '">' +
+        '<stop offset="0" stop-color="#fffef6"/><stop offset="0.5" stop-color="#ffeaa6"/><stop offset="1" stop-color="#f8c655"/></radialGradient>' +
+      '<radialGradient id="starDk" gradientUnits="userSpaceOnUse" cx="' + cx + '" cy="' + starCY + '" r="' + rayR + '">' +
+        '<stop offset="0" stop-color="#ffe9a4"/><stop offset="0.5" stop-color="#eeb144"/><stop offset="1" stop-color="#b6761a"/></radialGradient>' +
+      '<radialGradient id="starCoreG" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="rgba(255,248,210,.85)"/><stop offset="1" stop-color="rgba(255,228,150,0)"/></radialGradient>' +
       '<radialGradient id="glowG" cx="50%" cy="50%" r="50%">' +
         '<stop offset="0" stop-color="rgba(255,225,150,.75)"/><stop offset="1" stop-color="rgba(255,200,110,0)"/></radialGradient>' +
       '<filter id="soft" x="-60%" y="-60%" width="220%" height="220%">' +
@@ -2136,51 +2586,55 @@ body.opened .fab{transform:none;opacity:1}
     svg += gift(cx + unit * 1.35, unit * 1.0, unit * 1.05, '#1f7d9c', '#ffe9b8');
     svg += gift(cx - unit * 0.42, unit * 0.7, unit * 0.55, '#1d8a5e', '#ffd479');
 
-    /* звезда: три луча + ядро */
-    const rayAngles = [-90, 150, 30];
-    svg += '<circle cx="' + cx + '" cy="' + starCY + '" r="' + (rayR * 1.5).toFixed(1) +
-           '" fill="url(#glowG)" opacity=".55" filter="url(#soft)"/>';
-    rayAngles.forEach(function(a, i){
-      const rad = a * Math.PI / 180;
-      const tipX = cx + Math.cos(rad) * rayR;
-      const tipY = starCY + Math.sin(rad) * rayR;
-      const perpX = Math.cos(rad + Math.PI / 2), perpY = Math.sin(rad + Math.PI / 2);
-      const bw = rayR * 0.2;
-      const bx = cx + Math.cos(rad) * rayR * 0.1, by = starCY + Math.sin(rad) * rayR * 0.1;
-      const p1x = bx + perpX * bw, p1y = by + perpY * bw;
-      const p2x = bx - perpX * bw, p2y = by - perpY * bw;
-      const leader = TEAM.leaders[i] || { nick: '', note: '' };
-      svg += '<path class="star-ray" d="M ' + tipX.toFixed(1) + ' ' + tipY.toFixed(1) +
-             ' L ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) +
-             ' L ' + bx.toFixed(1) + ' ' + by.toFixed(1) +
-             ' L ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1) + ' Z" fill="url(#starG)" ' +
-             'stroke="rgba(255,246,214,.85)" stroke-width="1.4" stroke-linejoin="round" ' +
-             'data-nick="' + esc(leader.nick) + '" data-role="Руководитель" data-note="' + esc(leader.note || '') + '"/>';
-      /* тонкая нить от луча к медальону руководителя */
-      const mp = medalPos[i];
-      if (mp){
-        svg += '<line x1="' + tipX.toFixed(1) + '" y1="' + tipY.toFixed(1) + '" x2="' + mp.x +
-               '" y2="' + (mp.y - rayR * 0.16).toFixed(1) + '" stroke="rgba(255,220,150,.4)" ' +
-               'stroke-width="1.1" stroke-dasharray="3 5"/>';
-      }
+    /* звезда: гранёные лучи (по одному на руководителя) + сияющее ядро */
+    const P = function(x, y){ return x.toFixed(1) + ' ' + y.toFixed(1); };
+    svg += '<circle class="star-halo" cx="' + cx + '" cy="' + starCY + '" r="' + (rayR * 1.75).toFixed(1) +
+           '" fill="url(#glowG)" opacity=".6" filter="url(#soft)"/>';
+    /* нити от кончиков лучей к медальонам */
+    medalRel.forEach(function(m){
+      const nx = Math.max(m.x - m.w / 2, Math.min(m.tx, m.x + m.w / 2));
+      const ny = Math.max(m.y - m.h / 2, Math.min(m.ty, m.y + m.h / 2));
+      svg += '<line x1="' + (cx + m.tx).toFixed(1) + '" y1="' + (starCY + m.ty).toFixed(1) +
+             '" x2="' + (cx + nx).toFixed(1) + '" y2="' + (starCY + ny).toFixed(1) +
+             '" stroke="rgba(255,224,160,.6)" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round"/>';
     });
-    svg += '<circle class="star-core" cx="' + cx + '" cy="' + starCY + '" r="' + (rayR * 0.3).toFixed(1) +
-           '" fill="url(#starG)" stroke="rgba(255,250,225,.9)" stroke-width="1.5"/>';
+    for (let r = 0; r < rays; r++){
+      const d = rayDir[r];
+      const aPrev = d.a - Math.PI / rays, aNext = d.a + Math.PI / rays;
+      const tipX = cx + d.ux * rayR, tipY = starCY + d.uy * rayR;
+      const lX = cx + Math.cos(aPrev) * innerR, lY = starCY + Math.sin(aPrev) * innerR;
+      const rX = cx + Math.cos(aNext) * innerR, rY = starCY + Math.sin(aNext) * innerR;
+      const leader = leaderOfRay[r] >= 0 ? leaders[leaderOfRay[r]] : null;
+      svg += '<g class="' + (leader ? 'star-ray' : 'star-facet') + '"' +
+             (leader ? ' data-nick="' + esc(leader.nick) + '" data-role="Руководитель" data-note="' + esc(leader.note || '') + '"' : '') + '>' +
+             '<path d="M ' + P(cx, starCY) + ' L ' + P(lX, lY) + ' L ' + P(tipX, tipY) + ' Z" fill="url(#starLt)" stroke="url(#starLt)" stroke-width=".7" stroke-linejoin="round"/>' +
+             '<path d="M ' + P(cx, starCY) + ' L ' + P(tipX, tipY) + ' L ' + P(rX, rY) + ' Z" fill="url(#starDk)" stroke="url(#starDk)" stroke-width=".7" stroke-linejoin="round"/>' +
+             '<path d="M ' + P(lX, lY) + ' L ' + P(tipX, tipY) + ' L ' + P(rX, rY) + '" fill="none" stroke="rgba(255,251,232,.92)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>' +
+             '<circle cx="' + tipX.toFixed(1) + '" cy="' + tipY.toFixed(1) + '" r="' + Math.max(2, rayR * 0.032).toFixed(1) + '" fill="#fffbe6"/>' +
+             '</g>';
+    }
+    const glint = rayR * 0.3;
+    svg += '<circle class="star-core" cx="' + cx + '" cy="' + starCY + '" r="' + (rayR * 0.3).toFixed(1) + '" fill="url(#starCoreG)" pointer-events="none"/>';
+    svg += '<path class="star-glint" pointer-events="none" d="M ' + P(cx, starCY - glint) +
+           ' Q ' + P(cx, starCY) + ' ' + P(cx + glint, starCY) +
+           ' Q ' + P(cx, starCY) + ' ' + P(cx, starCY + glint) +
+           ' Q ' + P(cx, starCY) + ' ' + P(cx - glint, starCY) +
+           ' Q ' + P(cx, starCY) + ' ' + P(cx, starCY - glint) + ' Z" fill="#ffffff" opacity=".92"/>';
     /* маленькие искры */
-    for (let s = 0; s < 8; s++){
-      const ang = (s / 8) * Math.PI * 2;
-      const rr = rayR * (1.22 + hashRnd(s) * 0.5);
-      svg += '<circle cx="' + (cx + Math.cos(ang) * rr).toFixed(1) + '" cy="' + (starCY + Math.sin(ang) * rr).toFixed(1) +
-             '" r="' + (unit * 0.028).toFixed(1) + '" fill="#fff6d8" opacity="' + (0.35 + hashRnd(s + 7) * 0.5).toFixed(2) + '"/>';
+    for (let s = 0; s < 10; s++){
+      const ang = (s / 10) * Math.PI * 2 + 0.3;
+      const rr = rayR * (1.16 + hashRnd(s) * 0.5);
+      svg += '<circle class="x-bulb" cx="' + (cx + Math.cos(ang) * rr).toFixed(1) + '" cy="' + (starCY + Math.sin(ang) * rr).toFixed(1) +
+             '" r="' + (unit * 0.026).toFixed(1) + '" style="--d:' + (hashRnd(s + 7) * 3).toFixed(2) + 's"/>';
     }
     svg += '</svg>';
 
     /* ================= HTML: медальоны руководителей ================= */
     let medalsHtml = '';
-    TEAM.leaders.slice(0, 3).forEach(function(l, i){
+    leaders.forEach(function(l, i){
       const pos = medalPos[i];
-      medalsHtml += '<button class="medal" type="button" style="left:' + pos.x + 'px;top:' + pos.y +
-        'px;--mf:' + Math.max(9, Math.min(13, unit * 0.125)).toFixed(1) + 'px" ' +
+      medalsHtml += '<button class="medal" type="button" style="left:' + pos.x.toFixed(1) + 'px;top:' + pos.y.toFixed(1) +
+        'px;--mf:' + medalFont.toFixed(2) + 'px" ' +
         'data-nick="' + esc(l.nick) + '" data-role="Руководитель" data-note="' + esc(l.note || '') + '">' +
         '<span class="medal-nick">' + esc(l.nick) + '</span>' +
         '<span class="medal-role">Руководитель</span></button>';
@@ -2196,7 +2650,7 @@ body.opened .fab{transform:none;opacity:1}
       else cls += ' ' + HELPER_COLORS[i % HELPER_COLORS.length];
       ornHtml += '<div class="' + cls + '" data-nick="' + esc(person.nick) + '" data-role="' + ROLE_LABEL[person.role] +
         '" data-note="' + esc(person.note || '') + '" style="left:' + p.x.toFixed(1) + 'px;top:' +
-        (p.y - p.d / 2).toFixed(1) + 'px;--d:' + p.d + 'px;--lf:' + labelFont.toFixed(1) + 'px;max-width:' + labelW + 'px">' +
+        (p.y - p.d / 2).toFixed(1) + 'px;--d:' + p.d + 'px;--lf:' + labelFont.toFixed(1) + 'px;width:' + labelW + 'px">' +
         '<div class="orn-hit">' +
           '<div class="orn-swing">' +
             '<div class="orn-ball" style="--d:' + p.d + 'px"><span class="orn-cap"></span>' +
@@ -2216,6 +2670,10 @@ body.opened .fab{transform:none;opacity:1}
       treeState.nodes.push({ el: el, nick: el.dataset.nick });
     });
     treeState.current = null;
+    treeState.summary = 'На ёлке: ' + placements.length + ' ' + pluralRu(placements.length, ['шар', 'шара', 'шаров']) +
+                        ' и ' + leaders.length + ' ' + pluralRu(leaders.length, ['луч', 'луча', 'лучей']) + ' звезды';
+    const counterEl = document.getElementById('treeCount');
+    if (counterEl && !treeState.query) counterEl.textContent = treeState.summary;
     if (treeState.query) runTreeSearch(true);
   }
 
@@ -2280,7 +2738,7 @@ body.opened .fab{transform:none;opacity:1}
     const counter = document.getElementById('treeCount');
     if (counter){
       counter.textContent = q ? ('Найдено: ' + found + ' из ' + treeState.nodes.length)
-                              : ('На ёлке: ' + treeState.nodes.length + ' человек');
+                              : treeState.summary;
     }
     const clearBtn = document.getElementById('treeClear');
     if (clearBtn) clearBtn.hidden = !q;
@@ -2336,13 +2794,90 @@ body.opened .fab{transform:none;opacity:1}
   }, { passive: true });
 
 
+  /* ===================== КОНВЕРТ С ПОЗДРАВЛЕНИЕМ ===================== */
+  const envScene = document.getElementById('envScene');
+  const envIntro = document.getElementById('envIntro');
+  const envBtn = document.getElementById('envelope');
+  const envLetter = document.getElementById('envLetter');
+  const envCloseBtn = document.getElementById('envCloseBtn');
+  let envState = 'closed';
+  let envTimers = [];
+
+  function envLater(fn, ms){ envTimers.push(setTimeout(fn, ms)); }
+  function envClearTimers(){ envTimers.forEach(function(t){ clearTimeout(t); }); envTimers = []; }
+
+  function showLetter(){
+    envIntro.hidden = true;
+    envLetter.hidden = false;
+    Array.prototype.forEach.call(envLetter.children, function(el, i){ el.style.setProperty('--i', i); });
+    envLetter.classList.remove('unfold');
+    void envLetter.offsetWidth;
+    envLetter.classList.add('unfold');
+    envScene.classList.remove('opening', 'swap', 'resealed');
+    envScene.classList.add('opened');
+    envBtn.setAttribute('aria-expanded', 'true');
+    envCloseBtn.hidden = false;
+    envState = 'opened';
+    /* письмо должно начинаться в поле зрения */
+    const top = envLetter.getBoundingClientRect().top;
+    if (top < 70 || top > window.innerHeight * 0.42){
+      window.scrollTo({ top: Math.max(0, window.scrollY + top - 84), behavior: treeReduceMotion ? 'auto' : 'smooth' });
+    }
+    try { envLetter.focus({ preventScroll: true }); } catch (e){ /* старые браузеры */ }
+    envLater(function(){ envLetter.classList.remove('unfold'); }, treeReduceMotion ? 60 : 2700);
+    burst(window.innerWidth / 2, window.innerHeight * 0.34, 120);
+    setTimeout(function(){ burst(window.innerWidth * 0.2, window.innerHeight * 0.3, 60); }, 180);
+    setTimeout(function(){ burst(window.innerWidth * 0.8, window.innerHeight * 0.3, 60); }, 320);
+  }
+
+  function openEnvelope(){
+    if (envState !== 'closed') return;
+    envState = 'opening';
+    envClearTimers();
+    if (treeReduceMotion){ showLetter(); return; }
+    envScene.classList.remove('resealed');
+    envScene.classList.add('opening');
+    const seal = envBtn.querySelector('.env-seal').getBoundingClientRect();
+    burst(seal.left + seal.width / 2, seal.top + seal.height / 2, 34);
+    envLater(function(){ envScene.classList.add('swap'); }, 1950);
+    envLater(showLetter, 2330);
+  }
+
+  function closeEnvelope(silent){
+    envClearTimers();
+    envScene.classList.remove('opening', 'swap', 'opened', 'resealed');
+    envLetter.classList.remove('unfold');
+    envLetter.hidden = true;
+    envIntro.hidden = false;
+    envCloseBtn.hidden = true;
+    envBtn.setAttribute('aria-expanded', 'false');
+    envState = 'closed';
+    if (silent === true) return;
+    envScene.classList.add('resealed');
+    envLater(function(){ envScene.classList.remove('resealed'); }, 700);
+    try { envBtn.scrollIntoView({ block: 'center', behavior: treeReduceMotion ? 'auto' : 'smooth' }); }
+    catch (e){ envBtn.scrollIntoView(); }
+    try { envBtn.focus({ preventScroll: true }); } catch (e){ /* старые браузеры */ }
+  }
+
+  envBtn.addEventListener('click', openEnvelope);
+  envBtn.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){ e.preventDefault(); openEnvelope(); }
+  });
+  envCloseBtn.addEventListener('click', function(){ closeEnvelope(); });
+
+
   /* ===================== ИНИЦИАЛИЗАЦИЯ ===================== */
   let resizeTimer = null;
   window.addEventListener('resize', function(){
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function(){
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      resizeSnow(); resizeFx(); buildGarlands(); buildTree();
+      resizeSnow(); resizeFx(); buildGarlands();
+      /* ёлку пересобираем только при смене ширины (на телефоне высота «прыгает» из-за адресной строки) */
+      const stageEl = document.getElementById('treeStage');
+      const widthNow = stageEl ? Math.round(stageEl.parentElement.clientWidth || 0) : 0;
+      if (widthNow !== treeState.lastW){ hideTip(); buildTree(); }
     }, 220);
   });
 
@@ -2360,10 +2895,12 @@ body.opened .fab{transform:none;opacity:1}
   setTimeout(function(){ moveGlow(); }, 80);
   window.addEventListener('load', function(){ setTimeout(moveGlow, 120); });
   if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(function(){ setTimeout(moveGlow, 60); });
+    document.fonts.ready.then(function(){
+      setTimeout(function(){ moveGlow(); hideTip(); buildTree(); }, 60);
+    });
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ffc7d5ac3b99fc',t:'MTc5ODI4NDkxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ffc7d5ac3b99fc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
 
