@@ -1005,11 +1005,20 @@ body.opened .fab{transform:none;opacity:1}
 .vm-player{
   position:relative;margin-top:16px;border-radius:18px;overflow:hidden;
   background:#04101d;border:1px solid rgba(255,255,255,.12);
-  aspect-ratio:16/9;display:grid;place-items:center;
+  aspect-ratio:16/9;width:100%;max-height:min(72vh,760px);margin-inline:auto;
+  display:grid;place-items:center;
 }
 .vm-player video{width:100%;height:100%;object-fit:contain;background:#04101d;display:block}
 .vm-player video.is-hidden{display:none}
-.vm-player.is-fallback{aspect-ratio:auto;min-height:min(44vh,320px)}
+/* вертикальное видео 9:16 — рамка по кадру, высота ограничена экраном */
+.vm-player.is-vertical{width:auto;height:min(66vh,640px);max-height:66vh}
+.vm-card.vm-card--vertical{width:min(430px,94vw)}
+/* эмбед (YouTube / Rutube / VK / Drive) */
+.vm-embed{position:absolute;inset:0;display:none;background:#04101d}
+.vm-embed.show{display:block}
+.vm-embed iframe{width:100%;height:100%;border:0;display:block}
+.vm-player.is-fallback{aspect-ratio:auto;min-height:min(44vh,320px);width:100%;height:auto}
+.vm-meta{margin:10px 0 0;font-size:11px;font-weight:700;letter-spacing:.06em;color:rgba(159,182,205,.75);text-align:center;min-height:14px}
 .vm-fallback{
   position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
   gap:8px;padding:24px;text-align:center;
@@ -1805,14 +1814,16 @@ body.opened .fab{transform:none;opacity:1}
       <h3 class="vm-title" id="vmTitle">Секретное поздравление</h3>
       <p class="vm-caption" id="vmCaption"></p>
     </div>
-    <div class="vm-player">
-      <video id="vmVideo" controls playsinline preload="none" crossorigin="anonymous"></video>
+    <div class="vm-player" id="vmPlayer">
+      <video id="vmVideo" controls playsinline preload="metadata" playsinline></video>
+      <div class="vm-embed" id="vmEmbed"></div>
       <div class="vm-fallback" id="vmFallback">
         <div class="vm-fallback-ico" aria-hidden="true">🎬</div>
         <p class="vm-fallback-title">Видео пока не добавлено</p>
         <p class="vm-fallback-text" id="vmFallbackText"></p>
       </div>
     </div>
+    <p class="vm-meta" id="vmMeta"></p>
   </div>
 </div>
 
@@ -3453,8 +3464,14 @@ body.opened .fab{transform:none;opacity:1}
 /* =====================================================================
      🎬  ВИДЕО-ПАСХАЛКА И ФОНОВАЯ МУЗЫКА — ПРАВИТЬ ЗДЕСЬ
      ---------------------------------------------------------------------
-     1) MEDIA.video.src — путь/URL к видео (mp4/webm) или data-URL.
-        Пример: src: 'media/danim-graf-2027.mp4'
+     1) MEDIA.video.src — источник видео. Подходит:
+        • прямой файл:      'media/danim-graf.mp4'  (mp4 / webm / ogv / mov / m4v)
+        • ссылка на файл:   'https://site.ru/video.mp4'
+        • YouTube / Rutube / VK / Google Drive — такой ссылкой подставится встроенный плеер:
+          'https://youtu.be/XXXXXXX', 'https://rutube.ru/video/<hash>/',
+          'https://vk.com/video-123_456', 'https://drive.google.com/file/d/<id>/view'
+        Формат кадра (16:9, 9:16 или любой другой) подстраивается автоматически,
+        видео всегда вписывается целиком, без обрезки.
         Оставьте пустым '' — откроется аккуратная заглушка с подписью.
      2) MEDIA.music.src — путь/URL к треку («Last Christmas»).
         Пример: src: 'media/last-christmas.mp3'
@@ -3464,33 +3481,144 @@ body.opened .fab{transform:none;opacity:1}
   const MEDIA = {
     video: {
       nick: 'Danim_Graf',
-      src: 'media/video.mp4',
+      src: '',
       poster: '',
+      /* для ссылок-эмбедов (YouTube Shorts, VK-клипы): true — вертикальный формат 9:16.
+         У обычных файлов формат определяется автоматически, флаг не нужен. */
+      vertical: false,
       title: 'Секретное поздравление от Danim_Graf',
       caption: 'Нажмите ▶ — руководитель записал небольшой новогодний сюрприз для команды.',
       fallback: 'Видео ещё не подставлено. Откройте файл и укажите путь в переменной MEDIA.video.src — и сюрприз появится здесь.'
     },
     music: {
-      src: 'media/music.mp3',
+      src: '',
       title: 'Last Christmas',
       volume: 0.34
     }
   };
 
   /* ===================== ВИДЕО-МОДАЛКА ===================== */
-  const vm = { modal: null, video: null, fallback: null, isOpen: false };
+  const vm = {
+    modal: null, video: null, fallback: null, embed: null, player: null, meta: null,
+    isOpen: false, mode: 'file', watchdog: null
+  };
+
+  function vmPlayerEl(){ return vm.player || (vm.video ? vm.video.parentNode : null); }
+
+  function vmSetMode(mode){
+    vm.mode = mode;
+    const p = vmPlayerEl();
+    if (p){
+      p.classList.toggle('is-embed', mode === 'embed');
+      p.classList.toggle('is-fallback', mode === 'fallback');
+      if (mode === 'fallback'){
+        p.style.aspectRatio = '';
+        p.classList.remove('is-vertical');
+      }
+    }
+    if (vm.embed) vm.embed.classList.toggle('show', mode === 'embed');
+    if (vm.video) vm.video.classList.toggle('is-hidden', mode !== 'file');
+    if (vm.fallback) vm.fallback.classList.toggle('show', mode === 'fallback');
+    if (mode !== 'file'){
+      const card = vm.modal ? vm.modal.querySelector('.vm-card') : null;
+      if (card) card.classList.remove('vm-card--vertical');
+    }
+  }
+
+  function fmtTime(t){
+    if (!t || !isFinite(t)) return '';
+    const m = Math.floor(t / 60), sec = Math.round(t % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  /* подгоняем рамку плеера под настоящий формат ролика: 16:9, 9:16 и любой другой */
+  function fitPlayer(){
+    const p = vmPlayerEl();
+    if (!p || vm.mode === 'fallback') return;
+    let ratio = 0;
+    if (vm.mode === 'embed'){
+      ratio = MEDIA.video.vertical ? 9 / 16 : 16 / 9;
+    } else if (vm.video && vm.video.videoWidth && vm.video.videoHeight){
+      ratio = vm.video.videoWidth / vm.video.videoHeight;
+    } else {
+      return;
+    }
+    const vertical = ratio < 1;
+    p.style.aspectRatio = ratio.toFixed(4);
+    p.classList.toggle('is-vertical', vertical);
+    const card = vm.modal ? vm.modal.querySelector('.vm-card') : null;
+    if (card) card.classList.toggle('vm-card--vertical', vertical);
+    if (vm.meta){
+      if (vm.mode === 'file'){
+        const label = vertical ? '9:16' : (Math.abs(ratio - 16 / 9) < 0.03 ? '16:9' : (Math.abs(ratio - 4 / 3) < 0.03 ? '4:3' : 'формат ' + ratio.toFixed(2)));
+        vm.meta.textContent = label + ' · ' + vm.video.videoWidth + '×' + vm.video.videoHeight +
+          (vm.video.duration && isFinite(vm.video.duration) ? ' · ' + fmtTime(vm.video.duration) : '');
+      } else {
+        vm.meta.textContent = 'встроенный плеер · ' + (vertical ? '9:16' : '16:9');
+      }
+    }
+  }
+
+  /* ссылки, которые нельзя открыть тегом <video> — подставляем встроенный плеер */
+  function embedInfo(u){
+    const s = String(u || '').trim();
+    if (!s) return null;
+    let m;
+    if ((m = s.match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i)))
+      return { url: 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0&modestbranding=1',
+               vertical: /shorts\//i.test(s) };
+    if ((m = s.match(/rutube\.ru\/(?:video|play\/embed)\/([0-9a-f]{32})/i)))
+      return { url: 'https://rutube.ru/play/embed/' + m[1] + '/?autoplay=1', vertical: false };
+    if ((m = s.match(/vk(?:video)?\.(?:com|ru)\/.*?(?:video|clip)(-?\d+)_(\d+)/i)))
+      return { url: 'https://vk.com/video_ext.php?oid=' + m[1] + '&id=' + m[2] + '&hd=2&autoplay=1', vertical: false };
+    if ((m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]{10,})/i)))
+      return { url: 'https://drive.google.com/file/d/' + m[1] + '/preview', vertical: false };
+    return null;
+  }
+
+  /* прямой файл / data-URL / blob / относительный путь */
+  function isDirectFile(u){
+    const s = String(u || '').trim();
+    if (!s) return false;
+    if (/^(data:|blob:)/i.test(s)) return true;
+    if (/\.(mp4|m4v|webm|ogv|ogg|mov|mkv)(\?|#|$)/i.test(s)) return true;
+    return !/^[a-z][a-z0-9+.-]*:\/\//i.test(s);   /* путь без схемы — тоже файл */
+  }
+
+  function mountEmbed(info){
+    if (!vm.embed) return;
+    if (info.vertical) MEDIA.video.vertical = true;
+    vm.embed.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.src = info.url;
+    f.title = MEDIA.video.title || 'Видео';
+    f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.addEventListener('error', function(){ showVideoFallback('embed-blocked'); });
+    vm.embed.appendChild(f);
+    vmSetMode('embed');
+    fitPlayer();
+  }
 
   function showVideoFallback(kind){
     if (!vm.fallback) return;
-    vm.fallback.classList.add('show');
-    vm.video.classList.add('is-hidden');
-    if (vm.video.parentNode) vm.video.parentNode.classList.add('is-fallback');
+    vmSetMode('fallback');
+    const src = (MEDIA.video.src || '').trim();
+    const title = vm.fallback.querySelector('.vm-fallback-title');
     const txt = document.getElementById('vmFallbackText');
-    if (txt){
-      txt.textContent = kind === 'error'
-        ? 'Не удалось загрузить файл видео. Проверьте путь в MEDIA.video.src — и сюрприз обязательно появится.'
-        : MEDIA.video.fallback;
+    if (kind === 'empty'){
+      if (title) title.textContent = 'Видео пока не добавлено';
+      if (txt) txt.textContent = MEDIA.video.fallback;
+    } else if (kind === 'embed-blocked'){
+      if (title) title.textContent = 'Плеер не открылся';
+      if (txt) txt.textContent = 'Ссылка распознана, но встроенный плеер не загрузился. Откройте её напрямую: ' + src;
+    } else {
+      if (title) title.textContent = 'Не удалось открыть видео';
+      if (txt) txt.textContent = 'Источник: ' + (src || '—') +
+        '. Нужен прямой файл .mp4 / .webm (или ссылка YouTube, Rutube, VK, Google Drive), доступный без авторизации.';
     }
+    if (vm.meta) vm.meta.textContent = '';
   }
 
   function openVideo(){
@@ -3500,21 +3628,32 @@ body.opened .fab{transform:none;opacity:1}
     vm.modal.classList.add('show');
     vm.modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    if (MEDIA.video.src){
-      vm.fallback.classList.remove('show');
-      vm.video.classList.remove('is-hidden');
-      if (vm.video.parentNode) vm.video.parentNode.classList.remove('is-fallback');
-      const p = vm.video.play();
-      if (p && p.catch) p.catch(function(){ /* автоплей может быть заблокирован — есть controls */ });
-    } else {
-      showVideoFallback('empty');
-    }
+
+    const src = (MEDIA.video.src || '').trim();
+    if (!src){ showVideoFallback('empty'); return; }
+
+    const emb = embedInfo(src);
+    if (emb){ mountEmbed(emb); return; }
+    if (!isDirectFile(src)){ mountEmbed({ url: src, vertical: !!MEDIA.video.vertical }); return; }
+
+    vmSetMode('file');
+    fitPlayer();
+    const p = vm.video.play();
+    if (p && p.catch) p.catch(function(){ /* автоплей может быть заблокирован — есть controls */ });
+
+    /* если файл так и не открылся — показываем понятную подсказку, а не пустой прямоугольник */
+    clearTimeout(vm.watchdog);
+    vm.watchdog = setTimeout(function(){
+      if (vm.isOpen && vm.mode === 'file' && vm.video.readyState === 0) showVideoFallback('error');
+    }, 4500);
   }
 
   function closeVideo(){
     if (!vm.modal || !vm.isOpen) return;
     vm.isOpen = false;
+    clearTimeout(vm.watchdog);
     try { vm.video.pause(); vm.video.currentTime = 0; } catch (e){}
+    if (vm.embed){ vm.embed.classList.remove('show'); vm.embed.innerHTML = ''; }  /* эмбед тоже останавливаем */
     vm.modal.classList.remove('show');
     vm.modal.setAttribute('aria-hidden', 'true');
     if (!nbState.isOpen) document.body.style.overflow = '';
@@ -3525,17 +3664,26 @@ body.opened .fab{transform:none;opacity:1}
     if (!vm.modal) return;
     vm.video = document.getElementById('vmVideo');
     vm.fallback = document.getElementById('vmFallback');
+    vm.embed = document.getElementById('vmEmbed');
+    vm.player = document.getElementById('vmPlayer') || (vm.video ? vm.video.parentNode : null);
+    vm.meta = document.getElementById('vmMeta');
+
     const t = document.getElementById('vmTitle');
     const c = document.getElementById('vmCaption');
-    const ft = document.getElementById('vmFallbackText');
     if (t) t.textContent = MEDIA.video.title;
     if (c) c.textContent = MEDIA.video.caption;
-    if (ft) ft.textContent = MEDIA.video.fallback;
-    if (MEDIA.video.src){
-      vm.video.src = MEDIA.video.src;
+
+    const src = (MEDIA.video.src || '').trim();
+    if (src && isDirectFile(src) && !embedInfo(src)){
+      vm.video.src = src;
       if (MEDIA.video.poster) vm.video.poster = MEDIA.video.poster;
     }
-    vm.video.addEventListener('error', function(){ showVideoFallback('error'); });
+
+    /* формат узнаём по метаданным и сразу перестраиваем рамку плеера */
+    vm.video.addEventListener('loadedmetadata', fitPlayer);
+    vm.video.addEventListener('loadeddata', fitPlayer);
+    vm.video.addEventListener('error', function(){ if (vm.mode === 'file') showVideoFallback('error'); });
+
     document.getElementById('vmClose').addEventListener('click', closeVideo);
     Array.prototype.forEach.call(vm.modal.querySelectorAll('[data-vm-close]'), function(el){
       el.addEventListener('click', closeVideo);
@@ -4008,7 +4156,7 @@ body.opened .fab{transform:none;opacity:1}
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a710c3663cae9932',t:'MTc5ODQ2Mjk4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a710c3663cae9932',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a710ebed29bf9932',t:'MTc5ODQ2NDY0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a710ebed29bf9932',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
 
 
