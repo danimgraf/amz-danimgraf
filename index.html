@@ -959,6 +959,372 @@ body.opened .fab{transform:none;opacity:1}
   .tip-note{font-size:12px}
   .medal{padding:5px 10px 6px;border-radius:11px}
 }
+/* ==================================================================
+   ВИДЕО-ПАСХАЛКА (Danim_Graf)
+   ================================================================== */
+.video-modal{
+  position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:18px;
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease;
+}
+.video-modal.show{opacity:1;visibility:visible}
+.vm-backdrop{
+  position:absolute;inset:0;cursor:pointer;
+  background:
+    radial-gradient(700px 420px at 50% 40%,rgba(30,80,110,.35),transparent 70%),
+    rgba(2,8,16,.88);
+  backdrop-filter:blur(10px);
+}
+.vm-card{
+  position:relative;width:min(880px,96vw);max-height:92vh;overflow:auto;
+  border-radius:24px;padding:clamp(16px,2.6vw,26px);
+  border:1px solid rgba(255,212,121,.45);
+  background:linear-gradient(160deg,rgba(14,36,58,.96),rgba(6,18,32,.98));
+  box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 60px rgba(255,196,90,.18),inset 0 1px 0 rgba(255,255,255,.12);
+  transform:translateY(18px) scale(.96);transition:transform .4s cubic-bezier(.16,.84,.32,1);
+}
+.video-modal.show .vm-card{transform:none}
+.vm-close{
+  position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#eaf4ff;
+  font-size:15px;cursor:pointer;display:grid;place-items:center;z-index:2;
+  transition:background .2s ease,transform .2s ease;
+}
+.vm-close:hover{background:rgba(255,90,110,.35);transform:rotate(90deg)}
+.vm-head{padding-right:44px}
+.vm-badge{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+  font-size:9.5px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#2a1a02;
+  background:linear-gradient(135deg,#ffd479,#e0a83c);box-shadow:0 8px 22px rgba(224,168,60,.3);
+}
+.vm-title{
+  margin:12px 0 6px;font-family:var(--font-script);font-size:clamp(24px,4.4vw,36px);line-height:1.1;
+  background:linear-gradient(180deg,#fffaf0,#ffd479 70%,#e0a83c);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.vm-caption{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.vm-player{
+  position:relative;margin-top:16px;border-radius:18px;overflow:hidden;
+  background:#04101d;border:1px solid rgba(255,255,255,.12);
+  aspect-ratio:16/9;display:grid;place-items:center;
+}
+.vm-player video{width:100%;height:100%;object-fit:contain;background:#04101d;display:block}
+.vm-player video.is-hidden{display:none}
+.vm-player.is-fallback{aspect-ratio:auto;min-height:min(44vh,320px)}
+.vm-fallback{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;padding:24px;text-align:center;
+  background:
+    radial-gradient(420px 240px at 50% 32%,rgba(127,216,255,.12),transparent 70%),
+    linear-gradient(160deg,rgba(10,28,46,.9),rgba(5,16,28,.96));
+}
+.vm-fallback.show{display:flex}
+.vm-fallback-ico{font-size:34px;filter:drop-shadow(0 6px 18px rgba(255,200,110,.5))}
+.vm-fallback-title{margin:0;font-size:15px;font-weight:800;color:#ffe9bd}
+.vm-fallback-text{margin:0;max-width:440px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+/* ==================================================================
+   КНОПКА ЗВУКА
+   ================================================================== */
+.sound-btn{
+  position:fixed;top:14px;right:14px;z-index:120;
+  display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.24);cursor:pointer;font-family:inherit;
+  background:linear-gradient(135deg,rgba(127,216,255,.18),rgba(255,212,121,.14));
+  color:#eaf6ff;backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .2s ease,box-shadow .25s ease,background .25s ease;
+}
+.sound-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 28px rgba(255,212,121,.3)}
+.sound-btn:active{transform:scale(.97)}
+.sound-btn .sb-ico{font-size:15px;line-height:1}
+.sound-btn .sb-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.sound-btn .sb-label{font-size:11px;font-weight:800;letter-spacing:.03em}
+.sound-btn .sb-state{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9fb6cd}
+.sound-btn[aria-pressed="true"]{border-color:rgba(255,212,121,.7);background:linear-gradient(135deg,rgba(255,212,121,.28),rgba(127,216,255,.18))}
+.sound-btn[aria-pressed="true"] .sb-state{color:#ffe0a0}
+.sb-wave{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.sb-wave i{width:2.5px;border-radius:2px;background:#ffe0a0;height:4px;opacity:.35;transition:opacity .2s}
+.sound-btn[aria-pressed="true"] .sb-wave i{opacity:1;animation:sbWave 1.1s ease-in-out infinite}
+.sound-btn[aria-pressed="true"] .sb-wave i:nth-child(2){animation-delay:.18s}
+.sound-btn[aria-pressed="true"] .sb-wave i:nth-child(3){animation-delay:.36s}
+@keyframes sbWave{0%,100%{height:4px}50%{height:13px}}
+@media (max-width:700px){
+  .sound-btn{top:10px;right:10px;padding:8px 12px 8px 10px;gap:7px}
+  .sound-btn .sb-label{display:none}
+}
+
+/* ==================================================================
+   КНОПКА «ЗАКОНЧИТЬ ПРОСМОТР»
+   ================================================================== */
+.finish-wrap{display:flex;justify-content:center;margin-top:clamp(24px,4vw,40px)}
+.btn-finish{
+  position:relative;display:inline-flex;align-items:center;gap:14px;padding:16px 30px 16px 22px;
+  border-radius:999px;cursor:pointer;font-family:inherit;border:1px solid transparent;
+  background:
+    linear-gradient(150deg,rgba(30,58,44,.96),rgba(14,32,26,.98)) padding-box,
+    linear-gradient(135deg,#ffeab4,#e0a83c 45%,#8a5f1c 72%,#ffd479) border-box;
+  color:#fff8e6;box-shadow:0 22px 52px rgba(0,0,0,.5),0 0 40px rgba(255,196,90,.22),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .25s ease,box-shadow .3s ease;
+  animation:finishPulse 4.5s ease-in-out infinite;
+}
+@keyframes finishPulse{
+  0%,100%{box-shadow:0 22px 52px rgba(0,0,0,.5),0 0 30px rgba(255,196,90,.18),inset 0 1px 0 rgba(255,255,255,.14)}
+  50%{box-shadow:0 26px 62px rgba(0,0,0,.55),0 0 54px rgba(255,205,110,.42),inset 0 1px 0 rgba(255,255,255,.2)}
+}
+.btn-finish:hover{transform:translateY(-3px)}
+.btn-finish:active{transform:translateY(0) scale(.985)}
+.btn-finish .bf-ico{font-size:26px;line-height:1;filter:drop-shadow(0 4px 12px rgba(255,200,110,.5))}
+.btn-finish .bf-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.btn-finish .bf-text b{font-size:15.5px;font-weight:900;letter-spacing:.01em}
+.btn-finish .bf-text small{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e9c583}
+
+/* ==================================================================
+   БЛОКНОТ-АЛЬБОМ
+   ================================================================== */
+.nb-modal{
+  position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:14px;
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;
+}
+.nb-modal.show{opacity:1;visibility:visible}
+.nb-backdrop{
+  position:absolute;inset:0;cursor:pointer;
+  background:
+    radial-gradient(800px 500px at 50% 35%,rgba(40,90,80,.32),transparent 70%),
+    rgba(2,8,14,.92);
+  backdrop-filter:blur(10px);
+}
+.nb-stage{
+  position:relative;width:min(960px,96vw);perspective:2200px;
+}
+.nb-book{
+  position:relative;height:min(74vh,640px);transform-style:preserve-3d;
+  filter:drop-shadow(0 40px 70px rgba(0,0,0,.65));
+}
+.nb-pages{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  background:
+    repeating-linear-gradient(180deg,rgba(120,90,50,.055) 0 1px,transparent 1px 30px),
+    linear-gradient(160deg,#fbf3e2 0%,#f6ead4 45%,#efdfc4 100%);
+  box-shadow:inset 0 0 60px rgba(120,80,30,.18),inset 0 0 0 1px rgba(140,100,50,.18);
+}
+.nb-pages::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:26px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.28),rgba(90,60,20,0));
+}
+.nb-flip{
+  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(60,40,10,.28),rgba(60,40,10,.05) 45%,transparent 70%);
+}
+.nb-flip.run{animation:nbFlip .55s ease-in-out}
+@keyframes nbFlip{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+
+.nb-page{
+  position:absolute;inset:0;overflow:auto;padding:clamp(18px,3vw,38px);
+  opacity:0;pointer-events:none;transform:translateX(8%) rotateY(-4deg);transform-origin:left center;
+  transition:opacity .5s ease,transform .55s cubic-bezier(.16,.84,.32,1);
+  color:#4a3a26;
+  -webkit-overflow-scrolling:touch;
+}
+.nb-page.is-active{opacity:1;pointer-events:auto;transform:none}
+.nb-page.enter-right{opacity:0;transform:translateX(16%) rotateY(-7deg)}
+.nb-page.enter-left{opacity:0;transform:translateX(-16%) rotateY(7deg)}
+.nb-page.leave-left{opacity:0;transform:translateX(-16%) rotateY(7deg)}
+.nb-page.leave-right{opacity:0;transform:translateX(16%) rotateY(-7deg)}
+
+.nb-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;
+  color:#8a1f2f;background:rgba(200,36,66,.1);border:1px solid rgba(200,36,66,.28);
+}
+.nb-title{
+  margin:12px 0 0;padding-left:6px;font-family:var(--font-script);font-size:clamp(25px,5vw,46px);line-height:1.06;
+  color:#8a1f2f;text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.nb-title span{color:#a8792a}
+.nb-sub{margin:8px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a8792a;font-weight:800}
+.nb-text{margin:14px 0 0;font-size:13.5px;line-height:1.8;color:#5a4a34;max-width:56ch}
+.nb-text b{color:#8a1f2f}
+.nb-divider{
+  height:1px;margin:18px 0;max-width:220px;
+  background:linear-gradient(90deg,rgba(168,121,42,.7),rgba(168,121,42,0));
+}
+.nb-sign{font-family:var(--font-script);font-size:clamp(18px,3vw,24px);color:#a8792a}
+
+.nb-deco{position:absolute;pointer-events:none;opacity:.62;z-index:0;filter:saturate(.95)}
+.nb-deco.tl{left:-2px;top:-6px;width:52px;opacity:.5;animation:nbFloat 6s ease-in-out infinite}
+.nb-deco.br{right:6px;bottom:4px;width:60px;opacity:.42;animation:nbFloat 7s ease-in-out infinite reverse}
+.nb-deco.tr{right:12px;top:10px;width:40px;animation:nbFloat 5.5s ease-in-out infinite}
+.nb-deco.bl{left:8px;bottom:12px;width:34px;animation:nbFloat 6.8s ease-in-out infinite reverse}
+/* контент страницы всегда выше украшений края */
+.nb-page > :not(.nb-deco):not(.nb-seal){position:relative;z-index:1}
+@keyframes nbFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+
+.nb-seal{
+  position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(14px,3vw,30px);width:104px;height:104px;
+  color:#b3223b;opacity:.82;transform:rotate(-14deg);pointer-events:none;
+  filter:blur(.25px) drop-shadow(0 2px 4px rgba(179,34,59,.25));
+  animation:sealIn .8s cubic-bezier(.2,.9,.3,1.3) both;
+}
+@keyframes sealIn{from{opacity:0;transform:rotate(-30deg) scale(.7)}to{opacity:.82;transform:rotate(-14deg) scale(1)}}
+.nb-seal svg{width:100%;height:100%}
+
+/* статистика на странице итогов */
+.nb-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nb-stat{
+  padding:10px 16px;border-radius:12px;background:rgba(168,121,42,.1);
+  border:1px solid rgba(168,121,42,.28);min-width:96px;
+}
+.nb-stat b{display:block;font-size:22px;font-weight:900;color:#8a1f2f;line-height:1}
+.nb-stat span{display:block;margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8a6a3a}
+
+/* форма росписи */
+.nb-form{display:grid;gap:12px;margin-top:16px;max-width:560px}
+.nb-field{display:flex;flex-direction:column;gap:6px}
+.nb-field label{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#8a6a3a}
+.nb-field input,.nb-field textarea{
+  font-family:inherit;font-size:13px;color:#3f3120;padding:11px 14px;border-radius:10px;
+  border:1px solid rgba(140,100,50,.35);background:rgba(255,255,255,.62);outline:none;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.nb-field textarea{resize:vertical;min-height:74px;line-height:1.6}
+.nb-field input:focus,.nb-field textarea:focus{border-color:#a8792a;box-shadow:0 0 0 3px rgba(168,121,42,.16)}
+.nb-sig-wrap{position:relative;border-radius:12px;border:1px dashed rgba(140,100,50,.45);background:rgba(255,255,255,.55);overflow:hidden}
+.nb-sig-wrap canvas{display:block;width:100%;height:120px;touch-action:none;cursor:crosshair}
+.nb-sig-hint{
+  position:absolute;left:12px;top:10px;font-size:11px;color:rgba(120,90,50,.55);pointer-events:none;
+  transition:opacity .2s ease;
+}
+.nb-sig-wrap.filled .nb-sig-hint{opacity:0}
+.nb-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.nb-btn{
+  font-family:inherit;font-size:12.5px;font-weight:800;padding:11px 20px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(140,100,50,.4);background:rgba(255,255,255,.6);color:#5a4a34;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.nb-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(120,80,30,.18)}
+.nb-btn.primary{
+  border-color:transparent;color:#fff8e6;
+  background:linear-gradient(135deg,#c8243c,#8a1f2f);
+  box-shadow:0 10px 24px rgba(160,30,50,.35);
+}
+.nb-msg{font-size:12px;font-weight:700;color:#1d7a4e;min-height:16px}
+
+/* список расписавшихся */
+.nb-signed{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;max-width:640px}
+.nb-signed li{
+  display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;
+  padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.55);
+  border:1px solid rgba(140,100,50,.22);animation:nbItem .5s ease both;
+}
+@keyframes nbItem{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nb-signed li .hb{color:#c8243c;font-size:16px;line-height:1.2;text-align:center}
+.nb-signed .who{font-size:13px;font-weight:900;color:#8a1f2f}
+.nb-signed .when{font-size:10px;font-weight:700;letter-spacing:.06em;color:#a08b6a;margin-left:6px}
+.nb-signed .wish{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:#5a4a34;word-break:break-word}
+.nb-signed img{display:block;margin-top:6px;max-height:46px;width:auto;opacity:.85}
+.nb-empty{font-size:12.5px;color:#a08b6a;margin-top:12px}
+
+/* обложка */
+.nb-cover{
+  position:absolute;inset:0;border-radius:16px;z-index:6;cursor:pointer;
+  transform-origin:left center;transform:rotateY(0deg);backface-visibility:hidden;
+  transition:transform 1.05s cubic-bezier(.62,.02,.28,1),opacity .6s ease 0.5s;
+  background:
+    radial-gradient(500px 300px at 70% 10%,rgba(255,212,121,.18),transparent 65%),
+    linear-gradient(150deg,#0b4a37,#0a3c2c 55%,#062a20);
+  border:1px solid rgba(255,212,121,.45);
+  box-shadow:inset 0 0 0 8px rgba(255,212,121,.1),inset 0 0 80px rgba(0,0,0,.45);
+  display:grid;place-items:center;text-align:center;padding:24px;
+}
+.nb-cover::before{
+  content:"";position:absolute;inset:16px;border-radius:10px;border:1px solid rgba(255,212,121,.45);
+  pointer-events:none;
+}
+.nb-book.open .nb-cover{transform:rotateY(-176deg);opacity:0;pointer-events:none}
+.nb-cover-title{
+  font-family:var(--font-script);font-size:clamp(30px,6vw,58px);line-height:1.05;color:#ffe9bd;
+  text-shadow:0 6px 24px rgba(255,190,90,.45);
+}
+.nb-cover-sub{
+  margin-top:8px;font-size:11px;font-weight:900;letter-spacing:.42em;text-transform:uppercase;color:#e9c583;
+}
+.nb-cover-heart{font-size:26px;margin-bottom:8px;animation:nbFloat 4s ease-in-out infinite}
+.nb-cover-hint{
+  position:absolute;bottom:26px;left:0;right:0;font-size:10.5px;font-weight:800;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(233,197,131,.7)
+}
+
+/* управление блокнотом */
+.nb-controls{
+  position:relative;z-index:8;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+  margin-top:16px;
+}
+.nb-nav{
+  font-family:inherit;font-size:12.5px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#eaf4ff;
+  transition:background .2s ease,transform .2s ease,opacity .2s ease;
+}
+.nb-nav:hover:not(:disabled){background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.nb-nav:disabled{opacity:.32;cursor:default}
+.nb-counter{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#9fb6cd;min-width:56px;text-align:center}
+.nb-nav.close{border-color:rgba(255,120,140,.45);background:rgba(255,90,110,.16)}
+
+@media (max-width:700px){
+  .nb-book{height:min(76vh,560px)}
+  .nb-page{padding:16px 14px}
+  .nb-seal{width:74px;height:74px;right:10px;bottom:10px;opacity:.5}
+  .nb-deco.tl{width:40px;left:-2px;top:-4px}
+  .nb-deco.br{width:46px}
+  .nb-title{font-size:clamp(24px,7vw,32px);padding-left:8px}
+  .nb-eyebrow{font-size:8.5px;padding:3px 9px}
+  .nb-page{padding:18px 14px 20px}
+  .nb-sig-wrap canvas{height:96px}
+  .nb-controls{gap:8px}
+  .nb-nav{padding:9px 14px;font-size:11.5px}
+  .nb-signed{max-width:none}
+  .btn-finish{padding:14px 22px 14px 18px;gap:11px}
+  .btn-finish .bf-text b{font-size:13.5px}
+}
+
+
+/* --- секретный медальон (пасхалка с видео) --- */
+.medal--secret{
+  border-color:rgba(255,190,225,.6);
+  animation:secretMedal 3.6s ease-in-out infinite;
+}
+@keyframes secretMedal{
+  0%,100%{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(255,150,200,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+  50%{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 44px 8px rgba(255,130,190,.65),inset 0 1px 0 rgba(255,255,255,.2)}
+}
+.medal--secret::after{
+  content:"🎬";position:absolute;right:-8px;bottom:-10px;font-size:15px;line-height:1;
+  padding:1px 2px;border-radius:8px;background:rgba(10,20,30,.72);
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));
+  animation:nbFloat 4.4s ease-in-out infinite;
+}
+.medal--secret .medal-role{color:#ffd3e6}
+@media (prefers-reduced-motion:reduce){.medal--secret,.medal--secret::after{animation:none}}
+
+/* --- секретный шар (пасхалка с видео) --- */
+.orn--secret .orn-ball{
+  outline:1px solid rgba(255,224,240,.6);outline-offset:3px;
+  animation:secretPulse 3.4s ease-in-out infinite;
+}
+@keyframes secretPulse{
+  0%,100%{box-shadow:inset -5px -7px 12px rgba(0,0,0,.45),inset 5px 6px 10px rgba(255,255,255,.32),0 6px 16px rgba(0,0,0,.45),0 0 16px var(--glow)}
+  50%{box-shadow:inset -5px -7px 12px rgba(0,0,0,.45),inset 5px 6px 10px rgba(255,255,255,.32),0 6px 16px rgba(0,0,0,.45),0 0 30px var(--glow),0 0 46px rgba(255,150,200,.55)}
+}
+.orn--secret .orn-ball::before{
+  content:"🎬";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:calc(var(--d) * .46);line-height:1;opacity:0;transform:scale(.7);
+  transition:opacity .3s ease,transform .3s ease;pointer-events:none;
+}
+.orn--secret:hover .orn-ball::before,.orn--secret.active .orn-ball::before{opacity:1;transform:scale(1)}
+.orn--secret .orn-label{color:#ffe6f1}
+@media (prefers-reduced-motion:reduce){.orn--secret .orn-ball{animation:none}}
+
+/* --- подсказка о секрете --- */
+.tree-hint + .tree-secret{margin-top:2px;color:rgba(255,225,190,.62);font-size:12px;text-align:center;letter-spacing:.2px}
 </style>
 </head>
 <body data-tab="helpers">
@@ -1274,6 +1640,7 @@ body.opened .fab{transform:none;opacity:1}
       <div class="tree-stage" id="treeStage" aria-label="Новогодняя ёлка состава 2026 года"></div>
     </div>
     <p class="tree-hint">Подсказка: начните вводить ник в поиске — остальные шары погаснут, а нужный подмигнёт золотом.</p>
+    <p class="tree-secret">А ещё на ёлке спрятан секрет 🎬 — найдите медальон с пометкой и нажмите на него.</p>
   </section>
 
   <!-- ============ ПИСЬМО В КОНВЕРТЕ: поздравление и пожелания на 2027 ============ -->
@@ -1412,12 +1779,210 @@ body.opened .fab{transform:none;opacity:1}
       </div>
     </div>
 
+<div class="finish-wrap">
+      <button class="btn-finish" id="finishBtn" type="button">
+        <span class="bf-ico" aria-hidden="true">📖</span>
+        <span class="bf-text">
+          <b>Закончить просмотр</b>
+          <small>открыть новогодний альбом</small>
+        </span>
+      </button>
+    </div>
+
     <footer class="footer">
       <p><b>Итоги 2026 года — Amazing Sky</b> • опорная дата: 26.12.2026<br>
       Источники: Архив «Помощники по игре» • Реестр хелперов • рекордсмены за всё время</p>
     </footer>
   </section>
 </main>
+
+<div class="video-modal" id="videoModal" aria-hidden="true">
+  <div class="vm-backdrop" data-vm-close></div>
+  <div class="vm-card" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+    <button class="vm-close" id="vmClose" type="button" aria-label="Закрыть видео">✕</button>
+    <div class="vm-head">
+      <span class="vm-badge">🎁 пасхалка</span>
+      <h3 class="vm-title" id="vmTitle">Секретное поздравление</h3>
+      <p class="vm-caption" id="vmCaption"></p>
+    </div>
+    <div class="vm-player">
+      <video id="vmVideo" controls playsinline preload="none" crossorigin="anonymous"></video>
+      <div class="vm-fallback" id="vmFallback">
+        <div class="vm-fallback-ico" aria-hidden="true">🎬</div>
+        <p class="vm-fallback-title">Видео пока не добавлено</p>
+        <p class="vm-fallback-text" id="vmFallbackText"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= КНОПКА ЗВУКА ================= -->
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Фоновая музыка">
+  <span class="sb-ico" id="sbIco" aria-hidden="true">🔈</span>
+  <span class="sb-text">
+    <span class="sb-label">Музыка</span>
+    <span class="sb-state" id="sbState">выкл</span>
+  </span>
+  <span class="sb-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<!-- ================= БЛОКНОТ-АЛЬБОМ ================= -->
+<div class="nb-modal" id="nbModal" aria-hidden="true">
+  <div class="nb-backdrop" data-nb-close></div>
+  <div class="nb-stage">
+    <div class="nb-book" id="nbBook">
+      <div class="nb-pages">
+        <div class="nb-flip" id="nbFlip" aria-hidden="true"></div>
+
+        <!-- СТРАНИЦА 1 -->
+        <section class="nb-page is-active" data-page="0">
+          <svg class="nb-deco tl" viewBox="0 0 64 82" aria-hidden="true">
+            <ellipse cx="32" cy="62" rx="18" ry="17" fill="#fbfdff" stroke="#cfe0ee" stroke-width="1.4"/>
+            <ellipse cx="32" cy="38" rx="13" ry="12.5" fill="#ffffff" stroke="#cfe0ee" stroke-width="1.4"/>
+            <circle cx="32" cy="19" r="9.5" fill="#ffffff" stroke="#cfe0ee" stroke-width="1.4"/>
+            <circle cx="28.5" cy="17.5" r="1.3" fill="#3b2a14"/><circle cx="35.5" cy="17.5" r="1.3" fill="#3b2a14"/>
+            <path d="M32 20 L42 22.5 L32 25 Z" fill="#f08a24"/>
+            <rect x="22" y="7" width="20" height="5" rx="2" fill="#8a1f2f"/>
+            <rect x="20" y="11.5" width="24" height="6" rx="3" fill="#b3223b"/>
+            <path d="M14 38 L3 30 M50 38 L61 30" stroke="#8a5c28" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="34" r="1.7" fill="#b3223b"/><circle cx="32" cy="43" r="1.7" fill="#b3223b"/>
+            <circle cx="32" cy="53" r="1.7" fill="#b3223b"/><circle cx="32" cy="62" r="1.7" fill="#b3223b"/>
+            <path d="M32 68 q6 -6 0 -9 q-6 3 0 9" fill="#c8243c" opacity=".55"/>
+          </svg>
+
+          <svg class="nb-deco br" viewBox="0 0 76 84" aria-hidden="true">
+            <path d="M12 34 Q38 -4 64 34 L64 41 Q38 33 12 41 Z" fill="#c8243c"/>
+            <circle cx="67" cy="12" r="6" fill="#fff8e6"/>
+            <rect x="10" y="34" width="56" height="10" rx="5" fill="#fff8e6"/>
+            <circle cx="38" cy="56" r="16" fill="#ffe0c8"/>
+            <circle cx="32" cy="54" r="1.9" fill="#3b2a14"/><circle cx="44" cy="54" r="1.9" fill="#3b2a14"/>
+            <circle cx="38" cy="60" r="3.2" fill="#f08a90"/>
+            <path d="M19 60 Q38 84 57 60 Q38 72 19 60 Z" fill="#ffffff"/>
+            <path d="M24 74 q14 6 28 0" stroke="#f2d9c4" stroke-width="1.6" fill="none"/>
+          </svg>
+
+          <svg class="nb-deco tr" viewBox="0 0 24 24" aria-hidden="true" style="color:#c8243c">
+            <path d="M12 21s-8-5.2-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 15.8 12 21 12 21z" fill="currentColor" opacity=".8"/>
+          </svg>
+
+          <span class="nb-eyebrow">🎄 новогодний альбом</span>
+          <h3 class="nb-title">Новый год 2026<br><span>Amazing SKY</span></h3>
+          <div class="nb-sub">итоги года · тёплые слова · росписи</div>
+
+          <p class="nb-text">Этот альбом мы собрали в последние дни 2026 года — чтобы запомнить его не
+            строчками статистики, а людьми. <b>111</b> хелперов на ёлке, <b>24</b> следящих,
+            пятеро руководителей — и каждый из вас держал этот сервер тёплым.</p>
+          <p class="nb-text">Листайте страницы: на второй — год в цифрах, на третьей — место для вашей
+            росписи. Оставьте ник и пару слов — и альбом станет общим.</p>
+
+          <div class="nb-divider"></div>
+          <div class="nb-sign">— с любовью, команда Amazing Sky</div>
+
+          <div class="nb-seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+              <text x="50" y="26" text-anchor="middle" font-size="8.5" letter-spacing="2.5" fill="currentColor" font-family="Montserrat,sans-serif" font-weight="800">AMAZING</text>
+              <path d="M50 70s-15-9.8-15-19.5A8.6 8.6 0 0 1 50 44a8.6 8.6 0 0 1 15 6.5C65 60.2 50 70 50 70z" fill="currentColor" opacity=".9"/>
+              <text x="50" y="86" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="currentColor" font-family="Montserrat,sans-serif" font-weight="900">2026</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- СТРАНИЦА 2 -->
+        <section class="nb-page" data-page="1">
+          <svg class="nb-deco tr" viewBox="0 0 24 24" aria-hidden="true" style="color:#c8243c">
+            <path d="M12 21s-8-5.2-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 15.8 12 21 12 21z" fill="currentColor" opacity=".7"/>
+          </svg>
+          <svg class="nb-deco bl" viewBox="0 0 24 24" aria-hidden="true" style="color:#a8792a">
+            <path d="M12 21s-8-5.2-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 15.8 12 21 12 21z" fill="currentColor" opacity=".55"/>
+          </svg>
+
+          <span class="nb-eyebrow">📊 2026 в цифрах</span>
+          <h3 class="nb-title">Год, который <span>получился</span></h3>
+          <p class="nb-text">Мы считали сроки, проценты и рекорды, но главное — вот оно:</p>
+
+          <div class="nb-stats">
+            <div class="nb-stat"><b>113</b><span>помощников за год</span></div>
+            <div class="nb-stat"><b>42</b><span>повышения</span></div>
+            <div class="nb-stat"><b>24</b><span>следящих</span></div>
+            <div class="nb-stat"><b>5</b><span>руководителей</span></div>
+          </div>
+
+          <div class="nb-divider"></div>
+
+          <p class="nb-text"><b>Быстрее всех</b> вырос Leo_Venikov — 30 дней от назначения до повышения.
+            <b>Дольше всех</b> шёл Maxim_Suvorov — 77 дней, и всё-таки дошёл.</p>
+          <p class="nb-text">Лучший следящий года — <b>Danim_Graf</b>: 12 повышений из 20 закреплённых.
+            Но за каждой цифрой — чьё-то «привет, покажу, как надо» в голосовом канале.</p>
+
+          <div class="nb-divider"></div>
+          <div class="nb-sign">Спасибо, что были рядом весь год ❤</div>
+        </section>
+
+        <!-- СТРАНИЦА 3: РОСПИСЬ -->
+        <section class="nb-page" data-page="2">
+          <svg class="nb-deco tl" viewBox="0 0 24 24" aria-hidden="true" style="color:#c8243c">
+            <path d="M12 21s-8-5.2-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 15.8 12 21 12 21z" fill="currentColor" opacity=".65"/>
+          </svg>
+
+          <span class="nb-eyebrow">✍️ книга росписей</span>
+          <h3 class="nb-title">Оставьте <span>роспись</span></h3>
+          <p class="nb-text">Напишите ник, пару тёплых слов и распишитесь мышкой или пальцем —
+            запись сохранится в этом браузере и появится в альбоме.</p>
+
+          <form class="nb-form" id="nbForm" autocomplete="off">
+            <div class="nb-field">
+              <label for="nbNick">Ваш ник</label>
+              <input id="nbNick" type="text" maxlength="32" placeholder="Например, Danim_Graf" required>
+            </div>
+            <div class="nb-field">
+              <label for="nbWish">Пожелание команде</label>
+              <textarea id="nbWish" maxlength="240" placeholder="Пусть в новом году будет больше повышений и меньше снятий…"></textarea>
+            </div>
+            <div class="nb-field">
+              <label>Роспись от руки</label>
+              <div class="nb-sig-wrap" id="nbSigWrap">
+                <canvas id="nbCanvas" aria-label="Поле для росписи от руки"></canvas>
+                <span class="nb-sig-hint">распишитесь здесь</span>
+              </div>
+            </div>
+            <div class="nb-form-actions">
+              <button type="submit" class="nb-btn primary">Оставить роспись</button>
+              <button type="button" class="nb-btn" id="nbClearSig">Очистить</button>
+            </div>
+            <div class="nb-msg" id="nbMsg" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- СТРАНИЦА 4: СПИСОК -->
+        <section class="nb-page" data-page="3">
+          <span class="nb-eyebrow">❤️ альбом живой</span>
+          <h3 class="nb-title">Кто уже <span>расписался</span></h3>
+          <p class="nb-text" id="nbListIntro">Здесь появятся все, кто оставил свою роспись в этом альбоме.</p>
+          <ol class="nb-signed" id="nbSigned"></ol>
+          <p class="nb-empty" id="nbEmpty">Пока пусто — станьте первым, кто оставит сердечко на этой странице.</p>
+        </section>
+      </div>
+
+      <div class="nb-cover" id="nbCover" role="button" tabindex="0" aria-label="Открыть альбом">
+        <div>
+          <div class="nb-cover-heart" aria-hidden="true">❄️</div>
+          <div class="nb-cover-title">Новый год 2026</div>
+          <div class="nb-cover-sub">Amazing SKY</div>
+        </div>
+        <div class="nb-cover-hint">нажмите, чтобы открыть альбом</div>
+      </div>
+    </div>
+
+    <div class="nb-controls">
+      <button class="nb-nav" id="nbPrev" type="button">‹ Назад</button>
+      <span class="nb-counter" id="nbCounter">1 / 4</span>
+      <button class="nb-nav" id="nbNext" type="button">Далее ›</button>
+      <button class="nb-nav close" id="nbClose" type="button">Закрыть</button>
+    </div>
+  </div>
+</div>
 
 <div class="orn-tip" id="ornTip" role="tooltip" aria-hidden="true">
   <span class="tip-role"></span>
@@ -1884,6 +2449,9 @@ body.opened .fab{transform:none;opacity:1}
     globe.classList.add('storm');
     windTarget = 4.2;
     addSurge(120);
+
+    /* музыка стартует после первого взаимодействия — так браузеры не блокируют звук */
+    try { Music.start(); } catch (e){}
 
     setTimeout(function(){ flash.classList.add('on'); }, 1050);
     setTimeout(function(){
@@ -2633,7 +3201,8 @@ body.opened .fab{transform:none;opacity:1}
     let medalsHtml = '';
     leaders.forEach(function(l, i){
       const pos = medalPos[i];
-      medalsHtml += '<button class="medal" type="button" style="left:' + pos.x.toFixed(1) + 'px;top:' + pos.y.toFixed(1) +
+      const secretCls = (typeof MEDIA !== 'undefined' && l.nick === MEDIA.video.nick) ? ' medal--secret' : '';
+      medalsHtml += '<button class="medal' + secretCls + '" type="button" style="left:' + pos.x.toFixed(1) + 'px;top:' + pos.y.toFixed(1) +
         'px;--mf:' + medalFont.toFixed(2) + 'px" ' +
         'data-nick="' + esc(l.nick) + '" data-role="Руководитель" data-note="' + esc(l.note || '') + '">' +
         '<span class="medal-nick">' + esc(l.nick) + '</span>' +
@@ -2663,6 +3232,16 @@ body.opened .fab{transform:none;opacity:1}
 
     stage.innerHTML = svg + medalsHtml + ornHtml;
     stage.style.setProperty('--stage-h', H + 'px');
+
+    /* медальоны не должны вылезать за сцену на узких экранах */
+    Array.prototype.forEach.call(stage.querySelectorAll('.medal'), function(m){
+      const mw = m.offsetWidth || 0;
+      const left = parseFloat(m.style.left) || 0;
+      const min = mw / 2 + 2;
+      const max = stage.clientWidth - mw / 2 - 2;
+      const fixed = Math.max(min, Math.min(max, left));
+      if (Math.abs(fixed - left) > 0.5) m.style.left = fixed.toFixed(1) + 'px';
+    });
 
     /* собираем узлы для поиска */
     treeState.nodes = [];
@@ -2773,7 +3352,11 @@ body.opened .fab{transform:none;opacity:1}
       return;
     }
     const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray') : null;
-    if (target){ showTip(target); return; }
+    if (target){
+      if (target.dataset && target.dataset.nick === MEDIA.video.nick){ openVideo(); return; }
+      showTip(target);
+      return;
+    }
     if (!e.target.closest || !e.target.closest('.orn-tip')) hideTip();
   });
 
@@ -2867,6 +3450,527 @@ body.opened .fab{transform:none;opacity:1}
   envCloseBtn.addEventListener('click', function(){ closeEnvelope(); });
 
 
+/* =====================================================================
+     🎬  ВИДЕО-ПАСХАЛКА И ФОНОВАЯ МУЗЫКА — ПРАВИТЬ ЗДЕСЬ
+     ---------------------------------------------------------------------
+     1) MEDIA.video.src — путь/URL к видео (mp4/webm) или data-URL.
+        Пример: src: 'media/danim-graf-2027.mp4'
+        Оставьте пустым '' — откроется аккуратная заглушка с подписью.
+     2) MEDIA.music.src — путь/URL к треку («Last Christmas»).
+        Пример: src: 'media/last-christmas.mp3'
+        Если пусто '' — включится мягкая встроенная мелодия (WebAudio),
+        чтобы кнопка звука работала сразу, без внешних файлов.
+     ===================================================================== */
+  const MEDIA = {
+    video: {
+      nick: 'Danim_Graf',
+      src: '',
+      poster: '',
+      title: 'Секретное поздравление от Danim_Graf',
+      caption: 'Нажмите ▶ — руководитель записал небольшой новогодний сюрприз для команды.',
+      fallback: 'Видео ещё не подставлено. Откройте файл и укажите путь в переменной MEDIA.video.src — и сюрприз появится здесь.'
+    },
+    music: {
+      src: '',
+      title: 'Last Christmas',
+      volume: 0.34
+    }
+  };
+
+  /* ===================== ВИДЕО-МОДАЛКА ===================== */
+  const vm = { modal: null, video: null, fallback: null, isOpen: false };
+
+  function showVideoFallback(kind){
+    if (!vm.fallback) return;
+    vm.fallback.classList.add('show');
+    vm.video.classList.add('is-hidden');
+    if (vm.video.parentNode) vm.video.parentNode.classList.add('is-fallback');
+    const txt = document.getElementById('vmFallbackText');
+    if (txt){
+      txt.textContent = kind === 'error'
+        ? 'Не удалось загрузить файл видео. Проверьте путь в MEDIA.video.src — и сюрприз обязательно появится.'
+        : MEDIA.video.fallback;
+    }
+  }
+
+  function openVideo(){
+    if (!vm.modal) return;
+    if (typeof hideTip === 'function') hideTip();
+    vm.isOpen = true;
+    vm.modal.classList.add('show');
+    vm.modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (MEDIA.video.src){
+      vm.fallback.classList.remove('show');
+      vm.video.classList.remove('is-hidden');
+      if (vm.video.parentNode) vm.video.parentNode.classList.remove('is-fallback');
+      const p = vm.video.play();
+      if (p && p.catch) p.catch(function(){ /* автоплей может быть заблокирован — есть controls */ });
+    } else {
+      showVideoFallback('empty');
+    }
+  }
+
+  function closeVideo(){
+    if (!vm.modal || !vm.isOpen) return;
+    vm.isOpen = false;
+    try { vm.video.pause(); vm.video.currentTime = 0; } catch (e){}
+    vm.modal.classList.remove('show');
+    vm.modal.setAttribute('aria-hidden', 'true');
+    if (!nbState.isOpen) document.body.style.overflow = '';
+  }
+
+  function initVideo(){
+    vm.modal = document.getElementById('videoModal');
+    if (!vm.modal) return;
+    vm.video = document.getElementById('vmVideo');
+    vm.fallback = document.getElementById('vmFallback');
+    const t = document.getElementById('vmTitle');
+    const c = document.getElementById('vmCaption');
+    const ft = document.getElementById('vmFallbackText');
+    if (t) t.textContent = MEDIA.video.title;
+    if (c) c.textContent = MEDIA.video.caption;
+    if (ft) ft.textContent = MEDIA.video.fallback;
+    if (MEDIA.video.src){
+      vm.video.src = MEDIA.video.src;
+      if (MEDIA.video.poster) vm.video.poster = MEDIA.video.poster;
+    }
+    vm.video.addEventListener('error', function(){ showVideoFallback('error'); });
+    document.getElementById('vmClose').addEventListener('click', closeVideo);
+    Array.prototype.forEach.call(vm.modal.querySelectorAll('[data-vm-close]'), function(el){
+      el.addEventListener('click', closeVideo);
+    });
+  }
+
+  /* ===================== ФОНОВАЯ МУЗЫКА ===================== */
+  const Music = (function(){
+    const SKEY = 'amazingSky2026.music';
+    const CHORDS = [
+      [261.63, 329.63, 392.00],   // C
+      [220.00, 261.63, 329.63],   // Am
+      [174.61, 220.00, 261.63],   // F
+      [196.00, 246.94, 293.66]    // G
+    ];
+    const PATTERN = [0, 1, 2, 1, 0, 2, 1, 2];
+    const STEP = 0.4;
+
+    let audioEl = null, ctx = null, master = null;
+    let timer = null, step = 0, nextTime = 0, rampTimer = null;
+    let playing = false, currentVol = 0, synthMode = false, userStopped = false;
+    const targetVol = Math.max(0.05, Math.min(1, MEDIA.music.volume || 0.34));
+
+    function applyVolume(v){
+      currentVol = v;
+      if (audioEl) audioEl.volume = Math.max(0, Math.min(1, v));
+      if (master) master.gain.value = Math.max(0, Math.min(1, v * 0.9));
+    }
+
+    function rampVolume(to, ms, done){
+      const from = currentVol, t0 = performance.now();
+      clearInterval(rampTimer);
+      rampTimer = setInterval(function(){
+        const p = Math.min(1, (performance.now() - t0) / ms);
+        applyVolume(from + (to - from) * p);
+        if (p >= 1){ clearInterval(rampTimer); if (done) done(); }
+      }, 40);
+    }
+
+    function ensureAudio(){
+      if (audioEl) return audioEl;
+      audioEl = new Audio();
+      audioEl.loop = true;
+      audioEl.preload = 'auto';
+      audioEl.volume = 0;
+      audioEl.src = MEDIA.music.src;
+      audioEl.addEventListener('error', function(){
+        /* файл не найден — мягко переходим на встроенную мелодию */
+        if (playing){ audioEl.pause(); synthMode = true; startSynth(); }
+      });
+      return audioEl;
+    }
+
+    function ensureSynth(){
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      return ctx;
+    }
+
+    function note(time, freq, dur, gainVal, type){
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, time);
+      g.gain.linearRampToValueAtTime(gainVal, time + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+      osc.connect(g); g.connect(master);
+      osc.start(time); osc.stop(time + dur + 0.05);
+    }
+
+    function tick(){
+      if (!ctx) return;
+      const horizon = ctx.currentTime + 1.2;
+      let guard = 0;
+      while (nextTime < horizon && guard++ < 40){
+        const bar = Math.floor(step / 8) % 4;
+        const chord = CHORDS[bar];
+        const idx = PATTERN[step % 8];
+        note(nextTime, chord[idx] * 2, 1.15, 0.16, 'sine');
+        note(nextTime, chord[idx] * 4, 0.5, 0.028, 'triangle');
+        if (step % 8 === 0){
+          chord.forEach(function(f){ note(nextTime, f, 3.4, 0.045, 'sine'); });
+        }
+        nextTime += STEP;
+        step++;
+      }
+    }
+
+    function startSynth(){
+      if (!ensureSynth()) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!timer){
+        nextTime = Math.max(ctx.currentTime + 0.08, nextTime);
+        timer = setInterval(tick, 320);
+        tick();
+      }
+    }
+
+    function syncBtn(){
+      const btn = document.getElementById('soundBtn');
+      const st = document.getElementById('sbState');
+      const ico = document.getElementById('sbIco');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      if (st) st.textContent = playing ? 'вкл' : 'выкл';
+      if (ico) ico.textContent = playing ? '🔊' : '🔈';
+    }
+
+    function start(force){
+      if (playing) return;
+      /* если человек сам выключил музыку — автозапуск её не включает */
+      if (userStopped && !force) return;
+      userStopped = false;
+      playing = true;
+      if (MEDIA.music.src && !synthMode){
+        ensureAudio();
+        const p = audioEl.play();
+        if (p && p.catch) p.catch(function(){ /* ждём следующего жеста */ });
+      } else {
+        synthMode = true;
+        startSynth();
+      }
+      rampVolume(targetVol, 2800);
+      syncBtn();
+      try { sessionStorage.setItem(SKEY, 'on'); } catch (e){}
+    }
+
+    function stop(){
+      if (!playing){ userStopped = true; return; }
+      playing = false;
+      userStopped = true;
+      rampVolume(0, 420, function(){
+        if (audioEl) audioEl.pause();
+        if (timer){ clearInterval(timer); timer = null; }
+      });
+      syncBtn();
+      try { sessionStorage.setItem(SKEY, 'off'); } catch (e){}
+    }
+
+    function toggle(){ playing ? stop() : start(true); }
+
+    function init(){
+      const btn = document.getElementById('soundBtn');
+      if (btn) btn.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+      let saved = 'on';
+      try { saved = sessionStorage.getItem(SKEY) || 'on'; } catch (e){}
+      if (saved === 'off'){ playing = false; userStopped = true; }
+      syncBtn();
+    }
+
+    return { init: init, start: start, stop: stop, toggle: toggle, isPlaying: function(){ return playing; } };
+  })();
+
+  /* ===================== БЛОКНОТ-АЛЬБОМ ===================== */
+  const NB_KEY = 'amazingSky2026.signatures';
+  const nbState = { isOpen: false, idx: 0, pages: [], drawing: false, dirty: false, entries: [], ready: false };
+
+  function nbEl(id){ return document.getElementById(id); }
+
+  function nbLoad(){
+    try {
+      const raw = localStorage.getItem(NB_KEY);
+      nbState.entries = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(nbState.entries)) nbState.entries = [];
+    } catch (e){ nbState.entries = []; }
+  }
+
+  function nbPersist(){
+    try {
+      localStorage.setItem(NB_KEY, JSON.stringify(nbState.entries));
+      return true;
+    } catch (e){
+      /* переполнение — оставляем последние 12 записей */
+      nbState.entries = nbState.entries.slice(-12);
+      try { localStorage.setItem(NB_KEY, JSON.stringify(nbState.entries)); } catch (e2){}
+      return false;
+    }
+  }
+
+  function nbEsc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+    });
+  }
+
+  function nbRenderList(){
+    const list = nbEl('nbSigned');
+    const empty = nbEl('nbEmpty');
+    const intro = nbEl('nbListIntro');
+    if (!list) return;
+    if (!nbState.entries.length){
+      list.innerHTML = '';
+      if (empty) empty.style.display = '';
+      if (intro) intro.textContent = 'Здесь появятся все, кто оставил свою роспись в этом альбоме.';
+      return;
+    }
+    if (empty) empty.style.display = 'none';
+    if (intro) intro.textContent = 'В альбоме ' + nbState.entries.length + ' роспис' +
+      (nbState.entries.length === 1 ? 'ь' : (nbState.entries.length < 5 ? 'и' : 'ей') ) + '. Спасибо каждому!';
+    list.innerHTML = nbState.entries.slice().reverse().map(function(en){
+      let d = '';
+      try { d = new Date(en.at).toLocaleDateString('ru-RU'); } catch (e){ d = ''; }
+      return '<li>' +
+        '<span class="hb" aria-hidden="true">❤</span>' +
+        '<div>' +
+          '<span class="who">' + nbEsc(en.nick) + '</span>' +
+          (d ? '<span class="when">' + d + '</span>' : '') +
+          (en.wish ? '<p class="wish">' + nbEsc(en.wish) + '</p>' : '') +
+          (en.sig ? '<img src="' + en.sig + '" alt="Роспись ' + nbEsc(en.nick) + '">' : '') +
+        '</div></li>';
+    }).join('');
+  }
+
+  /* --- холст для росписи --- */
+  function nbCanvasSetup(){
+    const c = nbEl('nbCanvas');
+    if (!c) return;
+    const rect = c.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round((rect.width || 320) * dpr));
+    const h = Math.max(1, Math.round((rect.height || 120) * dpr));
+    if (c.width === w && c.height === h) return;
+    c.width = w; c.height = h;
+    const ctx2 = c.getContext('2d');
+    ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx2.lineWidth = 2.4;
+    ctx2.lineCap = 'round';
+    ctx2.lineJoin = 'round';
+    ctx2.strokeStyle = '#8a1f2f';
+    nbState.dirty = false;
+    const wrap = nbEl('nbSigWrap');
+    if (wrap) wrap.classList.remove('filled');
+  }
+
+  function nbClearSig(){
+    const c = nbEl('nbCanvas');
+    if (!c) return;
+    const ctx2 = c.getContext('2d');
+    ctx2.clearRect(0, 0, c.width, c.height);
+    nbState.dirty = false;
+    const wrap = nbEl('nbSigWrap');
+    if (wrap) wrap.classList.remove('filled');
+  }
+
+  function nbInitCanvas(){
+    const c = nbEl('nbCanvas');
+    if (!c || nbState.canvasBound) return;
+    nbState.canvasBound = true;
+    const ctx2 = c.getContext('2d');
+
+    function pos(e){
+      const r = c.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    c.addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      nbState.drawing = true;
+      c.setPointerCapture && c.setPointerCapture(e.pointerId);
+      const p = pos(e);
+      ctx2.beginPath();
+      ctx2.moveTo(p.x, p.y);
+      ctx2.lineTo(p.x + 0.1, p.y + 0.1);
+      ctx2.stroke();
+      nbState.dirty = true;
+      const wrap = nbEl('nbSigWrap');
+      if (wrap) wrap.classList.add('filled');
+    });
+    c.addEventListener('pointermove', function(e){
+      if (!nbState.drawing) return;
+      e.preventDefault();
+      const p = pos(e);
+      ctx2.lineTo(p.x, p.y);
+      ctx2.stroke();
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+      c.addEventListener(ev, function(){ nbState.drawing = false; });
+    });
+  }
+
+  /* --- навигация по страницам --- */
+  function nbUpdateNav(){
+    const prev = nbEl('nbPrev'), next = nbEl('nbNext'), counter = nbEl('nbCounter');
+    if (prev) prev.disabled = nbState.idx === 0;
+    if (next) next.disabled = nbState.idx === nbState.pages.length - 1;
+    if (counter) counter.textContent = (nbState.idx + 1) + ' / ' + nbState.pages.length;
+  }
+
+  function nbFlipShadow(){
+    const flip = nbEl('nbFlip');
+    if (!flip) return;
+    flip.classList.remove('run');
+    void flip.offsetWidth;
+    flip.classList.add('run');
+  }
+
+  function nbGoTo(i){
+    if (!nbState.pages.length) return;
+    i = Math.max(0, Math.min(nbState.pages.length - 1, i));
+    if (i === nbState.idx) return;
+    const forward = i > nbState.idx;
+    const cur = nbState.pages[nbState.idx];
+    const nxt = nbState.pages[i];
+    cur.classList.add(forward ? 'leave-left' : 'leave-right');
+    nxt.classList.add(forward ? 'enter-right' : 'enter-left');
+    nxt.classList.add('is-active');
+    void nxt.offsetWidth;
+    nxt.classList.remove('enter-right', 'enter-left');
+    (function(curPage){
+      setTimeout(function(){
+        curPage.classList.remove('is-active', 'leave-left', 'leave-right');
+      }, 520);
+    })(cur);
+    nbState.idx = i;
+    nbUpdateNav();
+    nbFlipShadow();
+    if (i === 2) setTimeout(nbCanvasSetup, 260);
+  }
+
+  function nbOpenCover(){
+    const book = nbEl('nbBook');
+    if (book) book.classList.add('open');
+  }
+
+  function openNotebook(){
+    const modal = nbEl('nbModal');
+    const book = nbEl('nbBook');
+    if (!modal) return;
+    nbState.isOpen = true;
+    nbState.idx = 0;
+    if (book) book.classList.remove('open');
+    nbState.pages.forEach(function(p, i){ p.classList.toggle('is-active', i === 0); });
+    nbUpdateNav();
+    nbRenderList();
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(nbOpenCover, 620);
+    setTimeout(function(){ nbCanvasSetup(); nbInitCanvas(); }, 900);
+  }
+
+  function closeNotebook(){
+    const modal = nbEl('nbModal');
+    if (!modal || !nbState.isOpen) return;
+    nbState.isOpen = false;
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!vm.isOpen) document.body.style.overflow = '';
+  }
+
+  function nbSave(e){
+    if (e) e.preventDefault();
+    const nick = (nbEl('nbNick') || {}).value || '';
+    const wish = (nbEl('nbWish') || {}).value || '';
+    const msg = nbEl('nbMsg');
+    const clean = nick.trim();
+    if (!clean){
+      if (msg){ msg.style.color = '#b3223b'; msg.textContent = 'Напишите ник — без него роспись не засчитается 🙂'; }
+      nbEl('nbNick').focus();
+      return;
+    }
+    const c = nbEl('nbCanvas');
+    const sig = nbState.dirty && c ? c.toDataURL('image/png') : '';
+    nbState.entries.push({ nick: clean, wish: wish.trim(), sig: sig, at: Date.now() });
+    const ok = nbPersist();
+    nbRenderList();
+    if (msg){
+      msg.style.color = ok ? '#1d7a4e' : '#a8792a';
+      msg.textContent = ok
+        ? 'Роспись сохранена — теперь вы в альбоме ❤'
+        : 'Записей стало слишком много: сохранили последние 12. Роспись добавлена ❤';
+    }
+    nbEl('nbNick').value = '';
+    nbEl('nbWish').value = '';
+    nbClearSig();
+    setTimeout(function(){ nbGoTo(3); }, 650);
+  }
+
+  function initNotebook(){
+    const modal = nbEl('nbModal');
+    if (!modal) return;
+    nbState.pages = Array.prototype.slice.call(modal.querySelectorAll('.nb-page'));
+    nbLoad();
+    nbRenderList();
+
+    const finish = nbEl('finishBtn');
+    if (finish) finish.addEventListener('click', openNotebook);
+
+    const cover = nbEl('nbCover');
+    if (cover){
+      cover.addEventListener('click', nbOpenCover);
+      cover.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); nbOpenCover(); }
+      });
+    }
+    const prev = nbEl('nbPrev'), next = nbEl('nbNext'), close = nbEl('nbClose');
+    if (prev) prev.addEventListener('click', function(){ nbGoTo(nbState.idx - 1); });
+    if (next) next.addEventListener('click', function(){ nbGoTo(nbState.idx + 1); });
+    if (close) close.addEventListener('click', closeNotebook);
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-nb-close]'), function(el){
+      el.addEventListener('click', closeNotebook);
+    });
+
+    const form = nbEl('nbForm');
+    if (form) form.addEventListener('submit', nbSave);
+    const clearBtn = nbEl('nbClearSig');
+    if (clearBtn) clearBtn.addEventListener('click', function(e){ e.preventDefault(); nbClearSig(); });
+
+    nbUpdateNav();
+
+    window.addEventListener('resize', function(){
+      if (nbState.isOpen) setTimeout(nbCanvasSetup, 220);
+    });
+  }
+
+  /* ESC закрывает модалки, M — музыка */
+  document.addEventListener('keydown', function(e){
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    const typing = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+    if (e.key === 'Escape'){
+      if (vm.isOpen) closeVideo();
+      if (nbState.isOpen) closeNotebook();
+      return;
+    }
+    if (!typing && (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь')){
+      e.preventDefault();
+      Music.toggle();
+    }
+  });
+
   /* ===================== ИНИЦИАЛИЗАЦИЯ ===================== */
   let resizeTimer = null;
   window.addEventListener('resize', function(){
@@ -2884,6 +3988,9 @@ body.opened .fab{transform:none;opacity:1}
   renderTables();
   renderAdmins();
   buildTree();
+  initVideo();
+  Music.init();
+  initNotebook();
   buildGlobeSnow();
   buildGarlands();
   resizeSnow();
@@ -2901,6 +4008,7 @@ body.opened .fab{transform:none;opacity:1}
   }
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a710c3663cae9932',t:'MTc5ODQ2Mjk4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a710c3663cae9932',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
+
 
