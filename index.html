@@ -1334,6 +1334,120 @@ body.opened .fab{transform:none;opacity:1}
 
 /* --- подсказка о секрете --- */
 .tree-hint + .tree-secret{margin-top:2px;color:rgba(255,225,190,.62);font-size:12px;text-align:center;letter-spacing:.2px}
+
+/* ==================================================================
+   ЗВУК: док с регулятором громкости
+   ================================================================== */
+.sound-dock{
+  position:fixed;top:14px;right:14px;z-index:120;
+  display:flex;align-items:center;gap:10px;
+}
+.sound-btn{position:relative;top:auto;right:auto;z-index:auto}
+.vol-wrap{
+  display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(8,22,38,.72);
+  backdrop-filter:blur(14px);
+  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.vol-ico{font-size:12px;line-height:1;opacity:.85}
+.vol-range{
+  -webkit-appearance:none;appearance:none;width:92px;height:4px;border-radius:999px;
+  background:linear-gradient(90deg,#ffd479 0 var(--fill,34%),rgba(255,255,255,.18) var(--fill,34%) 100%);
+  outline:none;cursor:pointer;
+}
+.vol-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff9ec,#ffd479 62%,#c8892a);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 2px 6px rgba(0,0,0,.5);
+  transition:transform .15s ease;
+}
+.vol-range::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.vol-range::-moz-range-thumb{
+  width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.75);
+  background:radial-gradient(circle at 34% 30%,#fff9ec,#ffd479 62%,#c8892a);box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+.vol-range::-moz-range-track{height:4px;border-radius:999px;background:rgba(255,255,255,.18)}
+.vol-range:focus-visible{box-shadow:0 0 0 3px rgba(255,212,121,.4)}
+.vol-val{font-size:10px;font-weight:800;letter-spacing:.04em;color:#9fb6cd;min-width:30px;text-align:right}
+body.music-ducked .vol-wrap{opacity:.55}
+body.music-ducked .sound-btn .sb-state{color:#9fb6cd}
+
+/* ==================================================================
+   АЛЬБОМ: синхронизация и скрытая модерация
+   ================================================================== */
+.nb-sync{
+  margin:10px 0 0;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#a08b6a;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.nb-sync.is-shared{color:#1d7a4e}
+.nb-sync.is-local{color:#a8792a}
+.nb-sync.is-error{color:#b3223b}
+.nb-sync .sync-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;flex:0 0 auto}
+.nb-modbar{
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:12px 0 0;padding:8px 12px;border-radius:12px;
+  background:rgba(200,36,66,.1);border:1px dashed rgba(200,36,66,.45);
+  font-size:11.5px;font-weight:800;color:#8a1f2f;
+}
+body.mod-on .nb-modbar{display:flex}
+.nb-modbtn{
+  padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit;
+  font-size:10.5px;font-weight:800;color:#8a1f2f;background:rgba(255,255,255,.6);
+  border:1px solid rgba(138,31,47,.35);
+}
+.nb-modbtn:hover{background:#fff}
+.nb-del{
+  display:none;margin-top:8px;padding:4px 11px;border-radius:999px;cursor:pointer;font-family:inherit;
+  font-size:10.5px;font-weight:800;color:#fff;background:#b3223b;border:1px solid rgba(255,255,255,.35);
+  transition:background .2s ease,transform .2s ease;
+}
+.nb-del:hover{background:#8f162b;transform:translateY(-1px)}
+body.mod-on .nb-del{display:inline-block}
+.nb-signed li{position:relative}
+body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:4px;border-radius:10px}
+
+/* ==================================================================
+   ГНОМИК ПОД ЁЛКОЙ
+   ================================================================== */
+.gnome{
+  position:absolute;transform:translate(-50%,0);z-index:4;pointer-events:auto;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.45));
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.4),filter .3s ease;
+}
+.gnome:hover,.gnome.active{
+  transform:translate(-50%,-5px) scale(1.05);
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) brightness(1.07);
+}
+.gnome:focus-visible{outline:2px solid rgba(255,212,121,.9);outline-offset:6px;border-radius:14px}
+.gnome svg{width:var(--gs,64px);height:auto;display:block;overflow:visible}
+.gnome-bob{animation:gnomeBob 5s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes gnomeBob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-4px) rotate(1.4deg)}}
+.gnome-cap{animation:gnomeCap 4.2s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes gnomeCap{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+.gnome-lamp{animation:gnomeLamp 2.6s ease-in-out infinite}
+@keyframes gnomeLamp{0%,100%{opacity:.35}50%{opacity:1}}
+.gnome-sign{
+  margin-top:3px;padding:2px 8px;border-radius:8px;white-space:nowrap;
+  font-size:9px;font-weight:800;letter-spacing:.01em;color:#ffe9bd;
+  background:rgba(6,20,34,.85);border:1px solid rgba(255,212,121,.38);
+  box-shadow:0 4px 10px rgba(0,0,0,.45);
+}
+.gnome:hover .gnome-sign,.gnome.active .gnome-sign{border-color:rgba(255,212,121,.85);color:#fff8e6}
+@media (max-width:700px){
+  .gnome-sign{font-size:7.6px;padding:2px 6px}
+  .sound-dock{top:10px;right:10px;gap:7px}
+  .vol-wrap{padding:7px 10px;gap:6px}
+  .vol-range{width:64px}
+  .vol-val{font-size:9px;min-width:26px}
+}
+@media (max-width:400px){
+  .vol-ico{display:none}
+  .vol-range{width:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  .gnome-bob,.gnome-cap,.gnome-lamp{animation:none}
+}
 </style>
 </head>
 <body data-tab="helpers">
@@ -1828,14 +1942,22 @@ body.opened .fab{transform:none;opacity:1}
 </div>
 
 <!-- ================= КНОПКА ЗВУКА ================= -->
-<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Фоновая музыка">
-  <span class="sb-ico" id="sbIco" aria-hidden="true">🔈</span>
-  <span class="sb-text">
-    <span class="sb-label">Музыка</span>
-    <span class="sb-state" id="sbState">выкл</span>
-  </span>
-  <span class="sb-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-</button>
+<div class="sound-dock" id="soundDock">
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Фоновая музыка">
+    <span class="sb-ico" id="sbIco" aria-hidden="true">🔈</span>
+    <span class="sb-text">
+      <span class="sb-label">Музыка</span>
+      <span class="sb-state" id="sbState">выкл</span>
+    </span>
+    <span class="sb-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+  <div class="vol-wrap">
+    <span class="vol-ico" aria-hidden="true">🎚️</span>
+    <input class="vol-range" id="volRange" type="range" min="0" max="100" step="1" value="34"
+           aria-label="Громкость музыки" title="Громкость музыки">
+    <span class="vol-val" id="volVal">34%</span>
+  </div>
+</div>
 
 <!-- ================= БЛОКНОТ-АЛЬБОМ ================= -->
 <div class="nb-modal" id="nbModal" aria-hidden="true">
@@ -1971,6 +2093,11 @@ body.opened .fab{transform:none;opacity:1}
           <span class="nb-eyebrow">❤️ альбом живой</span>
           <h3 class="nb-title">Кто уже <span>расписался</span></h3>
           <p class="nb-text" id="nbListIntro">Здесь появятся все, кто оставил свою роспись в этом альбоме.</p>
+          <div class="nb-modbar" id="nbModBar">
+            <span>🛠 режим модерации</span>
+            <button class="nb-modbtn" id="nbModExit" type="button">Выйти</button>
+          </div>
+          <p class="nb-sync" id="nbSync"><span class="sync-dot"></span><span id="nbSyncText">…</span></p>
           <ol class="nb-signed" id="nbSigned"></ol>
           <p class="nb-empty" id="nbEmpty">Пока пусто — станьте первым, кто оставит сердечко на этой странице.</p>
         </section>
@@ -2596,6 +2723,14 @@ body.opened .fab{transform:none;opacity:1}
      ===================================================================== */
   const DEFAULT_NOTE = 'Внёс свой вклад в развитие состава в 2026 году.';
 
+  /* Гномик под ёлкой — подпись и памятная записка (правьте здесь) */
+  const GNOME = {
+    nick: 'Wayne_Suvorov/Ivan_Lefortov',
+    role: 'Гном-хранитель ёлки',
+    note: 'Стоит под ёлкой среди подарков и охраняет новогоднее настроение: пусть 2027-й принесёт только хорошие новости.'
+  };
+
+
   const TEAM = {
     leaders: [
       { nick: 'David_Kirsanov',     note: 'С новой годай' },
@@ -3165,6 +3300,18 @@ body.opened .fab{transform:none;opacity:1}
     svg += gift(cx + unit * 1.35, unit * 1.0, unit * 1.05, '#1f7d9c', '#ffe9b8');
     svg += gift(cx - unit * 0.42, unit * 0.7, unit * 0.55, '#1d8a5e', '#ffd479');
 
+    /* ================= гномик под ёлкой ================= */
+    const gnomeSize = Math.max(48, Math.min(78, unit * 0.86));
+    const gnomeW = Math.max(104, Math.min(170, unit * 1.6));
+    const gnomeX = Math.max(gnomeW / 2 + 4, Math.min(W - gnomeW / 2 - 4, cx - unit * 2.3));
+    const gnomeTop = groundY - gnomeSize * 1.34;
+    const gnomeHtml = '<div class="gnome" role="button" tabindex="0" aria-label="' + esc(GNOME.nick) + ' — ' + esc(GNOME.role) + '"' +
+      ' style="left:' + gnomeX.toFixed(1) + 'px;top:' + gnomeTop.toFixed(1) + 'px;--gs:' + gnomeSize.toFixed(1) + 'px;width:' + gnomeW.toFixed(0) + 'px"' +
+      ' data-nick="' + esc(GNOME.nick) + '" data-role="' + esc(GNOME.role) + '" data-note="' + esc(GNOME.note) + '">' +
+      '<svg viewBox="0 0 100 134" aria-hidden="true">\n        <defs>\n          <linearGradient id="gnCoat" x1="0" y1="0" x2="0" y2="1">\n            <stop offset="0" stop-color="#2f8fb0"/><stop offset="1" stop-color="#17506f"/>\n          </linearGradient>\n          <linearGradient id="gnHat" x1="0" y1="0" x2="0" y2="1">\n            <stop offset="0" stop-color="#e2556b"/><stop offset="1" stop-color="#a3162c"/>\n          </linearGradient>\n          <radialGradient id="gnNose" cx="35%" cy="30%" r="70%">\n            <stop offset="0" stop-color="#ffd0b0"/><stop offset="1" stop-color="#df8d64"/>\n          </radialGradient>\n        </defs>\n        <ellipse cx="50" cy="128" rx="27" ry="5.5" fill="rgba(4,16,30,.5)"/>\n        <g class="gnome-bob">\n          <rect x="33" y="112" width="15" height="11" rx="4.5" fill="#3a2a1c"/>\n          <rect x="52" y="112" width="15" height="11" rx="4.5" fill="#3a2a1c"/>\n          <path d="M50 48c-15 0-23 10-25 25l-3 41h56l-3-41c-2-15-10-25-25-25z" fill="url(#gnCoat)"/>\n          <path d="M50 48c-6 0-10 3-12 8 4 3 8 4 12 4s8-1 12-4c-2-5-6-8-12-8z" fill="rgba(255,255,255,.1)"/>\n          <rect x="25" y="86" width="50" height="9" rx="3.5" fill="#3a2a1c"/>\n          <rect x="45" y="83" width="10" height="15" rx="3" fill="#ffd479"/>\n          <path d="M50 46c-13 0-21 8-21 20 0 13 9 24 21 32 12-8 21-19 21-32 0-12-8-20-21-20z" fill="#f8fbff"/>\n          <circle cx="50" cy="60" r="7.2" fill="url(#gnNose)"/>\n          <circle cx="47.4" cy="57.6" r="2" fill="rgba(255,255,255,.6)"/>\n          <circle cx="42.5" cy="52" r="2.2" fill="#2a1a10"/>\n          <circle cx="57.5" cy="52" r="2.2" fill="#2a1a10"/>\n          <g class="gnome-cap">\n            <path d="M50 30c-16 0-25 8-26 19 6-4 13-6 26-6s20 2 26 6c-1-11-10-19-26-19z" fill="url(#gnHat)"/>\n            <path d="M50 30c-5-11 1-21 15-24 2 9-3 18-9 22-2 1-4 2-6 2z" fill="url(#gnHat)"/>\n            <circle cx="68" cy="6.5" r="5" fill="#fffaf0"/>\n            <rect x="23" y="42" width="54" height="8" rx="4" fill="#fffaf0" opacity=".95"/>\n          </g>\n        </g>\n      </svg>' +
+      '<span class="gnome-sign">' + esc(GNOME.nick) + '</span>' +
+    '</div>';
+
     /* звезда: гранёные лучи (по одному на руководителя) + сияющее ядро */
     const P = function(x, y){ return x.toFixed(1) + ' ' + y.toFixed(1); };
     svg += '<circle class="star-halo" cx="' + cx + '" cy="' + starCY + '" r="' + (rayR * 1.75).toFixed(1) +
@@ -3212,7 +3359,7 @@ body.opened .fab{transform:none;opacity:1}
     let medalsHtml = '';
     leaders.forEach(function(l, i){
       const pos = medalPos[i];
-      const secretCls = (typeof MEDIA !== 'undefined' && l.nick === MEDIA.video.nick) ? ' medal--secret' : '';
+      const secretCls = eggFor(l.nick) ? ' medal--secret' : '';
       medalsHtml += '<button class="medal' + secretCls + '" type="button" style="left:' + pos.x.toFixed(1) + 'px;top:' + pos.y.toFixed(1) +
         'px;--mf:' + medalFont.toFixed(2) + 'px" ' +
         'data-nick="' + esc(l.nick) + '" data-role="Руководитель" data-note="' + esc(l.note || '') + '">' +
@@ -3228,6 +3375,7 @@ body.opened .fab{transform:none;opacity:1}
       let cls = 'orn';
       if (isAdmin) cls += ' is-admin' + (i % 2 ? ' alt' : '');
       else cls += ' ' + HELPER_COLORS[i % HELPER_COLORS.length];
+      if (eggFor(person.nick)) cls += ' orn--secret';
       ornHtml += '<div class="' + cls + '" data-nick="' + esc(person.nick) + '" data-role="' + ROLE_LABEL[person.role] +
         '" data-note="' + esc(person.note || '') + '" style="left:' + p.x.toFixed(1) + 'px;top:' +
         (p.y - p.d / 2).toFixed(1) + 'px;--d:' + p.d + 'px;--lf:' + labelFont.toFixed(1) + 'px;width:' + labelW + 'px">' +
@@ -3241,7 +3389,7 @@ body.opened .fab{transform:none;opacity:1}
         '</div></div>';
     });
 
-    stage.innerHTML = svg + medalsHtml + ornHtml;
+    stage.innerHTML = svg + gnomeHtml + medalsHtml + ornHtml;
     stage.style.setProperty('--stage-h', H + 'px');
 
     /* медальоны не должны вылезать за сцену на узких экранах */
@@ -3362,9 +3510,10 @@ body.opened .fab{transform:none;opacity:1}
       input.focus();
       return;
     }
-    const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray') : null;
+    const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray, .gnome') : null;
     if (target){
-      if (target.dataset && target.dataset.nick === MEDIA.video.nick){ openVideo(); return; }
+      const tNick = target.dataset ? target.dataset.nick : '';
+      if (tNick && eggFor(tNick)){ openVideo(tNick); return; }
       showTip(target);
       return;
     }
@@ -3373,13 +3522,13 @@ body.opened .fab{transform:none;opacity:1}
 
   document.addEventListener('pointerover', function(e){
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray') : null;
+    const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray, .gnome') : null;
     if (target) showTip(target);
   });
 
   document.addEventListener('pointerout', function(e){
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray') : null;
+    const target = e.target.closest ? e.target.closest('.orn, .medal, .star-ray, .gnome') : null;
     if (target && !(e.relatedTarget && target.contains(e.relatedTarget))) hideTip();
   });
 
@@ -3461,46 +3610,82 @@ body.opened .fab{transform:none;opacity:1}
   envCloseBtn.addEventListener('click', function(){ closeEnvelope(); });
 
 
-/* =====================================================================
-     🎬  ВИДЕО-ПАСХАЛКА И ФОНОВАЯ МУЗЫКА — ПРАВИТЬ ЗДЕСЬ
+  /* =====================================================================
+     🎬  ВИДЕО-ПАСХАЛКИ — ПРАВИТЬ ЗДЕСЬ
      ---------------------------------------------------------------------
-     1) MEDIA.video.src — источник видео. Подходит:
-        • прямой файл:      'media/danim-graf.mp4'  (mp4 / webm / ogv / mov / m4v)
-        • ссылка на файл:   'https://site.ru/video.mp4'
-        • YouTube / Rutube / VK / Google Drive — такой ссылкой подставится встроенный плеер:
-          'https://youtu.be/XXXXXXX', 'https://rutube.ru/video/<hash>/',
-          'https://vk.com/video-123_456', 'https://drive.google.com/file/d/<id>/view'
-        Формат кадра (16:9, 9:16 или любой другой) подстраивается автоматически,
-        видео всегда вписывается целиком, без обрезки.
-        Оставьте пустым '' — откроется аккуратная заглушка с подписью.
-     2) MEDIA.music.src — путь/URL к треку («Last Christmas»).
-        Пример: src: 'media/last-christmas.mp3'
-        Если пусто '' — включится мягкая встроенная мелодия (WebAudio),
-        чтобы кнопка звука работала сразу, без внешних файлов.
+     VIDEO_EGGS — карта «ник → видео». Ключ — ник ровно так, как он записан
+     в списках ниже. Любой ШАР на ёлке и любой ЛУЧ звезды с таким ником
+     открывает праздничное окно с этим видео (шар/медальон получает метку 🎬).
+
+     src принимает:
+       • файл рядом с HTML: 'media/danim-graf.mp4'  (mp4 / webm / ogv / mov / m4v)
+       • прямую ссылку:     'https://site.ru/video.mp4'
+       • YouTube / Rutube / VK / Google Drive — подставится встроенный плеер:
+         'https://youtu.be/XXXXXXX', 'https://www.youtube.com/shorts/XXXX',
+         'https://rutube.ru/video/<hash>/', 'https://vk.com/video-123_456',
+         'https://drive.google.com/file/d/<id>/view'
+
+     Формат кадра (16:9, 9:16 или любой другой) подстраивается сам, кадр не
+     обрезается. При закрытии окна видео ставится на паузу и сбрасывается,
+     а фоновая музыка, если играла, возвращается.
+
+     Запись с пустым src = окно откроется с аккуратной заглушкой и подписью.
+     Удалите запись — ник перестанет быть пасхалкой.
      ===================================================================== */
-  const MEDIA = {
-    video: {
-      nick: 'Danim_Graf',
+  const VIDEO_EGGS = {
+    Danim_Graf: {
       src: 'media/video.mp4',
       poster: '',
-      /* для ссылок-эмбедов (YouTube Shorts, VK-клипы): true — вертикальный формат 9:16.
-         У обычных файлов формат определяется автоматически, флаг не нужен. */
       vertical: false,
       title: 'Секретное поздравление от Danim_Graf',
-      caption: 'Нажмите ▶ — Даним записал небольшой новогодний сюрприз для команды.',
-      fallback: 'Видео ещё не подставлено. Откройте файл и укажите путь в переменной MEDIA.video.src — и сюрприз появится здесь.'
-    },
+      caption: 'Маленький новогодний сюрприз от руководителя — команде Amazing Sky.',
+      /* пока src пустой — покажем эту строку (правьте текст под себя) */
+      fallback: 'Видео от Danim_Graf ещё не подставлено — сюрприз появится здесь, как только его добавят.'
+    }
+
+    /* --- остальные: раскомментируйте строку и допишите src ---
+    ,
+    David_Kirsanov:     { src: 'media/david.mp4', caption: 'Памятная подпись…' },
+    Kave_Suvorova:      { src: '', caption: 'Памятная подпись…' },
+    Vladislav_Kirsanov: { src: '', caption: 'Памятная подпись…' },
+    Alina_Kvyatovskaya: { src: '', caption: 'Памятная подпись…' },
+    Yoki_Matsuo:        { src: '', caption: 'Памятная подпись…' },
+    Yanislav_Povetkin:  { src: '', caption: 'Памятная подпись…' },
+    Wayne_Suvorov:      { src: '' },
+    Ivan_Lefortov:      { src: '' }
+    */
+  };
+
+  /* значения по умолчанию — для любой пасхалки, где поле не заполнено */
+  const VIDEO_EGG_DEFAULT = {
+    poster: '',
+    vertical: false,
+    title: '',
+    caption: 'Новогодний сюрприз для команды Amazing Sky.',
+    fallback: 'Видео ещё не подставлено — сюрприз появится здесь совсем скоро.'
+  };
+
+  function eggFor(nick){
+    if (!nick) return null;
+    return Object.prototype.hasOwnProperty.call(VIDEO_EGGS, nick) ? VIDEO_EGGS[nick] : null;
+  }
+
+  /* =====================================================================
+     ФОНОВАЯ МУЗЫКА — источник трека
+     src: '' → включится встроенная мелодия (WebAudio), без внешних файлов
+     ===================================================================== */
+  const MEDIA = {
     music: {
       src: 'media/music.mp3',
       title: 'Last Christmas',
-      volume: 0.10
+      volume: 0.34
     }
   };
 
   /* ===================== ВИДЕО-МОДАЛКА ===================== */
   const vm = {
     modal: null, video: null, fallback: null, embed: null, player: null, meta: null,
-    isOpen: false, mode: 'file', watchdog: null
+    isOpen: false, mode: 'file', watchdog: null, nick: '', egg: null, src: ''
   };
 
   function vmPlayerEl(){ return vm.player || (vm.video ? vm.video.parentNode : null); }
@@ -3537,7 +3722,7 @@ body.opened .fab{transform:none;opacity:1}
     if (!p || vm.mode === 'fallback') return;
     let ratio = 0;
     if (vm.mode === 'embed'){
-      ratio = MEDIA.video.vertical ? 9 / 16 : 16 / 9;
+      ratio = (vm.egg && vm.egg.vertical) ? 9 / 16 : 16 / 9;
     } else if (vm.video && vm.video.videoWidth && vm.video.videoHeight){
       ratio = vm.video.videoWidth / vm.video.videoHeight;
     } else {
@@ -3582,16 +3767,17 @@ body.opened .fab{transform:none;opacity:1}
     if (!s) return false;
     if (/^(data:|blob:)/i.test(s)) return true;
     if (/\.(mp4|m4v|webm|ogv|ogg|mov|mkv)(\?|#|$)/i.test(s)) return true;
-    return !/^[a-z][a-z0-9+.-]*:\/\//i.test(s);   /* путь без схемы — тоже файл */
+    return !/^[a-z][a-z0-9+.-]*:\/\//i.test(s);
   }
 
   function mountEmbed(info){
     if (!vm.embed) return;
-    if (info.vertical) MEDIA.video.vertical = true;
+    if (info.vertical && vm.egg) vm.egg.vertical = true;
     vm.embed.innerHTML = '';
     const f = document.createElement('iframe');
     f.src = info.url;
-    f.title = MEDIA.video.title || 'Видео';
+    const tEl = document.getElementById('vmTitle');
+    f.title = (tEl && tEl.textContent) || 'Видео';
     f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -3604,44 +3790,66 @@ body.opened .fab{transform:none;opacity:1}
   function showVideoFallback(kind){
     if (!vm.fallback) return;
     vmSetMode('fallback');
-    const src = (MEDIA.video.src || '').trim();
+    const egg = vm.egg || VIDEO_EGG_DEFAULT;
     const title = vm.fallback.querySelector('.vm-fallback-title');
     const txt = document.getElementById('vmFallbackText');
     if (kind === 'empty'){
       if (title) title.textContent = 'Видео пока не добавлено';
-      if (txt) txt.textContent = MEDIA.video.fallback;
+      if (txt) txt.textContent = egg.fallback || VIDEO_EGG_DEFAULT.fallback;
     } else if (kind === 'embed-blocked'){
       if (title) title.textContent = 'Плеер не открылся';
-      if (txt) txt.textContent = 'Ссылка распознана, но встроенный плеер не загрузился. Откройте её напрямую: ' + src;
+      if (txt) txt.textContent = 'Ссылка распознана, но встроенный плеер не загрузился. Откройте её напрямую: ' + vm.src;
     } else {
       if (title) title.textContent = 'Не удалось открыть видео';
-      if (txt) txt.textContent = 'Источник: ' + (src || '—') +
-        '. Нужен прямой файл .mp4 / .webm (или ссылка YouTube, Rutube, VK, Google Drive), доступный без авторизации.';
+      if (txt){
+        txt.textContent = (egg.caption ? egg.caption + ' ' : '') +
+          'Источник: ' + (vm.src || '—') +
+          '. Нужен прямой файл .mp4 / .webm (или ссылка YouTube, Rutube, VK, Google Drive), доступный без авторизации.';
+      }
     }
     if (vm.meta) vm.meta.textContent = '';
   }
 
-  function openVideo(){
+  /* открываем пасхалку конкретного ника */
+  function openVideo(nick){
     if (!vm.modal) return;
     if (typeof hideTip === 'function') hideTip();
+
+    const egg = eggFor(nick) || VIDEO_EGG_DEFAULT;
+    vm.nick = nick || '';
+    vm.egg = egg;
+    vm.src = String(egg.src || '').trim();
+
+    const titleEl = document.getElementById('vmTitle');
+    const capEl = document.getElementById('vmCaption');
+    if (titleEl) titleEl.textContent = egg.title || (nick ? 'Секретное поздравление от ' + nick : 'Секретное поздравление');
+    if (capEl) capEl.textContent = egg.caption || VIDEO_EGG_DEFAULT.caption;
+
     vm.isOpen = true;
     vm.modal.classList.add('show');
     vm.modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    const src = (MEDIA.video.src || '').trim();
-    if (!src){ showVideoFallback('empty'); return; }
+    /* музыка уходит на паузу и запоминает, что играла */
+    if (typeof Music !== 'undefined' && Music.duckForVideo) Music.duckForVideo();
 
-    const emb = embedInfo(src);
+    if (!vm.src){ showVideoFallback('empty'); return; }
+
+    const emb = embedInfo(vm.src);
     if (emb){ mountEmbed(emb); return; }
-    if (!isDirectFile(src)){ mountEmbed({ url: src, vertical: !!MEDIA.video.vertical }); return; }
+    if (!isDirectFile(vm.src)){ mountEmbed({ url: vm.src, vertical: !!egg.vertical }); return; }
 
+    if (vm.video.getAttribute('src') !== vm.src){
+      vm.video.src = vm.src;
+      vm.video.load();
+    }
+    if (egg.poster) vm.video.poster = egg.poster;
     vmSetMode('file');
     fitPlayer();
     const p = vm.video.play();
     if (p && p.catch) p.catch(function(){ /* автоплей может быть заблокирован — есть controls */ });
 
-    /* если файл так и не открылся — показываем понятную подсказку, а не пустой прямоугольник */
+    /* если файл так и не открылся — понятная подсказка вместо пустого прямоугольника */
     clearTimeout(vm.watchdog);
     vm.watchdog = setTimeout(function(){
       if (vm.isOpen && vm.mode === 'file' && vm.video.readyState === 0) showVideoFallback('error');
@@ -3657,6 +3865,8 @@ body.opened .fab{transform:none;opacity:1}
     vm.modal.classList.remove('show');
     vm.modal.setAttribute('aria-hidden', 'true');
     if (!nbState.isOpen) document.body.style.overflow = '';
+    /* возвращаем музыку, если она играла до открытия видео и её не выключили вручную */
+    if (typeof Music !== 'undefined' && Music.restoreAfterVideo) Music.restoreAfterVideo();
   }
 
   function initVideo(){
@@ -3668,21 +3878,10 @@ body.opened .fab{transform:none;opacity:1}
     vm.player = document.getElementById('vmPlayer') || (vm.video ? vm.video.parentNode : null);
     vm.meta = document.getElementById('vmMeta');
 
-    const t = document.getElementById('vmTitle');
-    const c = document.getElementById('vmCaption');
-    if (t) t.textContent = MEDIA.video.title;
-    if (c) c.textContent = MEDIA.video.caption;
-
-    const src = (MEDIA.video.src || '').trim();
-    if (src && isDirectFile(src) && !embedInfo(src)){
-      vm.video.src = src;
-      if (MEDIA.video.poster) vm.video.poster = MEDIA.video.poster;
-    }
-
     /* формат узнаём по метаданным и сразу перестраиваем рамку плеера */
     vm.video.addEventListener('loadedmetadata', fitPlayer);
     vm.video.addEventListener('loadeddata', fitPlayer);
-    vm.video.addEventListener('error', function(){ if (vm.mode === 'file') showVideoFallback('error'); });
+    vm.video.addEventListener('error', function(){ if (vm.mode === 'file' && vm.src) showVideoFallback('error'); });
 
     document.getElementById('vmClose').addEventListener('click', closeVideo);
     Array.prototype.forEach.call(vm.modal.querySelectorAll('[data-vm-close]'), function(el){
@@ -3692,7 +3891,8 @@ body.opened .fab{transform:none;opacity:1}
 
   /* ===================== ФОНОВАЯ МУЗЫКА ===================== */
   const Music = (function(){
-    const SKEY = 'amazingSky2026.music';
+    const SKEY = 'amazingSky2026.music';          /* вкл/выкл в рамках сессии */
+    const VKEY = 'amazingSky2026.music.volume';   /* выбранная громкость */
     const CHORDS = [
       [261.63, 329.63, 392.00],   // C
       [220.00, 261.63, 329.63],   // Am
@@ -3705,7 +3905,16 @@ body.opened .fab{transform:none;opacity:1}
     let audioEl = null, ctx = null, master = null;
     let timer = null, step = 0, nextTime = 0, rampTimer = null;
     let playing = false, currentVol = 0, synthMode = false, userStopped = false;
-    const targetVol = Math.max(0.05, Math.min(1, MEDIA.music.volume || 0.34));
+    let duckedByVideo = false;
+
+    /* выбранный пользователем уровень громкости (0…1) */
+    let volPref = Math.max(0.02, Math.min(1, MEDIA.music.volume || 0.34));
+    try {
+      const savedVol = parseFloat(localStorage.getItem(VKEY));
+      if (isFinite(savedVol) && savedVol >= 0 && savedVol <= 1) volPref = savedVol;
+    } catch (e){}
+
+    function volPercent(){ return Math.round(volPref * 100); }
 
     function applyVolume(v){
       currentVol = v;
@@ -3792,18 +4001,46 @@ body.opened .fab{transform:none;opacity:1}
       const btn = document.getElementById('soundBtn');
       const st = document.getElementById('sbState');
       const ico = document.getElementById('sbIco');
-      if (!btn) return;
-      btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      if (st) st.textContent = playing ? 'вкл' : 'выкл';
+      if (btn) btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      if (st) st.textContent = playing ? (duckedByVideo ? 'пауза' : 'вкл') : 'выкл';
       if (ico) ico.textContent = playing ? '🔊' : '🔈';
+      document.body.classList.toggle('music-ducked', !!duckedByVideo);
+      syncSlider();
+    }
+
+    function syncSlider(){
+      const range = document.getElementById('volRange');
+      const val = document.getElementById('volVal');
+      const pct = volPercent();
+      if (range){
+        if (String(range.value) !== String(pct)) range.value = pct;
+        range.style.setProperty('--fill', pct + '%');
+      }
+      if (val) val.textContent = pct + '%';
     }
 
     function start(force){
-      if (playing) return;
+      if (playing){
+        if (duckedByVideo){ duckedByVideo = false; resume(); }
+        return;
+      }
       /* если человек сам выключил музыку — автозапуск её не включает */
       if (userStopped && !force) return;
       userStopped = false;
       playing = true;
+      /* видео уже открыто — запомним намерение и включим музыку после закрытия */
+      if (isVideoOpen()){
+        duckedByVideo = true;
+        syncBtn();
+        try { sessionStorage.setItem(SKEY, 'on'); } catch (e){}
+        return;
+      }
+      resume();
+      syncBtn();
+      try { sessionStorage.setItem(SKEY, 'on'); } catch (e){}
+    }
+
+    function resume(){
       if (MEDIA.music.src && !synthMode){
         ensureAudio();
         const p = audioEl.play();
@@ -3812,15 +4049,14 @@ body.opened .fab{transform:none;opacity:1}
         synthMode = true;
         startSynth();
       }
-      rampVolume(targetVol, 2800);
-      syncBtn();
-      try { sessionStorage.setItem(SKEY, 'on'); } catch (e){}
+      rampVolume(volPref, 900);
     }
 
     function stop(){
-      if (!playing){ userStopped = true; return; }
-      playing = false;
       userStopped = true;
+      duckedByVideo = false;
+      if (!playing){ syncBtn(); return; }
+      playing = false;
       rampVolume(0, 420, function(){
         if (audioEl) audioEl.pause();
         if (timer){ clearInterval(timer); timer = null; }
@@ -3831,48 +4067,313 @@ body.opened .fab{transform:none;opacity:1}
 
     function toggle(){ playing ? stop() : start(true); }
 
-    function init(){
+    /* --- синхронизация с видео-пасхалками --- */
+    let videoOpenRef = function(){ return false; };
+    function isVideoOpen(){ try { return !!videoOpenRef(); } catch (e){ return false; } }
+
+    function duckForVideo(){
+      if (!playing || duckedByVideo) return;
+      duckedByVideo = true;
+      rampVolume(0, 260, function(){
+        if (audioEl) audioEl.pause();
+        if (timer){ clearInterval(timer); timer = null; }
+      });
+      syncBtn();
+    }
+
+    function restoreAfterVideo(){
+      if (!duckedByVideo) return;
+      duckedByVideo = false;
+      if (!playing || userStopped){ syncBtn(); return; }
+      resume();
+      syncBtn();
+    }
+
+    /* --- громкость --- */
+    function setVolume(v){
+      v = Math.max(0, Math.min(1, v));
+      volPref = (v === 0) ? 0.02 : v;   /* полностью в ноль не уводим: 0% = «почти тихо» */
+      try { localStorage.setItem(VKEY, String(volPref)); } catch (e){}
+      if (playing && !duckedByVideo) rampVolume(volPref, 180);
+      syncSlider();
+      if (v === 0 && playing && !duckedByVideo){ /* тишина, но трек не выключаем */ }
+    }
+
+    function init(videoOpenFn){
+      if (typeof videoOpenFn === 'function') videoOpenRef = videoOpenFn;
+
       const btn = document.getElementById('soundBtn');
       if (btn) btn.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+
+      const range = document.getElementById('volRange');
+      if (range){
+        range.addEventListener('input', function(e){
+          e.stopPropagation();
+          const pct = Math.max(0, Math.min(100, parseFloat(range.value) || 0));
+          range.style.setProperty('--fill', pct + '%');
+          const val = document.getElementById('volVal');
+          if (val) val.textContent = Math.round(pct) + '%';
+          setVolume(pct / 100);
+        });
+        range.addEventListener('click', function(e){ e.stopPropagation(); });
+        range.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      }
+
       let saved = 'on';
       try { saved = sessionStorage.getItem(SKEY) || 'on'; } catch (e){}
       if (saved === 'off'){ playing = false; userStopped = true; }
       syncBtn();
     }
 
-    return { init: init, start: start, stop: stop, toggle: toggle, isPlaying: function(){ return playing; } };
+    return {
+      init: init, start: start, stop: stop, toggle: toggle,
+      duckForVideo: duckForVideo, restoreAfterVideo: restoreAfterVideo,
+      setVolume: setVolume, volume: volPercent,
+      isPlaying: function(){ return playing; }
+    };
+  })();
+
+  /* =====================================================================
+     📖  ОБЩИЙ АЛЬБОМ РОСПИСЕЙ — ГДЕ ХРАНИТЬ
+     ---------------------------------------------------------------------
+     Без настройки всё работает локально (localStorage): сайт не падает и
+     не показывает ошибок. Чтобы росписи видели ВСЕ посетители, впишите
+     один из провайдеров ниже — больше ничего менять не нужно.
+
+     ВАРИАНТ 1 — Firebase Realtime Database (без SDK, через REST):
+       provider: 'firebase',
+       databaseURL: 'https://ВАШ-ПРОЕКТ-default-rtdb.firebaseio.com',
+       path: 'amazing-sky-2026/signatures'
+       Правила базы: { "rules": { "amazing-sky-2026": { ".read": true, ".write": true } } }
+
+     ВАРИАНТ 2 — свой JSON-эндпоинт (Cloudflare Worker / Vercel / PHP):
+       provider: 'rest',
+       endpoint: 'https://example.com/api/signatures'
+       Контракт: GET → [ {id,nick,wish,sig,at}, … ]
+                 POST (JSON-тело) → {id}
+                 DELETE ?id=<id> → 200
+
+     Чтение обновляется само, пока открыт альбом (pollMs).
+     ===================================================================== */
+  const ALBUM_SYNC = {
+    provider: 'local',                       /* 'local' | 'firebase' | 'rest' */
+    databaseURL: '',                         /* Firebase RTDB */
+    path: 'amazing-sky-2026/signatures',
+    endpoint: '',                            /* REST */
+    pollMs: 12000
+  };
+
+  /* =====================================================================
+     🛠  СКРЫТАЯ МОДЕРАЦИЯ (только для владельца)
+     ---------------------------------------------------------------------
+     В файле хранится лишь хэш ключа, самого пароля в исходнике нет.
+     Включить режим:
+        • открыть сайт со ссылкой  ?mod=КЛЮЧ   (ключ сразу убирается из адреса)
+        • или в консоли браузера:  albumMod('КЛЮЧ')
+     Выключить: albumMod(false) или кнопка «Выйти» в альбоме.
+     Пока режим включён — у каждой росписи появляется кнопка «Удалить»,
+     у обычных посетителей её нет вообще.
+     ===================================================================== */
+  const MOD_KEY_HASH = 'd68dd61297169b90';
+  const MOD_PARAM = 'mod';
+  const MOD_STORE = 'amazingSky2026.mod';
+  let modActive = false;
+
+  function modHash(str){
+    const src = 'amazing-sky::' + String(str);
+    let a = 0x811c9dc5;                 /* FNV-1a */
+    let b = (0x01000193 ^ 0x9e3779b9) >>> 0;
+    for (let i = 0; i < src.length; i++){
+      const c = src.charCodeAt(i);
+      a = Math.imul(a ^ c, 16777619) >>> 0;
+      b = Math.imul(b ^ (c + i), 2246822519) >>> 0;
+    }
+    return ('00000000' + a.toString(16)).slice(-8) + ('00000000' + b.toString(16)).slice(-8);
+  }
+
+  function setMod(on){
+    modActive = !!on;
+    document.body.classList.toggle('mod-on', modActive);
+    try {
+      if (modActive) localStorage.setItem(MOD_STORE, MOD_KEY_HASH);
+      else localStorage.removeItem(MOD_STORE);
+    } catch (e){}
+    nbRenderList();
+  }
+
+  function modTryKey(key){
+    if (!key) return false;
+    if (modHash(key) === MOD_KEY_HASH){ setMod(true); return true; }
+    return false;
+  }
+
+  function modBoot(){
+    try {
+      const params = new URLSearchParams(location.search);
+      const key = params.get(MOD_PARAM) || '';
+      if (key && modTryKey(key)){
+        /* убираем ключ из адресной строки, чтобы он не остался в истории */
+        params.delete(MOD_PARAM);
+        const qs = params.toString();
+        try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || '')); } catch (e){}
+        return;
+      }
+      if (localStorage.getItem(MOD_STORE) === MOD_KEY_HASH) setMod(true);
+    } catch (e){}
+  }
+
+  /* доступ из консоли: albumMod('ключ') / albumMod(false) */
+  window.albumMod = function(key){
+    if (key === false){ setMod(false); return 'модерация выключена'; }
+    if (!key) return modActive ? 'модерация включена' : 'введите ключ: albumMod("…")';
+    return modTryKey(String(key)) ? 'модерация включена ✔' : 'ключ не подошёл';
+  };
+
+  /* =====================================================================
+     ХРАНИЛИЩЕ РОСПИСЕЙ: общий бэкенд или localStorage
+     ===================================================================== */
+  const AlbumStore = (function(){
+    const LOCAL = 'amazingSky2026.signatures';
+    const state = { mode: 'local', lastError: '' };
+
+    function provider(){ return String(ALBUM_SYNC.provider || 'local').toLowerCase(); }
+    function base(){ return String(ALBUM_SYNC.databaseURL || '').replace(/\/+$/, ''); }
+    function path(){ return String(ALBUM_SYNC.path || 'signatures').replace(/^\/+/, ''); }
+    function endpoint(){ return String(ALBUM_SYNC.endpoint || ''); }
+
+    function shared(){
+      const p = provider();
+      if (p === 'firebase') return !!base();
+      if (p === 'rest') return !!endpoint();
+      return false;
+    }
+
+    function norm(list){
+      if (!list) return [];
+      const arr = Array.isArray(list) ? list
+        : Object.keys(list).map(function(k){ const v = list[k] || {}; v.id = v.id || k; return v; });
+      return arr.filter(function(e){ return e && e.nick; }).map(function(e){
+        return {
+          id: e.id != null ? String(e.id) : '',
+          nick: String(e.nick || '').slice(0, 40),
+          wish: String(e.wish || '').slice(0, 400),
+          sig: typeof e.sig === 'string' ? e.sig : '',
+          at: Number(e.at) || Date.now()
+        };
+      }).sort(function(a, b){ return a.at - b.at; });
+    }
+
+    function localRead(){
+      try { return norm(JSON.parse(localStorage.getItem(LOCAL) || '[]')); } catch (e){ return []; }
+    }
+    function localWrite(entries){
+      try { localStorage.setItem(LOCAL, JSON.stringify(entries.slice(-60))); return true; }
+      catch (e){
+        try { localStorage.setItem(LOCAL, JSON.stringify(entries.slice(-12))); } catch (e2){}
+        return false;
+      }
+    }
+
+    function req(url, opts){
+      return fetch(url, opts || {}).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const ct = (r.headers.get('content-type') || '').toLowerCase();
+        if (ct.indexOf('json') >= 0) return r.json();
+        const txt = r.text();
+        return txt.then(function(t){ try { return JSON.parse(t); } catch (e){ return t; } });
+      });
+    }
+
+    function list(){
+      if (!shared()){ state.mode = 'local'; return Promise.resolve(localRead()); }
+      state.mode = 'shared';
+      const url = provider() === 'firebase' ? base() + '/' + path() + '.json' : endpoint();
+      return req(url, { cache: 'no-store' }).then(function(data){
+        const entries = norm(data);
+        localWrite(entries);           /* кэш на случай оффлайна */
+        state.mode = 'shared';
+        return entries;
+      }).catch(function(err){
+        state.mode = 'offline';
+        state.lastError = String((err && err.message) || err);
+        return localRead();
+      });
+    }
+
+    function add(entry){
+      const payload = { nick: entry.nick, wish: entry.wish, sig: entry.sig, at: entry.at || Date.now() };
+      const tmpId = 'l' + payload.at + Math.random().toString(36).slice(2, 7);
+      if (!shared()){
+        payload.id = tmpId;
+        const all = localRead(); all.push(payload); localWrite(all);
+        state.mode = 'local';
+        return Promise.resolve(payload);
+      }
+      const url = provider() === 'firebase' ? base() + '/' + path() + '.json' : endpoint();
+      return req(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        payload.id = (res && (res.name || res.id)) ? String(res.name || res.id) : tmpId;
+        const all = localRead(); all.push(payload); localWrite(all);
+        state.mode = 'shared';
+        return payload;
+      }).catch(function(err){
+        state.mode = 'offline';
+        state.lastError = String((err && err.message) || err);
+        payload.id = tmpId;
+        const all = localRead(); all.push(payload); localWrite(all);
+        return payload;
+      });
+    }
+
+    function remove(id){
+      if (!id) return Promise.resolve(false);
+      const dropLocal = function(){
+        localWrite(localRead().filter(function(e){ return String(e.id) !== String(id); }));
+      };
+      if (!shared() || String(id).charAt(0) === 'l'){ dropLocal(); return Promise.resolve(true); }
+      const url = provider() === 'firebase'
+        ? base() + '/' + path() + '/' + encodeURIComponent(id) + '.json'
+        : endpoint() + (endpoint().indexOf('?') >= 0 ? '&' : '?') + 'id=' + encodeURIComponent(id);
+      return req(url, { method: 'DELETE' }).then(function(){ dropLocal(); return true; })
+        .catch(function(err){ state.lastError = String((err && err.message) || err); return false; });
+    }
+
+    return { list: list, add: add, remove: remove, shared: shared, state: state, mode: function(){ return state.mode; } };
   })();
 
   /* ===================== БЛОКНОТ-АЛЬБОМ ===================== */
   const NB_KEY = 'amazingSky2026.signatures';
-  const nbState = { isOpen: false, idx: 0, pages: [], drawing: false, dirty: false, entries: [], ready: false };
+  const nbState = {
+    isOpen: false, idx: 0, pages: [], drawing: false, dirty: false,
+    entries: [], busy: false, poll: null, canvasBound: false
+  };
 
   function nbEl(id){ return document.getElementById(id); }
-
-  function nbLoad(){
-    try {
-      const raw = localStorage.getItem(NB_KEY);
-      nbState.entries = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(nbState.entries)) nbState.entries = [];
-    } catch (e){ nbState.entries = []; }
-  }
-
-  function nbPersist(){
-    try {
-      localStorage.setItem(NB_KEY, JSON.stringify(nbState.entries));
-      return true;
-    } catch (e){
-      /* переполнение — оставляем последние 12 записей */
-      nbState.entries = nbState.entries.slice(-12);
-      try { localStorage.setItem(NB_KEY, JSON.stringify(nbState.entries)); } catch (e2){}
-      return false;
-    }
-  }
 
   function nbEsc(s){
     return String(s).replace(/[&<>"']/g, function(c){
       return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
     });
+  }
+
+  function nbUpdateSync(){
+    const el = nbEl('nbSync'), txt = nbEl('nbSyncText');
+    if (!el || !txt) return;
+    el.classList.remove('is-shared', 'is-local', 'is-error');
+    const mode = AlbumStore.mode();
+    if (mode === 'shared'){
+      el.classList.add('is-shared');
+      txt.textContent = 'общий альбом · росписи видят все';
+    } else if (mode === 'offline'){
+      el.classList.add('is-error');
+      txt.textContent = 'нет связи с общим альбомом · показаны сохранённые';
+    } else {
+      el.classList.add('is-local');
+      txt.textContent = 'локально в этом браузере · подключите ALBUM_SYNC, чтобы видели все';
+    }
   }
 
   function nbRenderList(){
@@ -3888,22 +4389,49 @@ body.opened .fab{transform:none;opacity:1}
     }
     if (empty) empty.style.display = 'none';
     if (intro) intro.textContent = 'В альбоме ' + nbState.entries.length + ' роспис' +
-      (nbState.entries.length === 1 ? 'ь' : (nbState.entries.length < 5 ? 'и' : 'ей') ) + '. Спасибо каждому!';
+      (nbState.entries.length === 1 ? 'ь' : (nbState.entries.length < 5 ? 'и' : 'ей')) + '. Спасибо каждому!';
     list.innerHTML = nbState.entries.slice().reverse().map(function(en){
       let d = '';
       try { d = new Date(en.at).toLocaleDateString('ru-RU'); } catch (e){ d = ''; }
-      return '<li>' +
+      const id = nbEsc(en.id || '');
+      return '<li data-id="' + id + '">' +
         '<span class="hb" aria-hidden="true">❤</span>' +
         '<div>' +
           '<span class="who">' + nbEsc(en.nick) + '</span>' +
           (d ? '<span class="when">' + d + '</span>' : '') +
           (en.wish ? '<p class="wish">' + nbEsc(en.wish) + '</p>' : '') +
           (en.sig ? '<img src="' + en.sig + '" alt="Роспись ' + nbEsc(en.nick) + '">' : '') +
+          (modActive ? '<button class="nb-del" type="button" data-del="' + id + '">🗑 Удалить</button>' : '') +
         '</div></li>';
     }).join('');
   }
 
-  /* --- холст для росписи --- */
+  /* подтягиваем общий список (тихо, без мигания) */
+  function albumRefresh(){
+    if (nbState.busy) return Promise.resolve();
+    nbState.busy = true;
+    return AlbumStore.list().then(function(entries){
+      nbState.entries = entries;
+      nbState.busy = false;
+      nbUpdateSync();
+      nbRenderList();
+    }).catch(function(){
+      nbState.busy = false;
+      nbUpdateSync();
+    });
+  }
+
+  function albumStartPolling(){
+    albumStopPolling();
+    const ms = Math.max(4000, Number(ALBUM_SYNC.pollMs) || 12000);
+    nbState.poll = setInterval(function(){
+      if (nbState.isOpen && !document.hidden) albumRefresh();
+    }, ms);
+  }
+  function albumStopPolling(){
+    if (nbState.poll){ clearInterval(nbState.poll); nbState.poll = null; }
+  }
+
   function nbCanvasSetup(){
     const c = nbEl('nbCanvas');
     if (!c) return;
@@ -4022,18 +4550,23 @@ body.opened .fab{transform:none;opacity:1}
     if (book) book.classList.remove('open');
     nbState.pages.forEach(function(p, i){ p.classList.toggle('is-active', i === 0); });
     nbUpdateNav();
+    nbUpdateSync();
     nbRenderList();
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setTimeout(nbOpenCover, 620);
     setTimeout(function(){ nbCanvasSetup(); nbInitCanvas(); }, 900);
+    /* общий альбом: свежие росписи при открытии + автообновление */
+    albumRefresh();
+    albumStartPolling();
   }
 
   function closeNotebook(){
     const modal = nbEl('nbModal');
     if (!modal || !nbState.isOpen) return;
     nbState.isOpen = false;
+    albumStopPolling();
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden', 'true');
     if (!vm.isOpen) document.body.style.overflow = '';
@@ -4041,28 +4574,49 @@ body.opened .fab{transform:none;opacity:1}
 
   function nbSave(e){
     if (e) e.preventDefault();
-    const nick = (nbEl('nbNick') || {}).value || '';
-    const wish = (nbEl('nbWish') || {}).value || '';
+    const nickEl = nbEl('nbNick');
+    const wishEl = nbEl('nbWish');
+    const nick = (nickEl || {}).value || '';
+    const wish = (wishEl || {}).value || '';
     const msg = nbEl('nbMsg');
     const clean = nick.trim();
     if (!clean){
       if (msg){ msg.style.color = '#b3223b'; msg.textContent = 'Напишите ник — без него роспись не засчитается 🙂'; }
-      nbEl('nbNick').focus();
+      if (nickEl) nickEl.focus();
       return;
     }
     const c = nbEl('nbCanvas');
     const sig = nbState.dirty && c ? c.toDataURL('image/png') : '';
-    nbState.entries.push({ nick: clean, wish: wish.trim(), sig: sig, at: Date.now() });
-    const ok = nbPersist();
+    const at = Date.now();
+
+    /* сразу показываем роспись в списке, потом синхронизируем */
+    const entry = { id: 'tmp' + at, nick: clean, wish: wish.trim(), sig: sig, at: at };
+    nbState.entries.push(entry);
     nbRenderList();
-    if (msg){
-      msg.style.color = ok ? '#1d7a4e' : '#a8792a';
-      msg.textContent = ok
-        ? 'Роспись сохранена — теперь вы в альбоме ❤'
-        : 'Записей стало слишком много: сохранили последние 12. Роспись добавлена ❤';
-    }
-    nbEl('nbNick').value = '';
-    nbEl('nbWish').value = '';
+    if (msg){ msg.style.color = '#a8792a'; msg.textContent = 'Сохраняем роспись…'; }
+
+    AlbumStore.add({ nick: clean, wish: wish.trim(), sig: sig, at: at }).then(function(saved){
+      const idx = nbState.entries.indexOf(entry);
+      if (idx >= 0 && saved && saved.id) nbState.entries[idx].id = saved.id;
+      nbUpdateSync();
+      nbRenderList();
+      const mode = AlbumStore.mode();
+      if (msg){
+        if (mode === 'shared'){
+          msg.style.color = '#1d7a4e';
+          msg.textContent = 'Роспись сохранена — её увидят все ❤';
+        } else if (mode === 'offline'){
+          msg.style.color = '#a8792a';
+          msg.textContent = 'Нет связи с общим альбомом — сохранили в этом браузере.';
+        } else {
+          msg.style.color = '#1d7a4e';
+          msg.textContent = 'Роспись сохранена в этом браузере ❤';
+        }
+      }
+    });
+
+    if (nickEl) nickEl.value = '';
+    if (wishEl) wishEl.value = '';
     nbClearSig();
     setTimeout(function(){ nbGoTo(3); }, 650);
   }
@@ -4071,8 +4625,13 @@ body.opened .fab{transform:none;opacity:1}
     const modal = nbEl('nbModal');
     if (!modal) return;
     nbState.pages = Array.prototype.slice.call(modal.querySelectorAll('.nb-page'));
-    nbLoad();
+
+    /* локальный кэш читаем сразу, общий — подтягиваем асинхронно */
+    try { nbState.entries = JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (e){ nbState.entries = []; }
+    if (!Array.isArray(nbState.entries)) nbState.entries = [];
+    nbUpdateSync();
     nbRenderList();
+    modBoot();
 
     const finish = nbEl('finishBtn');
     if (finish) finish.addEventListener('click', openNotebook);
@@ -4097,6 +4656,29 @@ body.opened .fab{transform:none;opacity:1}
     const clearBtn = nbEl('nbClearSig');
     if (clearBtn) clearBtn.addEventListener('click', function(e){ e.preventDefault(); nbClearSig(); });
 
+    /* удаление росписей — только в режиме модерации */
+    const list = nbEl('nbSigned');
+    if (list){
+      list.addEventListener('click', function(e){
+        const btn = e.target.closest ? e.target.closest('[data-del]') : null;
+        if (!btn || !modActive) return;
+        e.preventDefault();
+        const id = btn.getAttribute('data-del');
+        btn.disabled = true;
+        btn.textContent = 'Удаляем…';
+        AlbumStore.remove(id).then(function(ok){
+          if (ok){
+            nbState.entries = nbState.entries.filter(function(en){ return String(en.id) !== String(id); });
+          }
+          nbRenderList();
+          nbUpdateSync();
+        });
+      });
+    }
+
+    const modExit = nbEl('nbModExit');
+    if (modExit) modExit.addEventListener('click', function(){ setMod(false); });
+
     nbUpdateNav();
 
     window.addEventListener('resize', function(){
@@ -4116,6 +4698,11 @@ body.opened .fab{transform:none;opacity:1}
     if (!typing && (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь')){
       e.preventDefault();
       Music.toggle();
+    }
+    /* клавиатура для гномика */
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest){
+      const g = e.target.closest('.gnome');
+      if (g){ e.preventDefault(); showTip(g); }
     }
   });
 
@@ -4137,7 +4724,7 @@ body.opened .fab{transform:none;opacity:1}
   renderAdmins();
   buildTree();
   initVideo();
-  Music.init();
+  Music.init(function(){ return vm.isOpen; });
   initNotebook();
   buildGlobeSnow();
   buildGarlands();
@@ -4156,7 +4743,7 @@ body.opened .fab{transform:none;opacity:1}
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a710ebed29bf9932',t:'MTc5ODQ2NDY0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a710ebed29bf9932',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7118c371a652767',t:'MTc5ODQ3MTIxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7118c371a652767',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
 
 
