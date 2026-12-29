@@ -9,6 +9,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+/* Рукописный шрифт Marck Script (OFL) вшит в файл — работает без интернета */
+@font-face{
+  font-family:'Marck Script';font-style:normal;font-weight:400;font-display:swap;
+  src:url(data:font/woff2;base64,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) format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Marck Script';font-style:normal;font-weight:400;font-display:swap;
+  src:url(data:font/woff2;base64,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) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 /* ============ БАЗА ============ */
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -1129,16 +1141,11 @@ body.opened .fab{transform:none;opacity:1}
 
 .nb-page{
   position:absolute;inset:0;overflow:auto;padding:clamp(18px,3vw,38px);
-  opacity:0;pointer-events:none;transform:translateX(8%) rotateY(-4deg);transform-origin:left center;
-  transition:opacity .5s ease,transform .55s cubic-bezier(.16,.84,.32,1);
+  opacity:0;pointer-events:none;
   color:#4a3a26;
   -webkit-overflow-scrolling:touch;
 }
-.nb-page.is-active{opacity:1;pointer-events:auto;transform:none}
-.nb-page.enter-right{opacity:0;transform:translateX(16%) rotateY(-7deg)}
-.nb-page.enter-left{opacity:0;transform:translateX(-16%) rotateY(7deg)}
-.nb-page.leave-left{opacity:0;transform:translateX(-16%) rotateY(7deg)}
-.nb-page.leave-right{opacity:0;transform:translateX(16%) rotateY(-7deg)}
+.nb-page.is-active{opacity:1;pointer-events:auto}
 
 .nb-eyebrow{
   display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
@@ -1448,6 +1455,269 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
 @media (prefers-reduced-motion:reduce){
   .gnome-bob,.gnome-cap,.gnome-lamp{animation:none}
 }
+
+/* ==================================================================
+   ПЕРЕЛИСТЫВАНИЕ СТРАНИЦ (настоящий 3D-поворот листа вокруг корешка)
+   ================================================================== */
+.nb-page{
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform,opacity;
+}
+.nb-page.is-active{z-index:3}
+/* у переворачиваемого листа своя бумага — он перекрывает следующую страницу */
+.nb-page.flip-fwd,.nb-page.flip-back{
+  z-index:7;
+  background:
+    repeating-linear-gradient(180deg,rgba(120,90,50,.055) 0 1px,transparent 1px 30px),
+    linear-gradient(160deg,#fbf3e2 0%,#f6ead4 45%,#efdfc4 100%);
+  box-shadow:0 18px 40px rgba(80,50,10,.28),-6px 0 26px rgba(80,50,10,.18);
+}
+.nb-page.flip-fwd{animation:nbTurnFwd .74s cubic-bezier(.45,.03,.28,1) both}
+.nb-page.flip-back{animation:nbTurnBack .74s cubic-bezier(.45,.03,.28,1) both}
+@keyframes nbTurnFwd{
+  0%{opacity:1;transform:rotateY(0deg) translateZ(1px)}
+  44%{opacity:1;transform:rotateY(-74deg) translateZ(1px)}
+  50%{opacity:0;transform:rotateY(-86deg) translateZ(1px)}
+  100%{opacity:0;transform:rotateY(-176deg) translateZ(1px)}
+}
+@keyframes nbTurnBack{
+  0%{opacity:1;transform:rotateY(0deg) translateZ(1px)}
+  44%{opacity:1;transform:rotateY(74deg) translateZ(1px)}
+  50%{opacity:0;transform:rotateY(86deg) translateZ(1px)}
+  100%{opacity:0;transform:rotateY(176deg) translateZ(1px)}
+}
+.nb-flip.run{animation:nbFlip .72s ease-in-out}
+@media (prefers-reduced-motion: reduce){
+  .nb-page.flip-fwd,.nb-page.flip-back{animation:nbPageFade .28s ease both}
+  @keyframes nbPageFade{from{opacity:1}to{opacity:0}}
+  .nb-flip.run{animation:nbPageFade .28s ease both}
+}
+
+/* ==================================================================
+   АЛЬБОМ: «КАПСУЛА 2027», МИНИ-АРХИВ, ФИНАЛ, ОБОРОТ С ПЕЧАТЬЮ
+   ================================================================== */
+.nb-note{margin:12px 0 0;font-size:12px;line-height:1.6;color:#8a6a3a}
+
+/* --- капсула 2027 --- */
+.nb-capsule-q{
+  margin:16px 0 0;padding:14px 18px;border-radius:14px;max-width:620px;
+  font-family:var(--font-script);font-size:clamp(19px,3.4vw,26px);line-height:1.32;color:#8a1f2f;
+  background:rgba(200,36,66,.07);border:1px dashed rgba(200,36,66,.35);
+  box-shadow:inset 0 0 22px rgba(200,36,66,.05);
+}
+.nb-capsule-list{display:grid;gap:16px;margin-top:18px;max-width:620px}
+.nb-capsule-item{display:flex;align-items:flex-end;gap:12px}
+.cap-nick{
+  flex:0 0 auto;font-family:var(--font-script);font-size:clamp(17px,3vw,22px);line-height:1;
+  color:#a8792a;white-space:nowrap;
+}
+.cap-line{
+  flex:1 1 auto;min-width:40px;height:20px;border-bottom:1.6px dotted rgba(140,100,50,.55);
+}
+
+/* --- мини-архив значков --- */
+.nb-archive{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px;
+  margin-top:18px;max-width:724px;padding:12px 4px 4px;
+}
+.nb-tile{
+  position:relative;margin:0;padding:12px 9px 9px;border-radius:10px;background:#fffdf6;overflow:hidden;
+  transform:rotate(var(--rot,-1.5deg));
+  box-shadow:0 6px 16px rgba(90,60,20,.16),0 0 0 1px rgba(140,100,50,.14);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.nb-tile::before{
+  content:"";position:absolute;left:50%;top:-6px;width:40px;height:12px;border-radius:2px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:linear-gradient(180deg,rgba(255,231,160,.85),rgba(246,214,128,.7));
+  box-shadow:0 1px 2px rgba(120,90,30,.2);
+}
+.nb-tile:hover{transform:rotate(0deg) translateY(-4px) scale(1.035);box-shadow:0 14px 28px rgba(90,60,20,.24),0 0 0 1px rgba(140,100,50,.2);z-index:2}
+.tile-art{display:block;text-align:center;font-size:30px;line-height:1.1;filter:drop-shadow(0 3px 6px rgba(120,80,20,.22))}
+.nb-tile figcaption{
+  margin-top:7px;font-size:10.5px;line-height:1.38;text-align:center;color:#6b5738;font-weight:700;
+  overflow-wrap:anywhere;word-break:break-word;hyphens:auto;
+}
+
+/* --- финальная страница --- */
+.nb-page--final .nb-title--big{font-size:clamp(30px,6.6vw,58px);line-height:1.02}
+.nb-finallead{margin:2px 0 0;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#8a6a3a}
+.nb-signrow{display:flex;flex-wrap:wrap;gap:2px 30px;margin-top:14px;max-width:640px}
+.nb-signname{
+  display:inline-block;font-family:var(--font-script);font-size:clamp(23px,4.6vw,36px);line-height:1.45;
+  color:#8a1f2f;transform:rotate(var(--rot,-2deg));
+  text-shadow:0 1px 0 rgba(255,255,255,.55),0 0 18px rgba(200,36,66,.12);
+}
+.nb-signname:nth-child(even){color:#a8792a}
+.nb-hearts{margin-top:22px;font-size:15px;letter-spacing:.4em;opacity:.7}
+
+/* --- оборот: штамп «открыть через год» --- */
+.nb-page--back{padding-bottom:clamp(24px,5vw,44px)}
+.nb-stamp{
+  width:clamp(140px,26vw,190px);margin:14px 0 4px;color:#b3223b;opacity:.86;
+  transform:rotate(-11deg);transform-origin:left top;
+  filter:blur(.25px) drop-shadow(0 2px 5px rgba(179,34,59,.22));
+  animation:nbStampIn .9s cubic-bezier(.2,.9,.3,1.3) both;
+}
+@keyframes nbStampIn{from{opacity:0;transform:rotate(-26deg) scale(.72)}to{opacity:.86;transform:rotate(-11deg) scale(1)}}
+.nb-stamp svg{width:100%;height:auto}
+.nb-backnames{
+  display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px;
+  font-family:var(--font-script);font-size:clamp(17px,3.2vw,24px);color:#a8792a;
+}
+.nb-backnames span{white-space:nowrap}
+
+@media (max-width:560px){
+  .nb-archive{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:8px 2px 2px;margin-top:12px}
+  .nb-page[data-page="5"] .nb-text{margin-top:10px;font-size:12.5px;line-height:1.6}
+  .nb-tile{padding:9px 6px 7px;border-radius:8px}
+  .tile-art{font-size:23px}
+  .nb-tile figcaption{font-size:9.5px;line-height:1.3;margin-top:5px}
+  .nb-signrow{gap:0 18px}
+  .nb-capsule-q{font-size:16.5px;padding:12px 14px;line-height:1.36}
+  .nb-capsule-list{gap:12px;margin-top:14px}
+  .cap-nick{font-size:14.5px}
+  .cap-line{height:16px}
+}
+
+
+/* ============ ПОСТ-СТАТИСТИКА 2026 ============ */
+.post-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px;padding:16px 20px 6px}
+.post-kpi-item{
+  padding:14px 16px 13px;border-radius:14px;
+  background:rgba(255,255,255,.045);border:1px solid var(--stroke-soft);
+}
+.pk-label{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pk-val{display:block;margin-top:8px;font-size:clamp(21px,3.2vw,27px);font-weight:900;line-height:1.05;color:var(--c,var(--ice))}
+.pk-val i{font-style:normal;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.pk-foot{display:block;margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.post-table{min-width:680px}
+.col-hours{display:none}
+@media (min-width:1024px){ .col-hours{display:table-cell} }
+@media (max-width:560px){
+  .post-kpi{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 14px 4px;gap:10px}
+  .post-kpi-item{padding:12px 12px 11px}
+  .pk-val{font-size:19px}
+  .pk-foot{font-size:10.5px}
+}
+
+
+/* на узких экранах селект сортировки не должен вылезать за карточку */
+@media (max-width:430px){
+  .select-wrap{display:flex;width:100%}
+  .select-wrap select{width:100%;min-width:0;font-size:12px;padding:9px 34px 9px 14px}
+  .card-head{padding:14px 14px}
+  .card-title{font-size:13px}
+}
+
+/* компактнее на невысоких окнах: страницы альбома должны влезать без прокрутки */
+.nb-form{gap:10px;margin-top:14px}
+.nb-page[data-page="2"]{padding-bottom:clamp(12px,2.2vw,22px)}
+@media (max-height:880px){
+  .nb-page[data-page="2"] .nb-text{margin-top:10px;line-height:1.65}
+  .nb-page[data-page="2"] .nb-title{font-size:clamp(24px,4.6vw,38px)}
+  .nb-archive{gap:11px;margin-top:14px}
+  .tile-art{font-size:26px}
+  .nb-tile figcaption{font-size:10px;line-height:1.32}
+}
+
+/* очень невысокие окна (ноутбуки 768–820 px): ещё плотнее */
+@media (max-height:820px){
+  .nb-page{padding-top:clamp(14px,2vw,26px);padding-bottom:clamp(12px,2vw,20px)}
+  .nb-page .nb-title{font-size:clamp(23px,4.2vw,36px)}
+  .nb-page .nb-text{margin-top:10px;line-height:1.62}
+  .nb-page[data-page="2"] .nb-field textarea{min-height:62px}
+  .nb-page[data-page="2"] .nb-sig-wrap canvas{height:88px}
+  .nb-archive{gap:9px;margin-top:12px}
+  .nb-tile{padding:9px 7px 7px}
+  .tile-art{font-size:23px}
+  .nb-tile figcaption{font-size:9.5px;line-height:1.3;margin-top:4px}
+  .nb-capsule-q{padding:11px 14px;margin-top:12px}
+  .nb-capsule-list{gap:11px;margin-top:14px}
+  .nb-note{margin-top:10px}
+}
+
+/* ===== статистика отчётов: три плитки ===== */
+.post-kpi--3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.post-table{min-width:540px!important}
+@media (max-width:560px){
+  .post-kpi--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .post-kpi--3 .post-kpi-item:last-child{grid-column:1 / -1}
+}
+
+/* ===== капсула 2027: форма ответа ===== */
+.nb-capsule-form{margin-top:14px;max-width:620px;display:grid;gap:8px}
+.cap-label{font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8a6a3a}
+.nb-capsule-form textarea{
+  font-family:inherit;font-size:13px;color:#3f3120;padding:10px 14px;border-radius:12px;
+  border:1px solid rgba(140,100,50,.35);background:rgba(255,255,255,.62);outline:none;
+  resize:vertical;min-height:64px;line-height:1.55;transition:border-color .2s ease,box-shadow .2s ease;
+}
+.nb-capsule-form textarea:focus{border-color:rgba(179,34,59,.5);box-shadow:0 0 0 3px rgba(179,34,59,.08)}
+.cap-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px}
+.cap-msg{font-size:11.5px;font-weight:700;color:#1d7a4e}
+.cap-list{display:grid;gap:8px;margin-top:12px;max-height:128px;overflow-y:auto;padding-right:4px}
+.cap-list:empty{margin-top:0}
+.cap-item{
+  position:relative;padding:10px 40px 9px 14px;border-radius:12px;
+  background:rgba(168,121,42,.09);border:1px solid rgba(168,121,42,.26);
+}
+.cap-answer{
+  margin:0;font-family:var(--font-script);font-size:clamp(16px,2.8vw,21px);line-height:1.34;
+  color:#8a1f2f;overflow-wrap:anywhere;
+}
+.cap-meta{margin-top:3px;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a8792a}
+.cap-del{
+  position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(179,34,59,.4);background:rgba(255,255,255,.7);color:#b3223b;
+  font-size:14px;line-height:1;display:grid;place-items:center;font-family:inherit;
+}
+.cap-del:hover{background:#b3223b;color:#fff}
+
+/* ===== мини-архив: свои фото ===== */
+.nb-tile--photo{padding:8px 8px 6px}
+.tile-photo{
+  display:block;width:100%;height:82px;object-fit:cover;border-radius:7px;background:#e6dac4;
+}
+.nb-tile--photo figcaption{font-size:9.5px;color:#8a6a3a;letter-spacing:.04em}
+.tile-del{
+  position:absolute;right:3px;top:3px;z-index:3;width:20px;height:20px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(179,34,59,.92);color:#fff;font-size:14px;line-height:1;display:grid;place-items:center;
+  font-family:inherit;box-shadow:0 2px 6px rgba(80,20,30,.32);
+}
+.tile-del:hover{background:#8a1f2f}
+.nb-tile--add{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  background:rgba(255,255,255,.55);border:1.6px dashed rgba(140,100,50,.5);
+  box-shadow:none;min-height:104px;text-align:center;
+}
+.nb-tile--add .tile-art{font-size:24px;opacity:.85}
+.nb-tile--add:hover{transform:rotate(0) translateY(-3px);border-color:rgba(179,34,59,.6);background:rgba(255,255,255,.82)}
+.nb-tile--add:focus-within{outline:2px solid rgba(179,34,59,.5);outline-offset:2px}
+.arch-msg{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:#6b5738;font-weight:700}
+
+/* на телефонах даём альбому больше высоты: капсула и фото-архив влезают целиком */
+@media (max-width:560px){
+  .nb-book{height:min(84vh,700px)}
+  .nb-modal{padding:10px}
+}
+@media (max-width:560px) and (max-height:640px){
+  .nb-book{height:min(78vh,520px)}
+}
+
+/* компактнее на самых узких экранах */
+@media (max-width:420px){
+  .nb-page[data-page="4"] .nb-text{margin-top:8px;font-size:12px;line-height:1.52}
+  .nb-page[data-page="4"] .nb-capsule-q{font-size:15px;padding:10px 12px;margin-top:10px}
+  .nb-page[data-page="4"] .nb-capsule-form{margin-top:9px;gap:6px}
+  .nb-page[data-page="4"] .nb-capsule-form textarea{min-height:50px;font-size:12.5px;padding:9px 12px}
+  .nb-page[data-page="4"] .cap-list{max-height:92px;margin-top:9px}
+  .nb-page[data-page="4"] .nb-divider{margin:12px 0}
+  .nb-page[data-page="4"] .nb-note{font-size:11px;margin-top:8px}
+}
 </style>
 </head>
 <body data-tab="helpers">
@@ -1596,6 +1866,47 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
       </article>
     </div>
 
+
+    <!-- ===== СТАТИСТИКА ОТЧЁТОВ ЗА 2026 ГОД ===== -->
+    <div class="card glass" style="margin-top:16px">
+      <div class="card-head">
+        <div class="card-title"><span class="ico" aria-hidden="true">🗒️</span> Статистика отчётов за 2026 год</div>
+        <span class="card-sub">топ-10 по минутам поста · правьте цифры в блоке postTop</span>
+      </div>
+      <div class="post-kpi post-kpi--3">
+        <div class="post-kpi-item" style="--c:var(--ice)">
+          <span class="pk-label">Минуты поста</span>
+          <b class="pk-val">33 841 <i>мин</i></b>
+          <span class="pk-foot">Это 564 ч 1 мин</span>
+        </div>
+        <div class="post-kpi-item" style="--c:var(--gold)">
+          <span class="pk-label">Сменено никнеймов</span>
+          <b class="pk-val">1 474</b>
+          <span class="pk-foot">NonRP никнеймы</span>
+        </div>
+        <div class="post-kpi-item" style="--c:var(--pine)">
+          <span class="pk-label">Отчётов / хелперов</span>
+          <b class="pk-val">149</b>
+          <span class="pk-foot">Уникальных хелперов: 65</span>
+        </div>
+      </div>
+      <div class="table-scroll" style="max-height:none">
+        <table class="post-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Никнейм</th>
+              <th>Отчётов</th>
+              <th>Минуты поста</th>
+              <th class="col-hours">Часы</th>
+              <th>Никнеймы</th>
+            </tr>
+          </thead>
+          <tbody id="postTopBody"></tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="feat-grid">
       <article class="feat glass" style="--c:var(--pine)">
         <div class="feat-body">
@@ -1691,7 +2002,7 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
       </article>
       <article class="kpi glass" style="--c:var(--gold)">
         <span class="kpi-label">Лучший следящий 2026</span>
-        <span class="kpi-value" style="font-size:clamp(22px,3.2vw,28px)">Danim_Graf</span>
+        <span class="kpi-value" style="font-size:clamp(16px,4.4vw,28px)">Danim_Graf</span>
         <span class="kpi-foot">Повысил(а): 12 из 20 (60%)</span>
       </article>
     </div>
@@ -2006,7 +2317,9 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
             строчками статистики, а людьми. <b>111</b> хелперов на ёлке, <b>24</b> следящих,
             пятеро руководителей — и каждый из вас держал этот сервер тёплым.</p>
           <p class="nb-text">Листайте страницы: на второй — год в цифрах, на третьей — место для вашей
-            росписи. Оставьте ник и пару слов — и альбом станет общим.</p>
+            росписи, дальше «Капсула 2027», мини-архив года и финальная страница с подписями.</p>
+          <p class="nb-text"><b>Это персональный альбом.</b> Он живёт в вашем браузере и сохраняется
+            до следующего Нового года — до 31 декабря 2027-го.</p>
 
           <div class="nb-divider"></div>
           <div class="nb-sign">— с любовью, команда Amazing Sky</div>
@@ -2091,15 +2404,163 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
         <!-- СТРАНИЦА 4: СПИСОК -->
         <section class="nb-page" data-page="3">
           <span class="nb-eyebrow">❤️ альбом живой</span>
-          <h3 class="nb-title">Кто уже <span>расписался</span></h3>
-          <p class="nb-text" id="nbListIntro">Здесь появятся все, кто оставил свою роспись в этом альбоме.</p>
+          <h3 class="nb-title">Ваша оставленная <span>роспись</span> в альбоме</h3>
+          <p class="nb-text" id="nbListIntro">Здесь появится ваша роспись — альбом персональный, его видите только вы.</p>
           <div class="nb-modbar" id="nbModBar">
             <span>🛠 режим модерации</span>
             <button class="nb-modbtn" id="nbModExit" type="button">Выйти</button>
           </div>
-          <p class="nb-sync" id="nbSync"><span class="sync-dot"></span><span id="nbSyncText">…</span></p>
+          <p class="nb-sync is-local"><span class="sync-dot"></span><span id="nbSyncText">персональный альбом · хранится в этом браузере до 31.12.2027</span></p>
           <ol class="nb-signed" id="nbSigned"></ol>
           <p class="nb-empty" id="nbEmpty">Пока пусто — станьте первым, кто оставит сердечко на этой странице.</p>
+        </section>
+
+        <!-- СТРАНИЦА 5: КАПСУЛА 2027 -->
+        <section class="nb-page" data-page="4">
+          <svg class="nb-deco tr" viewBox="0 0 24 24" aria-hidden="true" style="color:#a8792a">
+            <path d="M12 21s-8-5.2-8-10.4A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3.6C20 15.8 12 21 12 21z" fill="currentColor" opacity=".6"/>
+          </svg>
+
+          <span class="nb-eyebrow">⏳ капсула 2027</span>
+          <h3 class="nb-title">Капсула <span>2027</span></h3>
+          <p class="nb-text">Один вопрос — и ваш ответ. Напишите его здесь, он сохранится в этом
+            альбоме до 31 декабря 2027 года — а потом откройте разворот снова и удивитесь, как много сбылось.</p>
+
+          <div class="nb-capsule-q">
+            «Какой один момент из 2026-го ты бы повторил, а что ждёшь от 2027-го?»
+          </div>
+
+          <form class="nb-capsule-form" id="capForm" autocomplete="off">
+            <label class="cap-label" for="capText">Ваш ответ в капсулу</label>
+            <textarea id="capText" maxlength="400" placeholder="Например: повторил бы ночной пост с командой…"></textarea>
+            <div class="cap-actions">
+              <button type="submit" class="nb-btn primary">Запечатать в капсулу</button>
+              <span class="cap-msg" id="capMsg" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="cap-list" id="capList"></div>
+
+          <div class="nb-divider"></div>
+          <p class="nb-note">📅 Открыть этот разворот 31 декабря 2027 года — вслух, вместе, с чаем.</p>
+        </section>
+
+        <!-- СТРАНИЦА 6: МИНИ-АРХИВ -->
+        <section class="nb-page" data-page="5">
+          <span class="nb-eyebrow">🧣 мини-архив года</span>
+          <h3 class="nb-title">Значки, скины <span>и образы</span></h3>
+          <p class="nb-text">Мелочи, по которым мы узнаём этот год, и ваши собственные кадры.
+            Нажмите «Прикрепить своё фото» — снимок останется в альбоме до 31 декабря 2027 года.</p>
+
+          <div class="nb-archive" id="nbArchive">
+            <figure class="nb-tile" style="--rot:-2.2deg">
+              <span class="tile-art" aria-hidden="true">🥇</span>
+              <figcaption>Значок хелпера года — Leo_Venikov, 30 дней до повышения</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:1.6deg">
+              <span class="tile-art" aria-hidden="true">🧊</span>
+              <figcaption>1 474 смены никнейма: NonRP — как зимний орнамент</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:-1.2deg">
+              <span class="tile-art" aria-hidden="true">🤖</span>
+              <figcaption>Аски через Gemini AI: 5 918 вопросов и 91 помощь</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:2.4deg">
+              <span class="tile-art" aria-hidden="true">⏱️</span>
+              <figcaption>Рекорд поста — 58 часов у Fernando_Foorsovsky</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:1.1deg">
+              <span class="tile-art" aria-hidden="true">⛄</span>
+              <figcaption>Снеговик-хранитель: первый снег на сервере</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:-2.6deg">
+              <span class="tile-art" aria-hidden="true">🎄</span>
+              <figcaption>Ёлка на 111 шаров — у каждого свой ник на ветке</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:2deg">
+              <span class="tile-art" aria-hidden="true">⭐</span>
+              <figcaption>Пять лучей звезды — пять имён внизу страницы</figcaption>
+            </figure>
+            <figure class="nb-tile" style="--rot:-1.6deg">
+              <span class="tile-art" aria-hidden="true">💌</span>
+              <figcaption>Конверт «Пожелания на 2027» — с сургучной печатью</figcaption>
+            </figure>
+            <div id="archUser" style="display:contents"></div>
+            <label class="nb-tile nb-tile--add" for="archFile">
+              <input id="archFile" type="file" accept="image/*" multiple hidden>
+              <span class="tile-art" aria-hidden="true">➕</span>
+              <figcaption>Прикрепить своё фото</figcaption>
+            </label>
+          </div>
+          <p class="arch-msg" id="archMsg" role="status" aria-live="polite"></p>
+
+          <div class="nb-divider"></div>
+          <div class="nb-sign">Всё это — про людей, а не про цифры</div>
+        </section>
+
+        <!-- СТРАНИЦА 7: ФИНАЛ -->
+        <section class="nb-page nb-page--final" data-page="6">
+          <svg class="nb-deco br" viewBox="0 0 76 84" aria-hidden="true">
+            <path d="M12 34 Q38 -4 64 34 L64 41 Q38 33 12 41 Z" fill="#c8243c"/>
+            <circle cx="67" cy="12" r="6" fill="#fff8e6"/>
+            <rect x="10" y="34" width="56" height="10" rx="5" fill="#fff8e6"/>
+            <circle cx="38" cy="56" r="16" fill="#ffe0c8"/>
+            <circle cx="32" cy="54" r="1.9" fill="#3b2a14"/><circle cx="44" cy="54" r="1.9" fill="#3b2a14"/>
+            <circle cx="38" cy="60" r="3.2" fill="#f08a90"/>
+            <path d="M19 60 Q38 84 57 60 Q38 72 19 60 Z" fill="#ffffff"/>
+          </svg>
+
+          <span class="nb-eyebrow">🎁 последняя страница</span>
+          <h3 class="nb-title nb-title--big">До встречи <span>в 2027 году!</span></h3>
+          <p class="nb-text">Спасибо за этот год: за ночные посты, за «сейчас всё решим», за новичков,
+            которых вывели в люди, и за тех, кто остался. Пусть следующий год начнётся с той же
+            тёплой команды — и с новых имён рядом.</p>
+
+          <div class="nb-divider"></div>
+          <div class="nb-finallead">С уважением и любовью, ваши руководители:</div>
+
+          <div class="nb-signrow">
+            <span class="nb-signname" style="--rot:-2.4deg">Danim_Graf</span>
+            <span class="nb-signname" style="--rot:1.8deg">Kave_Suvorova</span>
+            <span class="nb-signname" style="--rot:-1.4deg">David_Kirsanov</span>
+            <span class="nb-signname" style="--rot:2.2deg">Vladislav_Kirsanov</span>
+            <span class="nb-signname" style="--rot:-1.9deg">Alina_Kvyatovskaya</span>
+          </div>
+
+          <div class="nb-hearts" aria-hidden="true">❄️ ❤️ 🎄 ❤️ ❄️</div>
+        </section>
+
+        <!-- СТРАНИЦА 8: ОБОРОТ ФИНАЛЬНОЙ СТРАНИЦЫ -->
+        <section class="nb-page nb-page--back" data-page="7">
+          <span class="nb-eyebrow">📮 оборот альбома</span>
+          <h3 class="nb-title">Открыть <span>через год</span></h3>
+
+          <div class="nb-stamp" aria-label="Штамп: открыть через год, 31.12.2026">
+            <svg viewBox="0 0 160 160" aria-hidden="true">
+              <circle cx="80" cy="80" r="74" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 6" opacity=".85"/>
+              <circle cx="80" cy="80" r="62" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".65"/>
+              <path id="stampArcTop" d="M22 80 A58 58 0 0 1 138 80" fill="none"/>
+              <path id="stampArcBot" d="M22 80 A58 58 0 0 0 138 80" fill="none"/>
+              <text font-size="10" letter-spacing="2" fill="currentColor" font-family="Montserrat,sans-serif" font-weight="800">
+                <textPath href="#stampArcTop" startOffset="50%" text-anchor="middle">ОТКРЫТЬ ЧЕРЕЗ ГОД</textPath>
+              </text>
+              <text font-size="9" letter-spacing="1.6" fill="currentColor" font-family="Montserrat,sans-serif" font-weight="700">
+                <textPath href="#stampArcBot" startOffset="50%" text-anchor="middle">AMAZING SKY · ТОМ II</textPath>
+              </text>
+              <text x="80" y="78" text-anchor="middle" font-size="24" letter-spacing="1" fill="currentColor" font-family="Montserrat,sans-serif" font-weight="900">31.12</text>
+              <text x="80" y="100" text-anchor="middle" font-size="20" letter-spacing="1" fill="currentColor" font-family="Montserrat,sans-serif" font-weight="900">2026</text>
+            </svg>
+          </div>
+
+          <p class="nb-text">Этот том закрыт <b>31 декабря 2026 года</b>. Следующий начнётся
+            с тех же пяти имён внизу — и с тех, кто придёт им на смену.</p>
+
+          <div class="nb-divider"></div>
+          <div class="nb-backnames">
+            <span>Danim_Graf</span><span>Kave_Suvorova</span><span>David_Kirsanov</span>
+            <span>Vladislav_Kirsanov</span><span>Alina_Kvyatovskaya</span>
+          </div>
+          <p class="nb-note">🔒 Альбом персональный: всё, что вы вписали, хранится в этом браузере до 31 декабря 2027 года.</p>
         </section>
       </div>
 
@@ -2185,6 +2646,42 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     ? '<span class="pill green">Повышен</span>'
     : (s === 'Снят' ? '<span class="pill ruby">Снят</span>' : '<span class="pill gold">Ушёл по СЖ</span>');
   const termPill = t => '<span class="term">' + t + ' дн.</span>';
+
+
+  /* ===================== СТАТИСТИКА ОТЧЁТОВ ЗА 2026 ГОД =====================
+     Правьте цифры здесь: отчёты, минуты поста, никнеймы.
+     ========================================================================= */
+  const postTop = [
+    { n:'Fernando_Foorsovsky', rep:5,  min:3480, hours:'58 ч 0 мин',  nick:98 },
+    { n:'Katsu_Qwinsize',      rep:2,  min:2690, hours:'44 ч 50 мин', nick:66 },
+    { n:'Vladislav_Example',   rep:7,  min:2490, hours:'41 ч 30 мин', nick:6  },
+    { n:'Alexey_Kirov',        rep:10, min:2220, hours:'37 ч 0 мин',  nick:48 },
+    { n:'Oliviya_Mur',         rep:3,  min:1730, hours:'28 ч 50 мин', nick:32 },
+    { n:'Camelia_Prada',       rep:2,  min:1500, hours:'25 ч 0 мин',  nick:52 },
+    { n:'Rudolph_Smith',       rep:1,  min:1300, hours:'21 ч 40 мин', nick:40 },
+    { n:'Danill_Marchuk',      rep:3,  min:1170, hours:'19 ч 30 мин', nick:51 },
+    { n:'Ivan_Berkutov',       rep:3,  min:1130, hours:'18 ч 50 мин', nick:25 },
+    { n:'Camille_Saintsaens',  rep:5,  min:1120, hours:'18 ч 40 мин', nick:90 }
+  ];
+
+  function fmtNum(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009');
+  }
+
+  function renderPostStats(){
+    const body = $('#postTopBody');
+    if (!body) return;
+    body.innerHTML = postTop.map(function(r, i){
+      return '<tr>' +
+        '<td class="idx">' + (i + 1) + '</td>' +
+        '<td class="name">' + esc(r.n) + '</td>' +
+        '<td>' + r.rep + '</td>' +
+        '<td><span class="term">' + fmtNum(r.min) + ' мин</span></td>' +
+        '<td class="col-hours muted">' + r.hours + '</td>' +
+        '<td>' + fmtNum(r.nick) + '</td>' +
+      '</tr>';
+    }).join('');
+  }
 
   function renderTables(){
     $('#tbodyPromoted5').innerHTML = promoted5.map((r,i) =>
@@ -4131,45 +4628,66 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
   })();
 
   /* =====================================================================
-     📖  ОБЩИЙ АЛЬБОМ РОСПИСЕЙ — ГДЕ ХРАНИТЬ
+     📖  ПЕРСОНАЛЬНЫЙ АЛЬБОМ РОСПИСЕЙ
      ---------------------------------------------------------------------
-     Без настройки всё работает локально (localStorage): сайт не падает и
-     не показывает ошибок. Чтобы росписи видели ВСЕ посетители, впишите
-     один из провайдеров ниже — больше ничего менять не нужно.
-
-     ВАРИАНТ 1 — Firebase Realtime Database (без SDK, через REST):
-       provider: 'firebase',
-       databaseURL: 'https://ВАШ-ПРОЕКТ-default-rtdb.firebaseio.com',
-       path: 'amazing-sky-2026/signatures'
-       Правила базы: { "rules": { "amazing-sky-2026": { ".read": true, ".write": true } } }
-
-     ВАРИАНТ 2 — свой JSON-эндпоинт (Cloudflare Worker / Vercel / PHP):
-       provider: 'rest',
-       endpoint: 'https://example.com/api/signatures'
-       Контракт: GET → [ {id,nick,wish,sig,at}, … ]
-                 POST (JSON-тело) → {id}
-                 DELETE ?id=<id> → 200
-
-     Чтение обновляется само, пока открыт альбом (pollMs).
+     Это личный альбом, а не база данных: росписи хранятся только в этом
+     браузере (localStorage) и лежат там до следующего Нового года —
+     до 31 декабря 2027. Никакой отправки на сервер, никаких аккаунтов.
+     Очистили историю браузера — альбом начнётся заново.
      ===================================================================== */
-  const ALBUM_SYNC = {
-    provider: 'local',                       /* 'local' | 'firebase' | 'rest' */
-    databaseURL: '',                         /* Firebase RTDB */
-    path: 'amazing-sky-2026/signatures',
-    endpoint: '',                            /* REST */
-    pollMs: 12000
+  const NB_KEY = 'amazingSky2026.signatures';
+  const NB_UNTIL = '31 декабря 2027 года';
+  const NB_LIMIT = 60;
+
+  const nbState = {
+    isOpen: false, idx: 0, pages: [], drawing: false, dirty: false,
+    entries: [], canvasBound: false, turning: false
   };
+
+  function nbEl(id){ return document.getElementById(id); }
+
+  function nbEsc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+    });
+  }
+
+  function nbLoad(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(NB_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function(e){ return e && e.nick; }).map(function(e){
+        return {
+          id: e.id ? String(e.id) : String(e.at || Date.now()),
+          nick: String(e.nick || '').slice(0, 32),
+          wish: String(e.wish || '').slice(0, 240),
+          sig: typeof e.sig === 'string' ? e.sig : '',
+          at: Number(e.at) || Date.now()
+        };
+      }).sort(function(a, b){ return a.at - b.at; });
+    } catch (e){ return []; }
+  }
+
+  function nbPersist(){
+    const list = nbState.entries.slice(-NB_LIMIT);
+    try {
+      localStorage.setItem(NB_KEY, JSON.stringify(list));
+      return true;
+    } catch (e){
+      /* переполнение хранилища — ужимаемся, но ничего не теряем молча */
+      try {
+        localStorage.setItem(NB_KEY, JSON.stringify(list.slice(-12)));
+        return false;
+      } catch (e2){ return false; }
+    }
+  }
 
   /* =====================================================================
      🛠  СКРЫТАЯ МОДЕРАЦИЯ (только для владельца)
      ---------------------------------------------------------------------
      В файле хранится лишь хэш ключа, самого пароля в исходнике нет.
-     Включить режим:
-        • открыть сайт со ссылкой  ?mod=КЛЮЧ   (ключ сразу убирается из адреса)
-        • или в консоли браузера:  albumMod('КЛЮЧ')
-     Выключить: albumMod(false) или кнопка «Выйти» в альбоме.
-     Пока режим включён — у каждой росписи появляется кнопка «Удалить»,
-     у обычных посетителей её нет вообще.
+     Включить: открыть сайт со ссылкой ?mod=КЛЮЧ или в консоли albumMod('КЛЮЧ').
+     Выключить: кнопка «Выйти» в альбоме или albumMod(false).
      ===================================================================== */
   const MOD_KEY_HASH = 'd68dd61297169b90';
   const MOD_PARAM = 'mod';
@@ -4178,7 +4696,7 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
 
   function modHash(str){
     const src = 'amazing-sky::' + String(str);
-    let a = 0x811c9dc5;                 /* FNV-1a */
+    let a = 0x811c9dc5;
     let b = (0x01000193 ^ 0x9e3779b9) >>> 0;
     for (let i = 0; i < src.length; i++){
       const c = src.charCodeAt(i);
@@ -4209,7 +4727,6 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
       const params = new URLSearchParams(location.search);
       const key = params.get(MOD_PARAM) || '';
       if (key && modTryKey(key)){
-        /* убираем ключ из адресной строки, чтобы он не остался в истории */
         params.delete(MOD_PARAM);
         const qs = params.toString();
         try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || '')); } catch (e){}
@@ -4219,160 +4736,171 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     } catch (e){}
   }
 
-  /* доступ из консоли: albumMod('ключ') / albumMod(false) */
+  /* консоль: albumMod('ключ') / albumMod(false) */
   window.albumMod = function(key){
     if (key === false){ setMod(false); return 'модерация выключена'; }
     if (!key) return modActive ? 'модерация включена' : 'введите ключ: albumMod("…")';
     return modTryKey(String(key)) ? 'модерация включена ✔' : 'ключ не подошёл';
   };
 
-  /* =====================================================================
-     ХРАНИЛИЩЕ РОСПИСЕЙ: общий бэкенд или localStorage
-     ===================================================================== */
-  const AlbumStore = (function(){
-    const LOCAL = 'amazingSky2026.signatures';
-    const state = { mode: 'local', lastError: '' };
 
-    function provider(){ return String(ALBUM_SYNC.provider || 'local').toLowerCase(); }
-    function base(){ return String(ALBUM_SYNC.databaseURL || '').replace(/\/+$/, ''); }
-    function path(){ return String(ALBUM_SYNC.path || 'signatures').replace(/^\/+/, ''); }
-    function endpoint(){ return String(ALBUM_SYNC.endpoint || ''); }
+  /* ===================== КАПСУЛА 2027: ОТВЕТЫ ПОЛЬЗОВАТЕЛЯ =====================
+     Каждый посетитель пишет свой ответ сам; он хранится в этом браузере
+     до следующего Нового года. Правьте подсказку и лимиты здесь.
+     ========================================================================== */
+  const CAP_KEY = 'amazingSky2026.capsule';
+  const CAP_LIMIT = 6;
+  let capItems = [];
 
-    function shared(){
-      const p = provider();
-      if (p === 'firebase') return !!base();
-      if (p === 'rest') return !!endpoint();
-      return false;
+  function capLoad(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(CAP_KEY) || '[]');
+      capItems = Array.isArray(raw) ? raw.filter(function(x){ return x && x.text; }).slice(-CAP_LIMIT) : [];
+    } catch (e){ capItems = []; }
+  }
+
+  function capPersist(){
+    try { localStorage.setItem(CAP_KEY, JSON.stringify(capItems.slice(-CAP_LIMIT))); return true; }
+    catch (e){ return false; }
+  }
+
+  function capRender(){
+    const box = nbEl('capList');
+    if (!box) return;
+    if (!capItems.length){ box.innerHTML = ''; return; }
+    box.innerHTML = capItems.slice().reverse().map(function(it){
+      let d = '';
+      try { d = new Date(it.at).toLocaleDateString('ru-RU'); } catch (e){ d = ''; }
+      return '<div class="cap-item">' +
+        '<p class="cap-answer">' + nbEsc(it.text) + '</p>' +
+        '<div class="cap-meta">' + (d ? 'запечатано ' + d : 'запечатано') + '</div>' +
+        '<button class="cap-del" type="button" data-cap-del="' + nbEsc(it.id) + '" aria-label="Удалить ответ">×</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function capSave(e){
+    if (e) e.preventDefault();
+    const ta = nbEl('capText');
+    const msg = nbEl('capMsg');
+    const text = ((ta || {}).value || '').trim();
+    if (!text){
+      if (msg){ msg.style.color = '#b3223b'; msg.textContent = 'Напишите ответ — пустую капсулу запечатать нельзя 🙂'; }
+      if (ta) ta.focus();
+      return;
     }
-
-    function norm(list){
-      if (!list) return [];
-      const arr = Array.isArray(list) ? list
-        : Object.keys(list).map(function(k){ const v = list[k] || {}; v.id = v.id || k; return v; });
-      return arr.filter(function(e){ return e && e.nick; }).map(function(e){
-        return {
-          id: e.id != null ? String(e.id) : '',
-          nick: String(e.nick || '').slice(0, 40),
-          wish: String(e.wish || '').slice(0, 400),
-          sig: typeof e.sig === 'string' ? e.sig : '',
-          at: Number(e.at) || Date.now()
-        };
-      }).sort(function(a, b){ return a.at - b.at; });
+    capItems.push({ id: 'c' + Date.now() + Math.random().toString(36).slice(2, 5), text: text.slice(0, 400), at: Date.now() });
+    if (capItems.length > CAP_LIMIT) capItems = capItems.slice(-CAP_LIMIT);
+    const ok = capPersist();
+    capRender();
+    if (ta) ta.value = '';
+    if (msg){
+      msg.style.color = ok ? '#1d7a4e' : '#a8792a';
+      msg.textContent = ok
+        ? 'Запечатано! Откроете 31 декабря 2027 года ❤'
+        : 'Память браузера заполнена — сохранили последние ответы.';
     }
+  }
 
-    function localRead(){
-      try { return norm(JSON.parse(localStorage.getItem(LOCAL) || '[]')); } catch (e){ return []; }
-    }
-    function localWrite(entries){
-      try { localStorage.setItem(LOCAL, JSON.stringify(entries.slice(-60))); return true; }
-      catch (e){
-        try { localStorage.setItem(LOCAL, JSON.stringify(entries.slice(-12))); } catch (e2){}
-        return false;
-      }
-    }
+  /* ===================== МИНИ-АРХИВ: СВОИ ФОТО =====================
+     Фото уменьшаются и хранятся прямо в браузере (localStorage).
+     ================================================================ */
+  const ARCH_KEY = 'amazingSky2026.archive';
+  const ARCH_MAX = 12;
+  let archItems = [];
 
-    function req(url, opts){
-      return fetch(url, opts || {}).then(function(r){
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const ct = (r.headers.get('content-type') || '').toLowerCase();
-        if (ct.indexOf('json') >= 0) return r.json();
-        const txt = r.text();
-        return txt.then(function(t){ try { return JSON.parse(t); } catch (e){ return t; } });
-      });
-    }
+  function archLoad(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(ARCH_KEY) || '[]');
+      archItems = Array.isArray(raw) ? raw.filter(function(x){ return x && x.src; }).slice(-ARCH_MAX) : [];
+    } catch (e){ archItems = []; }
+  }
 
-    function list(){
-      if (!shared()){ state.mode = 'local'; return Promise.resolve(localRead()); }
-      state.mode = 'shared';
-      const url = provider() === 'firebase' ? base() + '/' + path() + '.json' : endpoint();
-      return req(url, { cache: 'no-store' }).then(function(data){
-        const entries = norm(data);
-        localWrite(entries);           /* кэш на случай оффлайна */
-        state.mode = 'shared';
-        return entries;
-      }).catch(function(err){
-        state.mode = 'offline';
-        state.lastError = String((err && err.message) || err);
-        return localRead();
-      });
-    }
+  function archPersist(){
+    try { localStorage.setItem(ARCH_KEY, JSON.stringify(archItems)); return true; }
+    catch (e){ return false; }
+  }
 
-    function add(entry){
-      const payload = { nick: entry.nick, wish: entry.wish, sig: entry.sig, at: entry.at || Date.now() };
-      const tmpId = 'l' + payload.at + Math.random().toString(36).slice(2, 7);
-      if (!shared()){
-        payload.id = tmpId;
-        const all = localRead(); all.push(payload); localWrite(all);
-        state.mode = 'local';
-        return Promise.resolve(payload);
-      }
-      const url = provider() === 'firebase' ? base() + '/' + path() + '.json' : endpoint();
-      return req(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function(res){
-        payload.id = (res && (res.name || res.id)) ? String(res.name || res.id) : tmpId;
-        const all = localRead(); all.push(payload); localWrite(all);
-        state.mode = 'shared';
-        return payload;
-      }).catch(function(err){
-        state.mode = 'offline';
-        state.lastError = String((err && err.message) || err);
-        payload.id = tmpId;
-        const all = localRead(); all.push(payload); localWrite(all);
-        return payload;
-      });
-    }
+  function archMsg(text, bad){
+    const el = nbEl('archMsg');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = bad ? '#b3223b' : '#6b5738';
+  }
 
-    function remove(id){
-      if (!id) return Promise.resolve(false);
-      const dropLocal = function(){
-        localWrite(localRead().filter(function(e){ return String(e.id) !== String(id); }));
-      };
-      if (!shared() || String(id).charAt(0) === 'l'){ dropLocal(); return Promise.resolve(true); }
-      const url = provider() === 'firebase'
-        ? base() + '/' + path() + '/' + encodeURIComponent(id) + '.json'
-        : endpoint() + (endpoint().indexOf('?') >= 0 ? '&' : '?') + 'id=' + encodeURIComponent(id);
-      return req(url, { method: 'DELETE' }).then(function(){ dropLocal(); return true; })
-        .catch(function(err){ state.lastError = String((err && err.message) || err); return false; });
-    }
+  /* уменьшаем снимок, чтобы он точно влез в память браузера */
+  function archShrink(file, cb){
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function(){
+      const max = 720;
+      const k = Math.min(1, max / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const w = Math.max(1, Math.round((img.naturalWidth || 1) * k));
+      const h = Math.max(1, Math.round((img.naturalHeight || 1) * k));
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      let out = '';
+      try { out = c.toDataURL('image/jpeg', 0.72); } catch (e){ out = ''; }
+      cb(out);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); cb(''); };
+    img.src = url;
+  }
 
-    return { list: list, add: add, remove: remove, shared: shared, state: state, mode: function(){ return state.mode; } };
-  })();
+  function archRender(){
+    const box = nbEl('archUser');
+    if (!box) return;
+    box.innerHTML = archItems.map(function(it, i){
+      let d = '';
+      try { d = new Date(it.at).toLocaleDateString('ru-RU'); } catch (e){ d = ''; }
+      const rot = ((i % 3) - 1) * 1.7;
+      return '<figure class="nb-tile nb-tile--photo" style="--rot:' + rot.toFixed(1) + 'deg">' +
+        '<button class="tile-del" type="button" data-photo-del="' + nbEsc(it.id) + '" aria-label="Удалить фото">×</button>' +
+        '<img class="tile-photo" src="' + it.src + '" alt="Фото из альбома' + (d ? ', ' + d : '') + '">' +
+        (d ? '<figcaption>' + d + '</figcaption>' : '') +
+      '</figure>';
+    }).join('');
+  }
 
-  /* ===================== БЛОКНОТ-АЛЬБОМ ===================== */
-  const NB_KEY = 'amazingSky2026.signatures';
-  const nbState = {
-    isOpen: false, idx: 0, pages: [], drawing: false, dirty: false,
-    entries: [], busy: false, poll: null, canvasBound: false
-  };
-
-  function nbEl(id){ return document.getElementById(id); }
-
-  function nbEsc(s){
-    return String(s).replace(/[&<>"']/g, function(c){
-      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+  function archAddFiles(files){
+    const list = Array.prototype.slice.call(files || []).filter(function(f){
+      return f && (/^image\//).test(f.type || '');
     });
-  }
-
-  function nbUpdateSync(){
-    const el = nbEl('nbSync'), txt = nbEl('nbSyncText');
-    if (!el || !txt) return;
-    el.classList.remove('is-shared', 'is-local', 'is-error');
-    const mode = AlbumStore.mode();
-    if (mode === 'shared'){
-      el.classList.add('is-shared');
-      txt.textContent = 'общий альбом · росписи видят все';
-    } else if (mode === 'offline'){
-      el.classList.add('is-error');
-      txt.textContent = 'нет связи с общим альбомом · показаны сохранённые';
-    } else {
-      el.classList.add('is-local');
-      txt.textContent = 'локально в этом браузере · подключите ALBUM_SYNC, чтобы видели все';
+    if (!list.length){
+      archMsg('Можно прикрепить только фотографии 🙂', true);
+      return;
     }
+    archMsg('Добавляем фото…');
+    let i = 0;
+    (function next(){
+      if (i >= list.length){
+        archMsg(archItems.length + ' фото в альбоме · хранятся в этом браузере до 31.12.2027');
+        return;
+      }
+      archShrink(list[i++], function(src){
+        if (!src){
+          archMsg('Не получилось прочитать файл — попробуйте другой снимок.', true);
+          setTimeout(next, 20);
+          return;
+        }
+        archItems.push({ id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6), src: src, at: Date.now() });
+        if (archItems.length > ARCH_MAX) archItems = archItems.slice(-ARCH_MAX);
+        if (!archPersist()){
+          archItems = archItems.slice(-6);
+          const ok2 = archPersist();
+          archMsg(ok2
+            ? 'Память браузера заполнена — оставили последние фото. Старые можно удалить.'
+            : 'Память браузера переполнена: удалите пару фото и попробуйте снова.', !ok2);
+        }
+        archRender();
+        setTimeout(next, 20);
+      });
+    })();
   }
 
+  /* ===================== СПИСОК РОСПИСЕЙ ===================== */
   function nbRenderList(){
     const list = nbEl('nbSigned');
     const empty = nbEl('nbEmpty');
@@ -4381,12 +4909,15 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     if (!nbState.entries.length){
       list.innerHTML = '';
       if (empty) empty.style.display = '';
-      if (intro) intro.textContent = 'Здесь появятся все, кто оставил свою роспись в этом альбоме.';
+      if (intro) intro.textContent = 'Здесь появится ваша роспись — альбом персональный, его видите только вы.';
       return;
     }
     if (empty) empty.style.display = 'none';
-    if (intro) intro.textContent = 'В альбоме ' + nbState.entries.length + ' роспис' +
-      (nbState.entries.length === 1 ? 'ь' : (nbState.entries.length < 5 ? 'и' : 'ей')) + '. Спасибо каждому!';
+    if (intro){
+      const n = nbState.entries.length;
+      intro.textContent = 'Ваша оставленная роспись в альбоме: ' + n + ' ' +
+        (n === 1 ? 'запись' : (n < 5 ? 'записи' : 'записей')) + '. Хранится до 31 декабря 2027 года.';
+    }
     list.innerHTML = nbState.entries.slice().reverse().map(function(en){
       let d = '';
       try { d = new Date(en.at).toLocaleDateString('ru-RU'); } catch (e){ d = ''; }
@@ -4401,32 +4932,6 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
           (modActive ? '<button class="nb-del" type="button" data-del="' + id + '">🗑 Удалить</button>' : '') +
         '</div></li>';
     }).join('');
-  }
-
-  /* подтягиваем общий список (тихо, без мигания) */
-  function albumRefresh(){
-    if (nbState.busy) return Promise.resolve();
-    nbState.busy = true;
-    return AlbumStore.list().then(function(entries){
-      nbState.entries = entries;
-      nbState.busy = false;
-      nbUpdateSync();
-      nbRenderList();
-    }).catch(function(){
-      nbState.busy = false;
-      nbUpdateSync();
-    });
-  }
-
-  function albumStartPolling(){
-    albumStopPolling();
-    const ms = Math.max(4000, Number(ALBUM_SYNC.pollMs) || 12000);
-    nbState.poll = setInterval(function(){
-      if (nbState.isOpen && !document.hidden) albumRefresh();
-    }, ms);
-  }
-  function albumStopPolling(){
-    if (nbState.poll){ clearInterval(nbState.poll); nbState.poll = null; }
   }
 
   function nbCanvasSetup(){
@@ -4502,6 +5007,7 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     if (counter) counter.textContent = (nbState.idx + 1) + ' / ' + nbState.pages.length;
   }
 
+  /* тень-волна, пробегающая по листу при перелистывании */
   function nbFlipShadow(){
     const flip = nbEl('nbFlip');
     if (!flip) return;
@@ -4510,6 +5016,8 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     flip.classList.add('run');
   }
 
+  /* Настоящее перелистывание: лист поворачивается вокруг корешка,
+     открывая следующую страницу. Вперёд — влево, назад — вправо. */
   function nbGoTo(i){
     if (!nbState.pages.length) return;
     i = Math.max(0, Math.min(nbState.pages.length - 1, i));
@@ -4517,20 +5025,26 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     const forward = i > nbState.idx;
     const cur = nbState.pages[nbState.idx];
     const nxt = nbState.pages[i];
-    cur.classList.add(forward ? 'leave-left' : 'leave-right');
-    nxt.classList.add(forward ? 'enter-right' : 'enter-left');
+
+    nbState.turning = true;
+    nxt.classList.remove('flip-fwd', 'flip-back');
     nxt.classList.add('is-active');
-    void nxt.offsetWidth;
-    nxt.classList.remove('enter-right', 'enter-left');
+    cur.classList.remove('flip-fwd', 'flip-back');
+    /* перезапуск анимации на том же элементе */
+    void cur.offsetWidth;
+    cur.classList.add(forward ? 'flip-fwd' : 'flip-back');
+
     (function(curPage){
       setTimeout(function(){
-        curPage.classList.remove('is-active', 'leave-left', 'leave-right');
-      }, 520);
+        curPage.classList.remove('is-active', 'flip-fwd', 'flip-back');
+        nbState.turning = false;
+      }, 760);
     })(cur);
+
     nbState.idx = i;
     nbUpdateNav();
     nbFlipShadow();
-    if (i === 2) setTimeout(nbCanvasSetup, 260);
+    if (i === 2) setTimeout(nbCanvasSetup, 220);
   }
 
   function nbOpenCover(){
@@ -4544,26 +5058,30 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     if (!modal) return;
     nbState.isOpen = true;
     nbState.idx = 0;
+    nbState.turning = false;
+    nbState.entries = nbLoad();
     if (book) book.classList.remove('open');
-    nbState.pages.forEach(function(p, i){ p.classList.toggle('is-active', i === 0); });
+    nbState.pages.forEach(function(p, i){
+      p.classList.remove('flip-fwd', 'flip-back');
+      p.classList.toggle('is-active', i === 0);
+    });
     nbUpdateNav();
-    nbUpdateSync();
     nbRenderList();
+    capLoad();
+    capRender();
+    archLoad();
+    archRender();
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     setTimeout(nbOpenCover, 620);
     setTimeout(function(){ nbCanvasSetup(); nbInitCanvas(); }, 900);
-    /* общий альбом: свежие росписи при открытии + автообновление */
-    albumRefresh();
-    albumStartPolling();
   }
 
   function closeNotebook(){
     const modal = nbEl('nbModal');
     if (!modal || !nbState.isOpen) return;
     nbState.isOpen = false;
-    albumStopPolling();
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden', 'true');
     if (!vm.isOpen) document.body.style.overflow = '';
@@ -4573,60 +5091,45 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     if (e) e.preventDefault();
     const nickEl = nbEl('nbNick');
     const wishEl = nbEl('nbWish');
-    const nick = (nickEl || {}).value || '';
-    const wish = (wishEl || {}).value || '';
+    const nick = ((nickEl || {}).value || '').trim();
+    const wish = ((wishEl || {}).value || '').trim();
     const msg = nbEl('nbMsg');
-    const clean = nick.trim();
-    if (!clean){
+
+    if (!nick){
       if (msg){ msg.style.color = '#b3223b'; msg.textContent = 'Напишите ник — без него роспись не засчитается 🙂'; }
       if (nickEl) nickEl.focus();
       return;
     }
+
     const c = nbEl('nbCanvas');
     const sig = nbState.dirty && c ? c.toDataURL('image/png') : '';
     const at = Date.now();
 
-    /* сразу показываем роспись в списке, потом синхронизируем */
-    const entry = { id: 'tmp' + at, nick: clean, wish: wish.trim(), sig: sig, at: at };
-    nbState.entries.push(entry);
+    nbState.entries.push({ id: 'l' + at + Math.random().toString(36).slice(2, 6), nick: nick.slice(0, 32), wish: wish.slice(0, 240), sig: sig, at: at });
+    const ok = nbPersist();
     nbRenderList();
-    if (msg){ msg.style.color = '#a8792a'; msg.textContent = 'Сохраняем роспись…'; }
 
-    AlbumStore.add({ nick: clean, wish: wish.trim(), sig: sig, at: at }).then(function(saved){
-      const idx = nbState.entries.indexOf(entry);
-      if (idx >= 0 && saved && saved.id) nbState.entries[idx].id = saved.id;
-      nbUpdateSync();
-      nbRenderList();
-      const mode = AlbumStore.mode();
-      if (msg){
-        if (mode === 'shared'){
-          msg.style.color = '#1d7a4e';
-          msg.textContent = 'Роспись сохранена — её увидят все ❤';
-        } else if (mode === 'offline'){
-          msg.style.color = '#a8792a';
-          msg.textContent = 'Нет связи с общим альбомом — сохранили в этом браузере.';
-        } else {
-          msg.style.color = '#1d7a4e';
-          msg.textContent = 'Роспись сохранена в этом браузере ❤';
-        }
+    if (msg){
+      if (!ok){
+        msg.style.color = '#a8792a';
+        msg.textContent = 'Альбом переполнен — сохранили последние росписи. Старые можно удалить.';
+      } else {
+        msg.style.color = '#1d7a4e';
+        msg.textContent = 'Роспись сохранена. Альбом останется у вас до ' + NB_UNTIL + ' ❤';
       }
-    });
+    }
 
     if (nickEl) nickEl.value = '';
     if (wishEl) wishEl.value = '';
     nbClearSig();
-    setTimeout(function(){ nbGoTo(3); }, 650);
+    setTimeout(function(){ nbGoTo(3); }, 620);
   }
 
   function initNotebook(){
     const modal = nbEl('nbModal');
     if (!modal) return;
     nbState.pages = Array.prototype.slice.call(modal.querySelectorAll('.nb-page'));
-
-    /* локальный кэш читаем сразу, общий — подтягиваем асинхронно */
-    try { nbState.entries = JSON.parse(localStorage.getItem(NB_KEY) || '[]'); } catch (e){ nbState.entries = []; }
-    if (!Array.isArray(nbState.entries)) nbState.entries = [];
-    nbUpdateSync();
+    nbState.entries = nbLoad();
     nbRenderList();
     modBoot();
 
@@ -4653,7 +5156,7 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
     const clearBtn = nbEl('nbClearSig');
     if (clearBtn) clearBtn.addEventListener('click', function(e){ e.preventDefault(); nbClearSig(); });
 
-    /* удаление росписей — только в режиме модерации */
+    /* удаление росписи — только в режиме модерации */
     const list = nbEl('nbSigned');
     if (list){
       list.addEventListener('click', function(e){
@@ -4663,18 +5166,58 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
         const id = btn.getAttribute('data-del');
         btn.disabled = true;
         btn.textContent = 'Удаляем…';
-        AlbumStore.remove(id).then(function(ok){
-          if (ok){
-            nbState.entries = nbState.entries.filter(function(en){ return String(en.id) !== String(id); });
-          }
-          nbRenderList();
-          nbUpdateSync();
-        });
+        nbState.entries = nbState.entries.filter(function(en){ return String(en.id) !== String(id); });
+        nbPersist();
+        nbRenderList();
       });
     }
 
     const modExit = nbEl('nbModExit');
     if (modExit) modExit.addEventListener('click', function(){ setMod(false); });
+
+    /* капсула 2027: пользователь пишет свой ответ */
+    const capForm = nbEl('capForm');
+    if (capForm) capForm.addEventListener('submit', capSave);
+    const capList = nbEl('capList');
+    if (capList){
+      capList.addEventListener('click', function(e){
+        const btn = e.target.closest ? e.target.closest('[data-cap-del]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        const id = btn.getAttribute('data-cap-del');
+        capItems = capItems.filter(function(it){ return String(it.id) !== String(id); });
+        capPersist();
+        capRender();
+        const msg = nbEl('capMsg');
+        if (msg){ msg.style.color = '#a8792a'; msg.textContent = 'Ответ удалён из капсулы.'; }
+      });
+    }
+    capLoad();
+    capRender();
+
+    /* мини-архив: свои фотографии */
+    const archFile = nbEl('archFile');
+    if (archFile){
+      archFile.addEventListener('change', function(){
+        archAddFiles(archFile.files);
+        archFile.value = '';
+      });
+    }
+    const archBox = nbEl('nbArchive');
+    if (archBox){
+      archBox.addEventListener('click', function(e){
+        const btn = e.target.closest ? e.target.closest('[data-photo-del]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        const id = btn.getAttribute('data-photo-del');
+        archItems = archItems.filter(function(it){ return String(it.id) !== String(id); });
+        archPersist();
+        archRender();
+        archMsg(archItems.length + ' фото в альбоме · хранятся в этом браузере до 31.12.2027');
+      });
+    }
+    archLoad();
+    archRender();
 
     nbUpdateNav();
 
@@ -4718,6 +5261,7 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
   });
 
   renderTables();
+  renderPostStats();
   renderAdmins();
   buildTree();
   initVideo();
@@ -4740,7 +5284,6 @@ body.mod-on .nb-signed li{outline:1px dashed rgba(200,36,66,.35);outline-offset:
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7118c371a652767',t:'MTc5ODQ3MTIxMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7118c371a652767',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a719ef929fe398fa',t:'MTc5ODU1OTE2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a719ef929fe398fa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
-
 
